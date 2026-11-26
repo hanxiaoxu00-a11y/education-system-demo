@@ -1,0 +1,17 @@
+from fastapi import FastAPI
+import uvicorn
+
+
+from api.student_agent_api import student_agent_router
+
+from config import settings
+
+app = FastAPI(title='沃林信息管理系统',description='提供学生基本信息管理,考核成绩管理,就业管理三个核心功能模块',version='1.0.0')
+
+app.include_router(student_agent_router,prefix='/student_agent',tags=["学生智能助手  |  丘桦东"])
+
+
+
+if __name__ == '__main__':
+
+    uvicorn.run(app, host='127.0.0.1', port=8000)
