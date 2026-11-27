@@ -7,6 +7,7 @@ class Settings(BaseSettings):
     DB_USER: str = "root"
     DB_PASSWORD: str = "123456"
     DB_NAME: str = "wlpj02_overseas_education_platform"
+    DB_CHARSET: str = "utf8mb4"
 
     AMAP_KEY: str = ""
 
@@ -19,6 +20,15 @@ class Settings(BaseSettings):
     EMAIL_PORT: int = 25
 
     GIT_STATUS: str = "product"
+
+    # 教务 / CRM 外部系统（留空则走本地表，见 docs/跨Agent契约.md 第 5 节）
+    ACADEMIC_BASE_URL: str = ""
+    ACADEMIC_TOKEN: str = ""
+    CRM_BASE_URL: str = ""
+    CRM_TOKEN: str = ""
+    EXTERNAL_CONNECT_TIMEOUT: float = 2.0
+    EXTERNAL_READ_TIMEOUT: float = 5.0
+    EXTERNAL_RETRIES: int = 2
 
     # 配置读取 .env 文件
     model_config = SettingsConfigDict(
