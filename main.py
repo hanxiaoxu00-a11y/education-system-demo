@@ -1,18 +1,46 @@
 from fastapi import FastAPI
 import uvicorn
 from fastapi.openapi.utils import get_openapi
+from fastapi.middleware.cors import CORSMiddleware
 
 from api.student_agent_api import student_agent_router
 from api.sys_user_api import sys_user_router
+
+from api import api_contact_hxx
+from api import api_student_score_hxx
+from api import api_student_leave_hxx
+from api import api_student_feedback_hxx
+
 
 from utils.init_data import init_database
 
 from api.sys_user_api import sys_user_router
 
+
 app = FastAPI(title='学生留学平台',description='提供客户智能助手,企业智能助手,学生智能助手',version='1.0.0')
+
+
+# 允许 Dify / 前端跨域访问
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 app.include_router(student_agent_router,prefix='/student_agent',tags=["学生智能助手  |  丘桦东"])
 app.include_router(sys_user_router,prefix='/sys/user',tags=["用户管理"])
+
+app.include_router(api_contact_hxx.router)
+app.include_router(api_student_score_hxx.router)
+app.include_router(api_student_leave_hxx.router)
+app.include_router(api_student_feedback_hxx.router)
+
+@app.get("/")
+def root():
+    return {"message": "服务已启动", "docs": "/docs"}
+
 
 # 专门给 Dify 用的 Schema 端点
 @app.get("/dify/sysuser_openapi.json", include_in_schema=False) # include_in_schema=False 防止它出现在主文档里
