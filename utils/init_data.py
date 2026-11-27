@@ -28,10 +28,15 @@ SQL_FILES = [
     '建库+建表+插入模拟数据.sql',
     '员工信息表+部门表.sql',
     '售后反馈工单表新增字段+插数.sql',
+    '班级班主任映射表.sql',
 ]
 
 # 判断"表/数据是否已存在"的基准表
 BASE_TABLE = 'sys_user'
+
+# 演示数据里邮箱要指向测试邮箱（.env 的 EMAIL_FROM）的用户：班主任王建国、学生张伟。
+# SQL 脚本里是 example.com 占位地址，不回填的话审批/预警通知发不出去。
+DEMO_MAIL_USERS = ('wangjianguo', 'zhangwei')
 
 # 不执行的库级/查询类语句
 SKIP_PREFIXES = ('SHOW', 'USE', 'SELECT', 'CREATE DATABASE', 'DROP DATABASE')
@@ -177,6 +182,18 @@ def _run_scripts(conn):
                     ) from exc
                 executed += 1
     print(f'  ✔ 已执行 {executed} 条 SQL 语句')
+    with conn.cursor() as cur:
+        _sync_demo_emails(cur)
+
+
+def _sync_demo_emails(cur):
+    """把演示用户的邮箱指向 .env 的 EMAIL_FROM（SQL 脚本里是 example.com 占位地址）"""
+    if not settings.EMAIL_FROM:
+        return
+    cur.execute(
+        f'UPDATE `sys_user` SET `email` = %s WHERE `username` IN ({",".join(["%s"] * len(DEMO_MAIL_USERS))})',
+        (settings.EMAIL_FROM, *DEMO_MAIL_USERS),
+    )
 
 
 def init_database():
