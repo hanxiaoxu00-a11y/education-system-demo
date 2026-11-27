@@ -11,10 +11,11 @@ EMAIL_PORT = settings.EMAIL_PORT
 
 r = random.randint(1000,9999)
 
-def send_mail_163(text,email_to):
+def send_mail_163(text,email_to,subject='学生服务平台通知'):
 
     # 初始化邮箱的格式
     msg = MIMEText(text)
+    msg['Subject'] = subject
     # 创建发件人对象
     msg['from'] = EMAIL_FROM
     # 创建收件人
