@@ -1,16 +1,12 @@
 from fastapi import FastAPI
-import uvicorn
-from fastapi.openapi.utils import get_openapi
 from fastapi.middleware.cors import CORSMiddleware
 
-from api.student_agent_api import student_agent_router
-from api.sys_user_api import sys_user_router
 
 from api import api_contact_hxx
 from api import api_student_score_hxx
 from api import api_student_leave_hxx
 from api import api_student_feedback_hxx
-
+from api import api_daily_report_hxx
 
 from utils.init_data import init_database
 
@@ -36,12 +32,45 @@ app.include_router(api_contact_hxx.router)
 app.include_router(api_student_score_hxx.router)
 app.include_router(api_student_leave_hxx.router)
 app.include_router(api_student_feedback_hxx.router)
+app.include_router(api_daily_report_hxx.router)
+
+
 
 @app.get("/")
 def root():
     return {"message": "服务已启动", "docs": "/docs"}
 
 
+if __name__ == "__main__":
+
+    from report.weekly_feedback import send_weekly_report
+    send_weekly_report()
+
+    import os
+    from datetime import date, timedelta
+
+    print("SEND_REPORT_ON_START =", os.getenv("SEND_REPORT_ON_START"))
+
+    if os.getenv("SEND_REPORT_ON_START", "0") == "1":
+        from report.weekly_feedback import send_weekly_report
+        from report.daily_summary import send_summary
+
+        today = date.today()
+
+        # ① 昨天的日报汇总
+        yesterday = today - timedelta(days=1)
+        send_summary(yesterday, yesterday, "day")
+
+        # ② 上周的周报汇总（上周一 ~ 上周日）
+        last_sunday = today - timedelta(days=1)
+        last_monday = last_sunday - timedelta(days=6)
+        send_summary(last_monday, last_sunday, "week")
+
+        # ③ 投诉周报
+        send_weekly_report()
+
+    import uvicorn
+    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=False)
 # 专门给 Dify 用的 Schema 端点
 @app.get("/dify/sysuser_openapi.json", include_in_schema=False) # include_in_schema=False 防止它出现在主文档里
 async def dify_openapi():
@@ -50,7 +79,7 @@ async def dify_openapi():
         title="Dify Custom Tools",
         version="1.0.0",
         description="仅供 Dify 调用的工具集合",
-        routes=sys_user_router.routes, 
+        routes=sys_user_router.routes,
         openapi_version="3.0.2"    # 建议降级到 3.0.2，避免 Dify 解析 3.1 报错
     )
     return schema

@@ -16,8 +16,9 @@ class Settings(BaseSettings):
 
     EMAIL_FROM: str = ''
     EMAIL_PWD: str = ''
-    EMAIL_HOST: str = 'smtp.163.com'
-    EMAIL_PORT: int = 25
+    EMAIL_HOST: str = 'smtp.qq.com'          # 👈 改了：163 → qq（发件人是 @qq.com 必须用 QQ 的 SMTP）
+    EMAIL_PORT: int = 465                    # 👈 改了：25 → 465（QQ 的 SSL 端口）
+    EMAIL_TO: str = ''                       # 👈 新增：收件人邮箱
 
     GIT_STATUS: str = "product"
 
@@ -47,6 +48,7 @@ class Settings(BaseSettings):
             f"mysql+pymysql://{self.DB_USER}:{self.DB_PASSWORD}"
             f"@{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}?charset=utf8mb4"
         )
+
 
 # 实例化配置对象，供其他模块导入使用
 settings = Settings()

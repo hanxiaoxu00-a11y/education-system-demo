@@ -135,3 +135,39 @@ class TicketResultOut(BaseModel):
     msg: str = "ok"
     id: int
 
+# =======================日报======================
+from datetime import date, datetime
+from pydantic import BaseModel
+
+
+# ---------- 写日报 ----------
+class DailyCreate(BaseModel):
+    real_name: str
+    dept_name: str | None = None
+    report_date: date
+    content: str
+
+
+# ---------- 响应 ----------
+class DailyOut(BaseModel):
+    id: int
+    employee_id: int
+    real_name: str | None = None
+    report_date: date
+    content: str
+    create_time: datetime | None = None
+
+    model_config = {"from_attributes": True}
+
+
+class DailyResultOut(BaseModel):
+    code: int = 0
+    msg: str = "ok"
+    id: int | None = None
+
+
+class DailyListOut(BaseModel):
+    msg: str
+    count: int
+    data: list[DailyOut]
+
