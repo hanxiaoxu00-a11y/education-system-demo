@@ -31,8 +31,8 @@ def course_project_add(body: bd.CourseProjectAdd, db=Depends(get_db)):
         return {'message': f'新增失败：{exc}', 'data': None}
 
 
-@customer_service_router.put('/课程与项目/修改/{project_id}', response_model=bd.Resp, summary='修改课程与项目')
-def course_project_update(body: bd.CourseProjectUpdate, project_id: int = Path(description='课程与项目ID'), db=Depends(get_db)):
+@customer_service_router.put('/课程与项目/修改', response_model=bd.Resp, summary='修改课程与项目')
+def course_project_update(body: bd.CourseProjectUpdate, project_id: int = Query(999, description='课程与项目ID'), db=Depends(get_db)):
     """按 id 修改课程与项目，只改传了值的字段"""
     try:
         result, message = serv.course_project_update(db, project_id, body)
@@ -41,8 +41,8 @@ def course_project_update(body: bd.CourseProjectUpdate, project_id: int = Path(d
         return {'message': f'修改失败：{exc}', 'data': None}
 
 
-@customer_service_router.delete('/课程与项目/删除/{project_id}', response_model=bd.Resp, summary='删除课程与项目')
-def course_project_delete(project_id: int = Path(description='课程与项目ID'), db=Depends(get_db)):
+@customer_service_router.delete('/课程与项目/删除', response_model=bd.Resp, summary='删除课程与项目')
+def course_project_delete(project_id: int = Query(999, description='课程与项目ID'), db=Depends(get_db)):
     """按 id 删除课程与项目"""
     try:
         ok, message = serv.course_project_delete(db, project_id)
@@ -87,8 +87,8 @@ def event_lecture_add(body: bd.EventLectureAdd, db=Depends(get_db)):
         return {'message': f'新增失败：{exc}', 'data': None}
 
 
-@customer_service_router.put('/活动与讲座/修改/{event_id}', response_model=bd.Resp, summary='修改活动与讲座')
-def event_lecture_update(body: bd.EventLectureUpdate, event_id: int = Path(description='活动ID'), db=Depends(get_db)):
+@customer_service_router.put('/活动与讲座/修改', response_model=bd.Resp, summary='修改活动与讲座')
+def event_lecture_update(body: bd.EventLectureUpdate, event_id: int = Query(999, description='活动ID'), db=Depends(get_db)):
     """按 id 修改活动与讲座，只改传了值的字段"""
     try:
         result, message = serv.event_lecture_update(db, event_id, body)
@@ -97,8 +97,8 @@ def event_lecture_update(body: bd.EventLectureUpdate, event_id: int = Path(descr
         return {'message': f'修改失败：{exc}', 'data': None}
 
 
-@customer_service_router.delete('/活动与讲座/删除/{event_id}', response_model=bd.Resp, summary='删除活动与讲座')
-def event_lecture_delete(event_id: int = Path(description='活动ID'), db=Depends(get_db)):
+@customer_service_router.delete('/活动与讲座/删除', response_model=bd.Resp, summary='删除活动与讲座')
+def event_lecture_delete(event_id: int = Query(999, description='活动ID'), db=Depends(get_db)):
     """按 id 删除活动与讲座，活动下还有报名记录时不允许删"""
     try:
         ok, message = serv.event_lecture_delete(db, event_id)
@@ -143,8 +143,8 @@ def event_registration_add(body: bd.EventRegistrationAdd, db=Depends(get_db)):
         return {'message': f'新增失败：{exc}', 'data': None}
 
 
-@customer_service_router.put('/活动报名/修改/{registration_id}', response_model=bd.Resp, summary='修改活动报名')
-def event_registration_update(body: bd.EventRegistrationUpdate, registration_id: int = Path(description='报名记录ID'), db=Depends(get_db)):
+@customer_service_router.put('/活动报名/修改', response_model=bd.Resp, summary='修改活动报名')
+def event_registration_update(body: bd.EventRegistrationUpdate, registration_id: int = Query(999, description='报名记录ID'), db=Depends(get_db)):
     """按 id 修改活动报名，只改传了值的字段"""
     try:
         result, message = serv.event_registration_update(db, registration_id, body)
@@ -153,8 +153,8 @@ def event_registration_update(body: bd.EventRegistrationUpdate, registration_id:
         return {'message': f'修改失败：{exc}', 'data': None}
 
 
-@customer_service_router.delete('/活动报名/删除/{registration_id}', response_model=bd.Resp, summary='删除活动报名')
-def event_registration_delete(registration_id: int = Path(description='报名记录ID'), db=Depends(get_db)):
+@customer_service_router.delete('/活动报名/删除', response_model=bd.Resp, summary='删除活动报名')
+def event_registration_delete(registration_id: int = Query(999, description='报名记录ID'), db=Depends(get_db)):
     """按 id 删除活动报名，成功后对应活动的报名人数 -1"""
     try:
         ok, message = serv.event_registration_delete(db, registration_id)
