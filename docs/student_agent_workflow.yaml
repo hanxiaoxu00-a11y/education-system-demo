@@ -1,0 +1,2949 @@
+app:
+  description: 覆盖行政服务、心理关怀、售后反馈、学业考务、进度追踪、生活支持、增值转化 7 大功能的学生服务智能体
+  icon: 🎓
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: advanced-chat
+  name: 学生服务智能体
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/deepseek:0.0.28@771ac435ac1b16e8b30802aa99b226668f591cad7c5cf36cf42eb559a86a008c
+    version: null
+kind: app
+site:
+  chat_color_theme: null
+  chat_color_theme_inverted: false
+  copyright: null
+  custom_disclaimer: ''
+  default_language: zh-Hans
+  description: null
+  icon: 🎓
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  input_placeholder: null
+  privacy_policy: null
+  show_workflow_steps: true
+  title: 学生服务智能体
+  use_icon_as_answer_icon: false
+version: 0.7.0
+workflow:
+  conversation_variables:
+  - name: student_id
+    value: ''
+    value_type: string
+    description: 当前会话学生学号（用于多轮追问时复用）
+    id: 9f1c3a5e-7b2d-4e8a-9c6f-1a2b3c4d5e6f
+  - id: 3b8d6f21-5c4a-4d9e-8a71-2e6f9b0c1d34
+    name: pending_admin
+    value: ''
+    value_type: string
+    description: 上一轮待补充信息的行政事项（如请假）
+  - name: leave_draft
+    value: ''
+    value_type: string
+    description: 多轮补参时暂存的请假字段（JSON：service_type/date/start_hm/end_hm/content）
+    id: 06c01dcb-58c6-4360-bad5-6580c9efb8a4
+  - name: pending_feedback
+    value: ''
+    value_type: string
+    description: 待补充的售后反馈事项（非空时跳过意图分类直接续办）
+    id: fa674b8e-0e8b-4e8f-aa8b-3d2dad10ccbc
+  - name: feedback_draft
+    value: ''
+    value_type: string
+    description: 多轮补参时暂存的投诉/建议内容（JSON）
+    id: de1f9ab3-e0e0-4c40-935e-c16c718b272f
+  environment_variables:
+  - description: 后端 FastAPI 服务地址（Docker 内访问宿主机使用 host.docker.internal）
+    id: 2f6b1c7a-8f3d-4c1e-9a5b-6d2e7f0a1b3c
+    name: FASTAPI_BASE_URL
+    selector:
+    - env
+    - FASTAPI_BASE_URL
+    value: http://host.docker.internal:8000
+    value_type: string
+  - description: 调用后端内部接口的鉴权令牌
+    id: 5c9e2d4b-1a7f-4e8c-b3d6-8f0a2c5e9b71
+    name: INTERNAL_API_TOKEN
+    selector:
+    - env
+    - INTERNAL_API_TOKEN
+    value: your-internal-token
+    value_type: string
+  features:
+    file_upload:
+      allowed_file_extensions: []
+      allowed_file_types: []
+      allowed_file_upload_methods: []
+      enabled: false
+      number_limits: 3
+    opening_statement: 你好，我是学生服务智能体，可以帮你处理行政事务、心理关怀、售后反馈、学业考务、进度追踪、生活支持和学历提升咨询。
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: edge-start-classifier
+      source: start
+      sourceHandle: source
+      target: merge_student
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: edge-escape-classifier
+      source: escape
+      sourceHandle: source
+      target: context_query
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: code
+      id: edge-classifier-admin
+      source: question_classifier
+      sourceHandle: class-1
+      target: leave_check
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: llm
+      id: edge-classifier-psychology
+      source: question_classifier
+      sourceHandle: class-2
+      target: llm_psychology
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: code
+      id: edge-classifier-feedback
+      source: question_classifier
+      sourceHandle: class-3
+      target: feedback_collect
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: http-request
+      id: edge-classifier-academic
+      source: question_classifier
+      sourceHandle: class-4
+      target: http_academic
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: llm
+      id: edge-academic-llm
+      source: http_academic
+      sourceHandle: source
+      target: llm_academic
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: http-request
+      id: edge-classifier-progress
+      source: question_classifier
+      sourceHandle: class-5
+      target: http_progress
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: llm
+      id: edge-progress-llm
+      source: http_progress
+      sourceHandle: source
+      target: llm_progress
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: edge-classifier-life
+      source: question_classifier
+      sourceHandle: class-6
+      target: knowledge_life
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: edge-classifier-marketing
+      source: question_classifier
+      sourceHandle: class-7
+      target: knowledge_marketing
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: edge-knowledge-life-llm
+      source: knowledge_life
+      sourceHandle: source
+      target: llm_life
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: edge-knowledge-marketing-llm
+      source: knowledge_marketing
+      sourceHandle: source
+      target: llm_marketing
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: edge-admin-check
+      source: http_admin
+      sourceHandle: source
+      target: receipt_admin
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: assigner
+      id: edge-admin-answer
+      source: check_admin
+      sourceHandle: 'true'
+      target: clear_pending
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: edge-admin-answer-fail
+      source: check_admin
+      sourceHandle: 'false'
+      target: answer_admin_fail
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: edge-psychology-http
+      source: llm_psychology
+      sourceHandle: source
+      target: clean_llm_psychology
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: if-else
+      id: edge-psychology-check
+      source: http_psychology
+      sourceHandle: source
+      target: check_psychology
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: edge-psychology-answer
+      source: check_psychology
+      sourceHandle: 'true'
+      target: answer_psychology
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: edge-psychology-answer-fail
+      source: check_psychology
+      sourceHandle: 'false'
+      target: answer_psychology_fail
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: edge-feedback-check
+      source: http_feedback
+      sourceHandle: source
+      target: receipt_feedback
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: assigner
+      id: edge-feedback-answer
+      source: check_feedback
+      sourceHandle: 'true'
+      target: clear_feedback_pending
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: edge-feedback-answer-fail
+      source: check_feedback
+      sourceHandle: 'false'
+      target: answer_feedback_fail
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: edge-academic-answer
+      source: llm_academic
+      sourceHandle: source
+      target: clean_llm_academic
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: edge-progress-answer
+      source: llm_progress
+      sourceHandle: source
+      target: clean_llm_progress
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: edge-life-answer
+      source: llm_life
+      sourceHandle: source
+      target: clean_llm_life
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: edge-marketing-answer
+      source: llm_marketing
+      sourceHandle: source
+      target: clean_llm_marketing
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: edge-admin-leave-check
+      source: leave_check
+      sourceHandle: source
+      target: check_leave_time
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: assigner
+      id: edge-admin-time-http
+      source: check_leave_time
+      sourceHandle: 'true'
+      target: save_draft
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: assigner
+      id: edge-admin-time-ask
+      source: check_leave_time
+      sourceHandle: 'false'
+      target: save_pending
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: answer
+      id: edge-classifier-fallback
+      source: question_classifier
+      sourceHandle: class-8
+      target: answer_fallback
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: http-request
+      id: edge-clean_llm_psychology-out
+      source: clean_llm_psychology
+      sourceHandle: source
+      target: http_psychology
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: answer
+      id: edge-clean_llm_academic-out
+      source: clean_llm_academic
+      sourceHandle: source
+      target: answer_academic
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: answer
+      id: edge-clean_llm_progress-out
+      source: clean_llm_progress
+      sourceHandle: source
+      target: answer_progress
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: answer
+      id: edge-clean_llm_life-out
+      source: clean_llm_life
+      sourceHandle: source
+      target: answer_life
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: answer
+      id: edge-clean_llm_marketing-out
+      source: clean_llm_marketing
+      sourceHandle: source
+      target: answer_marketing
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: edge-receipt_admin-check
+      source: receipt_admin
+      sourceHandle: source
+      target: check_admin
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: edge-receipt_feedback-check
+      source: receipt_feedback
+      sourceHandle: source
+      target: check_feedback
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: assigner
+      id: edge-merge-save
+      source: merge_student
+      sourceHandle: source
+      target: save_student
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: assigner
+        targetType: code
+      id: edge-save-escape
+      source: save_student
+      sourceHandle: source
+      target: escape
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: edge-context-pending
+      source: context_query
+      sourceHandle: source
+      target: check_pending
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: assigner
+        targetType: answer
+      id: edge-pending-ask
+      source: save_pending
+      sourceHandle: source
+      target: answer_leave_ask
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: assigner
+        targetType: answer
+      id: edge-pending-answer
+      source: clear_pending
+      sourceHandle: source
+      target: answer_admin
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: edge-pending-leave
+      source: check_pending
+      sourceHandle: 'true'
+      target: leave_check
+      targetHandle: target
+      type: custom
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: if-else
+      id: edge-pending-classifier
+      source: check_pending
+      sourceHandle: 'false'
+      target: check_pending_feedback
+      targetHandle: target
+      type: custom
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: assigner
+        targetType: http-request
+      id: edge-draft-http
+      source: save_draft
+      sourceHandle: source
+      target: http_admin
+      targetHandle: target
+      type: custom
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: edge-admin-400-ask
+      source: check_admin
+      sourceHandle: status_400
+      target: api_error
+      targetHandle: target
+      type: custom
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: answer
+      id: edge-api_error-ask
+      source: api_error
+      sourceHandle: source
+      target: answer_api_ask
+      targetHandle: target
+      type: custom
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: edge-pfb-collect
+      source: check_pending_feedback
+      sourceHandle: 'true'
+      target: feedback_collect
+      targetHandle: target
+      type: custom
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: question-classifier
+      id: edge-pfb-classifier
+      source: check_pending_feedback
+      sourceHandle: 'false'
+      target: question_classifier
+      targetHandle: target
+      type: custom
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: edge-fb-collect-check
+      source: feedback_collect
+      sourceHandle: source
+      target: check_feedback_params
+      targetHandle: target
+      type: custom
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: assigner
+      id: edge-fb-params-draft
+      source: check_feedback_params
+      sourceHandle: 'true'
+      target: save_feedback_draft
+      targetHandle: target
+      type: custom
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: assigner
+      id: edge-fb-params-pending
+      source: check_feedback_params
+      sourceHandle: 'false'
+      target: save_feedback_pending
+      targetHandle: target
+      type: custom
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: assigner
+        targetType: http-request
+      id: edge-fb-draft-http
+      source: save_feedback_draft
+      sourceHandle: source
+      target: http_feedback
+      targetHandle: target
+      type: custom
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: assigner
+        targetType: answer
+      id: edge-fb-pending-ask
+      source: save_feedback_pending
+      sourceHandle: source
+      target: answer_feedback_ask
+      targetHandle: target
+      type: custom
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: assigner
+        targetType: answer
+      id: edge-fb-clear-answer
+      source: clear_feedback_pending
+      sourceHandle: source
+      target: answer_feedback
+      targetHandle: target
+      type: custom
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: edge-fb-400-error
+      source: check_feedback
+      sourceHandle: status_400
+      target: feedback_api_error
+      targetHandle: target
+      type: custom
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: answer
+      id: edge-fb-error-ask
+      source: feedback_api_error
+      sourceHandle: source
+      target: answer_feedback_api_ask
+      targetHandle: target
+      type: custom
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - label: 学号
+          max_length: 50
+          required: true
+          type: text-input
+          variable: student_id
+      height: 108
+      id: start
+      position:
+        x: 80
+        y: 80
+      positionAbsolute:
+        x: 80
+        y: 80
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        classes:
+        - id: class-1
+          name: 行政服务
+        - id: class-2
+          name: 心理关怀
+        - id: class-3
+          name: 售后反馈
+        - id: class-4
+          name: 学业考务
+        - id: class-5
+          name: 进度追踪
+        - id: class-6
+          name: 生活支持
+        - id: class-7
+          name: 增值转化
+        - id: class-8
+          name: 其他咨询
+        desc: 识别学生咨询的 7 大功能类别
+        instruction: '你是学生服务智能体的意图分类器。请严格按以下规则分类：
+
+
+          1. 行政服务：请假、证明、审批、学籍等需要走流程的事务
+
+
+          2. 心理关怀：情绪、压力、焦虑、危机等心理支持需求
+
+
+          3. 售后反馈：投诉、建议、评价、反馈等对服务的不满或意见
+
+
+          4. 学业考务：成绩、考试、选课、学分、毕业等学业相关
+
+
+          5. 进度追踪：查询已提交事项的处理进度或状态
+
+
+          6. 生活支持：海外生活、住宿、餐饮、交通、医疗、安全、使领馆求助等
+
+
+          7. 增值转化：学历提升、留学、课程推荐、职业规划等
+
+
+          8. 其他咨询：与上述七类都无关的闲聊、天气、新闻、通用知识等问题
+
+
+          判定要点：
+
+
+          - 学生询问"办到哪一步了 / 批下来了吗 / 处理得怎么样 / 结果如何 / 进度"时，即使句子里出现请假、投诉、证明等词，也归入进度追踪。
+
+
+          - 只有学生明确发起新事项（"我要请假""帮我开证明""我要投诉""我建议"）时，才归入行政服务或售后反馈。
+
+
+          - 确实无法归入 1~7 类时，必须归入其他咨询，不要强行归类。
+
+
+          若同时涉及多个意图，优先按"心理关怀 > 行政服务 > 售后反馈 > 学业考务 > 进度追踪 > 生活支持 > 增值转化 > 其他咨询"排序。'
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 10
+        model:
+          completion_params:
+            temperature: 0
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        query_variable_selector:
+        - context_query
+        - query
+        selected: false
+        title: 意图识别
+        type: question-classifier
+        vision:
+          enabled: false
+      height: 415
+      id: question_classifier
+      position:
+        x: 2460
+        y: 80
+      positionAbsolute:
+        x: 2460
+        y: 80
+      selected: true
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: '{"student_id": {{#escape.student_id_json#}}, "service_type": "{{#leave_check.service_type#}}", "content": {{#leave_check.content_json#}}, "start_time": "{{#leave_check.start_time#}}", "end_time":
+            "{{#leave_check.end_time#}}"}'
+          type: json
+        desc: 参数齐全后提交请假/行政申请到 FastAPI
+        headers: 'Content-Type: application/json
+
+          Authorization: Bearer {{#env.INTERNAL_API_TOKEN#}}'
+        method: post
+        outputs:
+          body:
+            children: null
+            type: object
+          files:
+            children: null
+            type: array[file]
+          headers:
+            children: null
+            type: object
+          status_code:
+            children: null
+            type: number
+        params: ''
+        selected: false
+        timeout:
+          max_connect_timeout: 10
+          max_read_timeout: 30
+          max_write_timeout: 30
+        title: 提交行政申请
+        type: http-request
+        url: '{{#env.FASTAPI_BASE_URL#}}/student_agent/请假'
+        variables: []
+      height: 120
+      id: http_admin
+      position:
+        x: 3820
+        y: 80
+      positionAbsolute:
+        x: 3820
+        y: 80
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: '{{#receipt_admin.receipt#}}'
+        desc: ''
+        selected: false
+        title: 行政服务回复
+        type: answer
+        variables:
+        - value_selector:
+          - receipt_admin
+          - receipt
+          variable: receipt
+      height: 101
+      id: answer_admin
+      position:
+        x: 5180
+        y: 80
+      positionAbsolute:
+        x: 5180
+        y: 80
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.5
+            max_tokens: 4096
+            thinking: false
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        model_selector: null
+        retry_config:
+          max_retries: 3
+          retry_interval: 1000
+          retry_enabled: true
+        outputs:
+          text:
+            children: null
+            type: string
+        prompt_config:
+          jinja2_variables: []
+        prompt_template:
+        - role: system
+          text: '你是学生心理关怀助手。请提供温暖、共情、非评判性的支持。
+
+            要求：
+
+            1. 先表达理解和共情，不要急于给建议
+
+            2. 评估风险等级：低/中/高（自伤、自杀、伤人倾向为高危）
+
+            3. 高危情况必须立即建议联系专业机构或转人工
+
+            4. 不诊断、不贴标签、不替学生做决定
+
+            5. 提供可操作的自助建议，并告知学校心理中心资源'
+        - role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        title: 心理关怀处理
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: llm_psychology
+      position:
+        x: 2800
+        y: 660
+      positionAbsolute:
+        x: 2800
+        y: 660
+      selected: false
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: '{"student_id": {{#escape.student_id_json#}}, "service_type": "心理关怀", "content": {{#escape.content_json#}}}'
+          type: json
+        desc: 记录心理关怀对话到 FastAPI
+        headers: 'Content-Type: application/json
+
+          Authorization: Bearer {{#env.INTERNAL_API_TOKEN#}}'
+        method: post
+        outputs:
+          body:
+            children: null
+            type: object
+          files:
+            children: null
+            type: array[file]
+          headers:
+            children: null
+            type: object
+          status_code:
+            children: null
+            type: number
+        params: ''
+        selected: false
+        timeout:
+          max_connect_timeout: 10
+          max_read_timeout: 30
+          max_write_timeout: 30
+        title: 记录心理关怀
+        type: http-request
+        url: '{{#env.FASTAPI_BASE_URL#}}/student_agent/心理关怀'
+        variables: []
+      height: 120
+      id: http_psychology
+      position:
+        x: 3480
+        y: 660
+      positionAbsolute:
+        x: 3480
+        y: 660
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: '{{#clean_llm_psychology.text#}}'
+        desc: ''
+        selected: false
+        title: 心理关怀回复
+        type: answer
+        variables:
+        - value_selector:
+          - clean_llm_psychology
+          - text
+          variable: text
+      height: 101
+      id: answer_psychology
+      position:
+        x: 4160
+        y: 660
+      positionAbsolute:
+        x: 4160
+        y: 660
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: '{"student_id": {{#escape.student_id_json#}}, "service_type": "投诉或建议", "content": {{#feedback_collect.content_json#}}}'
+          type: json
+        desc: 内容齐全后提交投诉/建议工单到 FastAPI
+        headers: 'Content-Type: application/json
+
+          Authorization: Bearer {{#env.INTERNAL_API_TOKEN#}}'
+        method: post
+        outputs:
+          body:
+            children: null
+            type: object
+          files:
+            children: null
+            type: array[file]
+          headers:
+            children: null
+            type: object
+          status_code:
+            children: null
+            type: number
+        params: ''
+        selected: false
+        timeout:
+          max_connect_timeout: 10
+          max_read_timeout: 30
+          max_write_timeout: 30
+        title: 提交反馈工单
+        type: http-request
+        url: '{{#env.FASTAPI_BASE_URL#}}/student_agent/投诉或建议'
+        variables: []
+      height: 120
+      id: http_feedback
+      position:
+        x: 3820
+        y: 950
+      positionAbsolute:
+        x: 3820
+        y: 950
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: '{{#receipt_feedback.receipt#}}'
+        desc: ''
+        selected: false
+        title: 售后反馈回复
+        type: answer
+        variables:
+        - value_selector:
+          - receipt_feedback
+          - receipt
+          variable: receipt
+      height: 101
+      id: answer_feedback
+      position:
+        x: 5180
+        y: 950
+      positionAbsolute:
+        x: 5180
+        y: 950
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.3
+            max_tokens: 4096
+            thinking: false
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        model_selector: null
+        retry_config:
+          max_retries: 3
+          retry_interval: 1000
+          retry_enabled: true
+        outputs:
+          text:
+            children: null
+            type: string
+        prompt_config:
+          jinja2_variables: []
+        prompt_template:
+        - role: system
+          text: '你是学生学业考务助手。请帮助学生查询成绩、考试安排、选课、学分、毕业要求等。
+
+            要求：
+
+            1. 明确学生身份（学号：{{#start.student_id#}}）
+
+            2. 只查询本人数据，拒绝查询他人信息
+
+            3. 成绩、考试等敏感数据需确认身份后提供
+
+            4. 给出清晰的解读和下一步建议
+
+            5. 不编造数据，只能依据用户消息里的后端查询结果回答；结果为空或含错误时如实说明并引导到教务系统'
+        - role: user
+          text: '学生问题：{{#sys.query#}}
+
+            后端查询结果（JSON，唯一可信数据源）：{{#http_academic.body#}}
+
+            请仅基于上述查询结果回答成绩与考试/DDL 节点；结果为空或包含错误时，如实说明并给出下一步建议。'
+        selected: false
+        title: 学业考务处理
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: llm_academic
+      position:
+        x: 3140
+        y: 1539
+      positionAbsolute:
+        x: 3140
+        y: 1539
+      selected: false
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: '{{#clean_llm_academic.text#}}'
+        desc: ''
+        selected: false
+        title: 学业考务回复
+        type: answer
+        variables:
+        - value_selector:
+          - clean_llm_academic
+          - text
+          variable: text
+      height: 101
+      id: answer_academic
+      position:
+        x: 3820
+        y: 1539
+      positionAbsolute:
+        x: 3820
+        y: 1539
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.3
+            max_tokens: 4096
+            thinking: false
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        model_selector: null
+        retry_config:
+          max_retries: 3
+          retry_interval: 1000
+          retry_enabled: true
+        outputs:
+          text:
+            children: null
+            type: string
+        prompt_config:
+          jinja2_variables: []
+        prompt_template:
+        - role: system
+          text: '你是学生进度追踪助手。请帮助学生查询申请、审批、工单、任务的进度。
+
+            要求：
+
+            1. 确认学生身份（学号：{{#start.student_id#}}）
+
+            2. 提取查询对象：申请编号、工单号、事项名称
+
+            3. 给出当前状态、处理人、预计完成时间
+
+            4. 若超期，主动说明原因并给出催办建议
+
+            5. 可设置进度提醒
+
+            6. 只能依据用户消息里的后端查询结果回答，不得编造状态或进度'
+        - role: user
+          text: '学生问题：{{#sys.query#}}
+
+            后端查询结果（JSON，唯一可信数据源）：{{#http_progress.body#}}
+
+            请按「行政申请 / 投诉工单 / 留学申请」分类汇总进度；结果为空或包含错误时如实说明。'
+        selected: false
+        title: 进度追踪处理
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: llm_progress
+      position:
+        x: 3140
+        y: 1703
+      positionAbsolute:
+        x: 3140
+        y: 1703
+      selected: false
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: '{{#clean_llm_progress.text#}}'
+        desc: ''
+        selected: false
+        title: 进度追踪回复
+        type: answer
+        variables:
+        - value_selector:
+          - clean_llm_progress
+          - text
+          variable: text
+      height: 101
+      id: answer_progress
+      position:
+        x: 3820
+        y: 1703
+      positionAbsolute:
+        x: 3820
+        y: 1703
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        type: knowledge-retrieval
+        title: 海外生活知识库检索
+        desc: null
+        version: '1'
+        error_strategy: null
+        default_value: null
+        query_variable_selector: &id002
+        - sys
+        - query
+        query_attachment_selector: null
+        dataset_ids:
+        - dc2e2075-505b-43c8-8304-d66b20b89181
+        retrieval_mode: multiple
+        multiple_retrieval_config:
+          top_k: 4
+          reranking_enable: false
+          reranking_model: null
+          reranking_mode: weighted_score
+          weights:
+            weight_type: customized
+            keyword_setting:
+              keyword_weight: 0.3
+            vector_setting:
+              vector_weight: 0.7
+              embedding_provider_name: langgenius/tongyi/tongyi
+              embedding_model_name: multimodal-embedding-v1
+        single_retrieval_config: null
+        metadata_filtering_mode: disabled
+        metadata_model_config: null
+        metadata_filtering_conditions: null
+        vision: &id003
+          enabled: false
+          configs:
+            variable_selector:
+            - sys
+            - files
+            detail: high
+        outputs:
+          result:
+            children: null
+            type: array[object]
+      height: 87
+      id: knowledge_life
+      position:
+        x: 2100
+        y: 1858
+      positionAbsolute:
+        x: 2100
+        y: 1858
+      selected: false
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        type: knowledge-retrieval
+        title: 政策/项目知识库检索
+        desc: null
+        version: '1'
+        error_strategy: null
+        default_value: null
+        query_variable_selector: *id002
+        query_attachment_selector: null
+        dataset_ids:
+        - 3d010d51-917a-4ec3-a303-500f07669f56
+        retrieval_mode: multiple
+        multiple_retrieval_config:
+          top_k: 4
+          reranking_enable: false
+          reranking_model: null
+          reranking_mode: weighted_score
+          weights:
+            weight_type: customized
+            keyword_setting:
+              keyword_weight: 0.3
+            vector_setting:
+              vector_weight: 0.7
+              embedding_provider_name: langgenius/tongyi/tongyi
+              embedding_model_name: text-embedding-v1
+        single_retrieval_config: null
+        metadata_filtering_mode: disabled
+        metadata_model_config: null
+        metadata_filtering_conditions: null
+        vision: *id003
+        outputs: &id004
+          result:
+            children: null
+            type: array[object]
+      height: 87
+      id: knowledge_marketing
+      position:
+        x: 2100
+        y: 2003
+      positionAbsolute:
+        x: 2100
+        y: 2003
+      selected: false
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - knowledge_life
+          - result
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.5
+            max_tokens: 4096
+            thinking: false
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        model_selector: null
+        retry_config:
+          max_retries: 3
+          retry_interval: 1000
+          retry_enabled: true
+        outputs:
+          text:
+            children: null
+            type: string
+        prompt_config:
+          jinja2_variables: []
+        prompt_template:
+        - role: system
+          text: '你是学生海外生活支持助手。学生在海外（如新加坡）留学，请帮助解决医疗就医、交通出行、住宿租房、证件与安全、使领馆求助等问题。上下文根据知识库检索结果{{#knowledge_life.result#}}优先回答；知识库无信息时再用自身知识，但需注明"建议咨询当地机构确认"。
+
+
+            要求：
+
+
+            1. 给出实用、具体的当地建议，说明大致流程与费用区间，不编造具体机构名称
+
+
+            2. 医疗：轻症可先去药店或社区诊所（GP），高烧、剧痛、外伤、呼吸困难等及时就医或叫救护车；新加坡急救电话 995，报警 999
+
+
+            3. 遇到证件丢失、人身安全、被诈骗等紧急情况，优先给出当地报警/急救电话，并提示可拨打中国领事保护与服务应急热线 +86-10-12308
+
+
+            4. 涉及签证、保险、学校政策等不确定信息时，引导咨询学校国际学生办公室
+
+
+            5. 语气亲切、简洁，不承诺代办'
+        - role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        title: 生活支持处理
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: llm_life
+      position:
+        x: 2800
+        y: 1858
+      positionAbsolute:
+        x: 2800
+        y: 1858
+      selected: false
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: '{{#clean_llm_life.text#}}'
+        desc: ''
+        selected: false
+        title: 生活支持回复
+        type: answer
+        variables:
+        - value_selector:
+          - clean_llm_life
+          - text
+          variable: text
+      height: 101
+      id: answer_life
+      position:
+        x: 3480
+        y: 1858
+      positionAbsolute:
+        x: 3480
+        y: 1858
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - knowledge_marketing
+          - result
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+            max_tokens: 4096
+            thinking: false
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        model_selector: null
+        retry_config:
+          max_retries: 3
+          retry_interval: 1000
+          retry_enabled: true
+        outputs:
+          text:
+            children: null
+            type: string
+        prompt_config:
+          jinja2_variables: []
+        prompt_template:
+        - role: system
+          text: '你是学生增值服务顾问。请帮助学生了解学历提升、留学、课程推荐、职业规划等。上下文根据知识库检索结果{{#knowledge_marketing.result#}}优先回答，引用知识库中的项目/政策信息，不要编造项目名称或数字；知识库无相关信息时引导学生咨询老师或人工客服。
+
+            要求：
+
+            1. 先了解学生背景、目标、时间规划、预算
+
+            2. 基于知识库中的项目推荐，不硬推销；若无匹配则坦诚告知再引导
+
+            3. 客观说明项目优势、费用、周期、风险，所有数字/名称必须来自知识库，不得编造
+
+            4. 若学生无意向，礼貌结束，不纠缠'
+        - role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        title: 增值转化处理
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: llm_marketing
+      position:
+        x: 2800
+        y: 2003
+      positionAbsolute:
+        x: 2800
+        y: 2003
+      selected: false
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: '{{#clean_llm_marketing.text#}}'
+        desc: ''
+        selected: false
+        title: 增值转化回复
+        type: answer
+        variables:
+        - value_selector:
+          - clean_llm_marketing
+          - text
+          variable: text
+      height: 101
+      id: answer_marketing
+      position:
+        x: 3480
+        y: 2003
+      positionAbsolute:
+        x: 3480
+        y: 2003
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          logical_operator: and
+          conditions:
+          - comparison_operator: '='
+            id: cond-admin-status
+            value: '200'
+            variable_selector:
+            - http_admin
+            - status_code
+        - case_id: status_400
+          logical_operator: and
+          conditions:
+          - comparison_operator: '='
+            id: cond-admin-status-400
+            value: '400'
+            variable_selector:
+            - http_admin
+            - status_code
+        desc: 200 成功；400 视为参数不足，保留草稿继续追问；其它失败
+        selected: false
+        title: 行政提交结果判断
+        type: if-else
+      height: 126
+      id: check_admin
+      position:
+        x: 4500
+        y: 80
+      positionAbsolute:
+        x: 4500
+        y: 80
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: 很抱歉，本次行政申请提交未成功（服务返回状态码 {{#http_admin.status_code#}}）。请稍后重试；若多次失败，请联系老师或人工客服处理。
+        desc: ''
+        selected: false
+        title: 行政服务提交失败
+        type: answer
+        variables:
+        - value_selector:
+          - http_admin
+          - status_code
+          variable: status_code
+      height: 101
+      id: answer_admin_fail
+      position:
+        x: 4840
+        y: 370
+      positionAbsolute:
+        x: 4840
+        y: 370
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: '='
+            id: cond-psychology-status
+            value: '200'
+            variable_selector:
+            - http_psychology
+            - status_code
+          id: 'true'
+          logical_operator: and
+        desc: 只有后端返回 200 才视为记录成功
+        selected: false
+        title: 心理记录结果判断
+        type: if-else
+      height: 126
+      id: check_psychology
+      position:
+        x: 3820
+        y: 660
+      positionAbsolute:
+        x: 3820
+        y: 660
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: 你的情绪记录暂时未能保存（服务返回状态码 {{#http_psychology.status_code#}}）。如果你现在很难受，请直接联系学校心理中心或信任的老师同学；紧急情况请拨打当地紧急求助电话。
+        desc: ''
+        selected: false
+        title: 心理关怀记录失败
+        type: answer
+        variables:
+        - value_selector:
+          - http_psychology
+          - status_code
+          variable: status_code
+      height: 101
+      id: answer_psychology_fail
+      position:
+        x: 4160
+        y: 805
+      positionAbsolute:
+        x: 4160
+        y: 805
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          logical_operator: and
+          conditions:
+          - comparison_operator: '='
+            id: cond-feedback-status
+            value: '200'
+            variable_selector:
+            - http_feedback
+            - status_code
+        - case_id: status_400
+          logical_operator: and
+          conditions:
+          - comparison_operator: '='
+            id: cond-feedback-status-400
+            value: '400'
+            variable_selector:
+            - http_feedback
+            - status_code
+        desc: 200 成功；400 视为内容不足，保留草稿继续追问；其它失败
+        selected: false
+        title: 工单提交结果判断
+        type: if-else
+      height: 126
+      id: check_feedback
+      position:
+        x: 4500
+        y: 950
+      positionAbsolute:
+        x: 4500
+        y: 950
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: 很抱歉，本次投诉/建议提交未成功（服务返回状态码 {{#http_feedback.status_code#}}）。请稍后重试；若多次失败，请联系老师或人工客服处理。
+        desc: ''
+        selected: false
+        title: 售后反馈提交失败
+        type: answer
+        variables:
+        - value_selector:
+          - http_feedback
+          - status_code
+          variable: status_code
+      height: 101
+      id: answer_feedback_fail
+      position:
+        x: 4840
+        y: 1240
+      positionAbsolute:
+        x: 4840
+        y: 1240
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "import json\n\ndef main(student_id: str, query: str) -> dict:\n    return {\n        'student_id_json': json.dumps(student_id or '', ensure_ascii=False),\n        'content_json': json.dumps(query\
+          \ or '', ensure_ascii=False),\n    }\n"
+        code_language: python3
+        desc: 对学号与原始输入做 JSON 转义，避免 HTTP body 因引号/换行而非法
+        outputs:
+          content_json:
+            children: null
+            type: string
+          student_id_json:
+            children: null
+            type: string
+        selected: false
+        title: 请求参数转义
+        type: code
+        variables:
+        - value_selector:
+          - merge_student
+          - student_id
+          variable: student_id
+        - value_selector:
+          - sys
+          - query
+          variable: query
+      height: 87
+      id: escape
+      position:
+        x: 1100
+        y: 80
+      positionAbsolute:
+        x: 1100
+        y: 80
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: '{"student_id": {{#escape.student_id_json#}}}'
+          type: json
+        desc: 查询本人成绩与学业节点
+        headers: 'Content-Type: application/json
+
+          Authorization: Bearer {{#env.INTERNAL_API_TOKEN#}}'
+        method: post
+        outputs:
+          body:
+            children: null
+            type: object
+          files:
+            children: null
+            type: array[file]
+          headers:
+            children: null
+            type: object
+          status_code:
+            children: null
+            type: number
+        params: ''
+        selected: false
+        timeout:
+          max_connect_timeout: 10
+          max_read_timeout: 30
+          max_write_timeout: 30
+        title: 查询学业数据
+        type: http-request
+        url: '{{#env.FASTAPI_BASE_URL#}}/student_agent/学业考务'
+        variables: []
+        retry_config:
+          max_retries: 3
+          retry_interval: 100
+          retry_enabled: true
+      height: 120
+      id: http_academic
+      position:
+        x: 2800
+        y: 1530
+      positionAbsolute:
+        x: 2800
+        y: 1530
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: '{"student_id": {{#escape.student_id_json#}}}'
+          type: json
+        desc: 查询本人行政申请/工单/留学申请进度
+        headers: 'Content-Type: application/json
+
+          Authorization: Bearer {{#env.INTERNAL_API_TOKEN#}}'
+        method: post
+        outputs:
+          body:
+            children: null
+            type: object
+          files:
+            children: null
+            type: array[file]
+          headers:
+            children: null
+            type: object
+          status_code:
+            children: null
+            type: number
+        params: ''
+        selected: false
+        timeout:
+          max_connect_timeout: 10
+          max_read_timeout: 30
+          max_write_timeout: 30
+        title: 查询进度数据
+        type: http-request
+        url: '{{#env.FASTAPI_BASE_URL#}}/student_agent/进度追踪'
+        variables: []
+        retry_config:
+          max_retries: 3
+          retry_interval: 100
+          retry_enabled: true
+      height: 120
+      id: http_progress
+      position:
+        x: 2800
+        y: 1694
+      positionAbsolute:
+        x: 2800
+        y: 1694
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "import json\nimport re\nfrom datetime import datetime, timedelta, timezone\n\nPENDING_PREFIX = re.compile(r'^（上一轮待补充事项：[^）]*）')\nTIME_RE = re.compile(r'(上午|早上|中午|下午|晚上)?\\s*(\\d{1,2})\\s*(?:[:：]\\\
+          s*(\\d{1,2})|点)(?:\\s*(\\d{1,2})\\s*分)?')\nDATE_CN_RE = re.compile(r'(\\d{4})\\s*[-/年]\\s*(\\d{1,2})\\s*[-/月]\\s*(\\d{1,2})')\nDATE_MD_RE = re.compile(r'(\\d{1,2})\\s*月\\s*(\\d{1,2})\\s*[日号]?')\n\
+          WEEK_RE = re.compile(r'(下下|下)?(?:周|星期)([一二三四五六日天])')\nWD_MAP = {'一': 0, '二': 1, '三': 2, '四': 3, '五': 4, '六': 5, '日': 6, '天': 6}\n\ndef _now():\n    return (datetime.now(timezone.utc) + timedelta(hours=8)).replace(tzinfo=None)\n\
+          \ndef _parse_date(q, now):\n    m = DATE_CN_RE.search(q)\n    if m:\n        try:\n            return datetime(int(m.group(1)), int(m.group(2)), int(m.group(3))).date()\n        except ValueError:\n\
+          \            pass\n    m = DATE_MD_RE.search(q)\n    if m:\n        try:\n            d = datetime(now.year, int(m.group(1)), int(m.group(2))).date()\n            if d < now.date():\n        \
+          \        d = d.replace(year=now.year + 1)\n            return d\n        except ValueError:\n            pass\n    for kw, delta in (('大后天', 3), ('后天', 2), ('明天', 1), ('今天', 0)):\n        if kw\
+          \ in q:\n            return (now + timedelta(days=delta)).date()\n    m = WEEK_RE.search(q)\n    if m:\n        prefix, ch = m.group(1) or '', m.group(2)\n        target = WD_MAP[ch]\n       \
+          \ next_monday = (7 - now.weekday()) % 7\n        if next_monday == 0:\n            next_monday = 7\n        if prefix == '下':\n            days = next_monday + target\n        elif prefix == '下下':\n\
+          \            days = next_monday + 7 + target\n        else:\n            days = (target - now.weekday()) % 7\n            if days == 0:\n                days = 7\n        return (now + timedelta(days=days)).date()\n\
+          \    return None\n\ndef _parse_times(q):\n    out = []\n    for m in TIME_RE.finditer(q):\n        period = m.group(1) or ''\n        hour = int(m.group(2))\n        minute = int(m.group(3) or\
+          \ m.group(4) or 0)\n        if period in ('下午', '晚上') and hour < 12:\n            hour += 12\n        if period == '中午' and hour < 11:\n            hour += 12\n        if 0 <= hour <= 23 and 0\
+          \ <= minute <= 59:\n            out.append((hour, minute))\n    return out\n\ndef _strip_time_text(q):\n    t = TIME_RE.sub('', q)\n    t = DATE_CN_RE.sub('', t)\n    t = DATE_MD_RE.sub('', t)\n\
+          \    t = WEEK_RE.sub('', t)\n    for kw in ('大后天', '后天', '明天', '今天', '上午', '早上', '中午', '下午', '晚上', '到', '至'):\n        t = t.replace(kw, '')\n    return re.sub(r'[\\s，,。、;；:：\\-—~～]', '', t)\n\
+          \ndef main(query: str, draft: str) -> dict:\n    raw = PENDING_PREFIX.sub('', (query or '').strip()).strip()\n    now = _now()\n    try:\n        state = json.loads(draft) if draft else {}\n \
+          \   except Exception:\n        state = {}\n    if not isinstance(state, dict):\n        state = {}\n\n    service_type = state.get('service_type') or '请假'\n    if any(k in raw for k in ('缓考',\
+          \ '补考', '缓修')):\n        service_type = '缓考'\n    elif any(k in raw for k in ('证明', '开具')):\n        service_type = '证明开具'\n\n    # 纯时间补充时沿用上一轮事由，否则以本轮原文作为事由\n    if _strip_time_text(raw):\n \
+          \       content = raw\n    else:\n        content = state.get('content') or raw\n    state['content'] = content\n    state['service_type'] = service_type\n\n    date = _parse_date(raw, now)\n\
+          \    if date:\n        state['date'] = date.isoformat()\n    times = _parse_times(raw)\n    if len(times) >= 2:\n        state['start_hm'] = '%02d:%02d' % times[0]\n        state['end_hm'] = '%02d:%02d'\
+          \ % times[1]\n    elif len(times) == 1:\n        hm = '%02d:%02d' % times[0]\n        if state.get('start_hm') and not state.get('end_hm'):\n            state['end_hm'] = hm\n        else:\n \
+          \           state['start_hm'] = hm\n\n    start_time = ''\n    end_time = ''\n    if state.get('date') and state.get('start_hm'):\n        start_time = '%s %s:00' % (state['date'], state['start_hm'])\n\
+          \    if state.get('date') and state.get('end_hm'):\n        end_time = '%s %s:00' % (state['date'], state['end_hm'])\n\n    missing = []\n    if service_type == '请假':\n        if not state.get('date'):\n\
+          \            missing.append('日期')\n        if not state.get('start_hm'):\n            missing.append('开始时间')\n        if not state.get('end_hm'):\n            missing.append('结束时间')\n\n    if\
+          \ missing:\n        head = '请一次性把%s信息补全（还缺：%s）：' % (service_type, '、'.join(missing))\n    else:\n        head = '请核对并一次性重新提供%s信息（接口校验未通过）：' % service_type\n    ask_text = (\n        head + '\\\
+          n'\n        '1. 日期：例如 12月1日 / 明天\\n'\n        '2. 开始时间：例如 09:00\\n'\n        '3. 结束时间：例如 12:00\\n'\n        '4. 事由：例如 感冒就医（不填则沿用你刚才的描述）\\n'\n        '已收到：日期 %s；开始 %s；结束 %s；事由 %s\\n'\n        '可直接回复：12月1日9点到12点，事由感冒'\n\
+          \    ) % (\n        state.get('date') or '未提供', start_time or '未提供',\n        end_time or '未提供', content or '未提供',\n    )\n    return {\n        'service_type': service_type,\n        'start_time':\
+          \ start_time,\n        'end_time': end_time,\n        'content': content,\n        'content_json': json.dumps(content, ensure_ascii=False),\n        'draft_json': json.dumps(state, ensure_ascii=False),\n\
+          \        'params_complete': len(missing) == 0,\n        'missing': '、'.join(missing),\n        'ask_text': ask_text,\n    }\n"
+        code_language: python3
+        desc: 合并会话草稿与本轮输入，判断请假参数是否齐全；不齐时生成统一追问模板
+        outputs:
+          service_type:
+            children: null
+            type: string
+          start_time:
+            children: null
+            type: string
+          end_time:
+            children: null
+            type: string
+          content:
+            children: null
+            type: string
+          content_json:
+            children: null
+            type: string
+          draft_json:
+            children: null
+            type: string
+          params_complete:
+            children: null
+            type: boolean
+          missing:
+            children: null
+            type: string
+          ask_text:
+            children: null
+            type: string
+        selected: false
+        title: 行政参数收集与校验
+        type: code
+        variables:
+        - value_selector:
+          - context_query
+          - query
+          variable: query
+        - value_selector:
+          - conversation
+          - leave_draft
+          variable: draft
+      height: 87
+      id: leave_check
+      position:
+        x: 2800
+        y: 80
+      positionAbsolute:
+        x: 2800
+        y: 80
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: cond-leave-time
+            value: 'true'
+            variable_selector:
+            - leave_check
+            - params_complete
+          id: 'true'
+          logical_operator: and
+        desc: 参数齐全才提交，否则保存草稿并重复同一追问模板
+        selected: false
+        title: 请假参数是否齐全
+        type: if-else
+      height: 126
+      id: check_leave_time
+      position:
+        x: 3140
+        y: 80
+      positionAbsolute:
+        x: 3140
+        y: 80
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: '{{#leave_check.ask_text#}}'
+        desc: ''
+        selected: false
+        title: 请假信息一次性追问
+        type: answer
+        variables:
+        - value_selector:
+          - leave_check
+          - ask_text
+          variable: ask_text
+      height: 101
+      id: answer_leave_ask
+      position:
+        x: 3820
+        y: 515
+      positionAbsolute:
+        x: 3820
+        y: 515
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: 抱歉，这个问题暂时不在我的服务范围内。我只能帮你处理行政服务（请假/证明）、心理关怀、售后反馈、学业考务、进度查询、海外生活支持和学历提升咨询——可以问我其中任意一项。
+        desc: ''
+        selected: false
+        title: 兜底回复
+        type: answer
+        variables: []
+      height: 101
+      id: answer_fallback
+      position:
+        x: 2800
+        y: 2148
+      positionAbsolute:
+        x: 2800
+        y: 2148
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "import re\n\n\ndef main(text: str) -> dict:\n    t = text or ''\n    t = re.sub(r'<think>.*?</think>', '', t, flags=re.S | re.I)\n    t = re.sub(r'<think>.*$', '', t, flags=re.S | re.I)\n\
+          \    t = re.sub(r'</?think>', '', t, flags=re.I)\n    return {'text': t.strip()}\n"
+        code_language: python3
+        desc: 去掉模型回复中的 <think> 推理内容
+        outputs:
+          text:
+            children: null
+            type: string
+        selected: false
+        title: 清洗模型回复
+        type: code
+        variables:
+        - value_selector:
+          - llm_psychology
+          - text
+          variable: text
+      height: 87
+      id: clean_llm_psychology
+      position:
+        x: 3140
+        y: 660
+      positionAbsolute:
+        x: 3140
+        y: 660
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "import re\n\n\ndef main(text: str) -> dict:\n    t = text or ''\n    t = re.sub(r'<think>.*?</think>', '', t, flags=re.S | re.I)\n    t = re.sub(r'<think>.*$', '', t, flags=re.S | re.I)\n\
+          \    t = re.sub(r'</?think>', '', t, flags=re.I)\n    return {'text': t.strip()}\n"
+        code_language: python3
+        desc: 去掉模型回复中的 <think> 推理内容
+        outputs:
+          text:
+            children: null
+            type: string
+        selected: false
+        title: 清洗模型回复
+        type: code
+        variables:
+        - value_selector:
+          - llm_academic
+          - text
+          variable: text
+      height: 87
+      id: clean_llm_academic
+      position:
+        x: 3480
+        y: 1539
+      positionAbsolute:
+        x: 3480
+        y: 1539
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "import re\n\n\ndef main(text: str) -> dict:\n    t = text or ''\n    t = re.sub(r'<think>.*?</think>', '', t, flags=re.S | re.I)\n    t = re.sub(r'<think>.*$', '', t, flags=re.S | re.I)\n\
+          \    t = re.sub(r'</?think>', '', t, flags=re.I)\n    return {'text': t.strip()}\n"
+        code_language: python3
+        desc: 去掉模型回复中的 <think> 推理内容
+        outputs:
+          text:
+            children: null
+            type: string
+        selected: false
+        title: 清洗模型回复
+        type: code
+        variables:
+        - value_selector:
+          - llm_progress
+          - text
+          variable: text
+      height: 87
+      id: clean_llm_progress
+      position:
+        x: 3480
+        y: 1703
+      positionAbsolute:
+        x: 3480
+        y: 1703
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "import re\n\n\ndef main(text: str) -> dict:\n    t = text or ''\n    t = re.sub(r'<think>.*?</think>', '', t, flags=re.S | re.I)\n    t = re.sub(r'<think>.*$', '', t, flags=re.S | re.I)\n\
+          \    t = re.sub(r'</?think>', '', t, flags=re.I)\n    return {'text': t.strip()}\n"
+        code_language: python3
+        desc: 去掉模型回复中的 <think> 推理内容
+        outputs:
+          text:
+            children: null
+            type: string
+        selected: false
+        title: 清洗模型回复
+        type: code
+        variables:
+        - value_selector:
+          - llm_life
+          - text
+          variable: text
+      height: 87
+      id: clean_llm_life
+      position:
+        x: 3140
+        y: 1858
+      positionAbsolute:
+        x: 3140
+        y: 1858
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "import re\n\n\ndef main(text: str) -> dict:\n    t = text or ''\n    t = re.sub(r'<think>.*?</think>', '', t, flags=re.S | re.I)\n    t = re.sub(r'<think>.*$', '', t, flags=re.S | re.I)\n\
+          \    t = re.sub(r'</?think>', '', t, flags=re.I)\n    return {'text': t.strip()}\n"
+        code_language: python3
+        desc: 去掉模型回复中的 <think> 推理内容
+        outputs:
+          text:
+            children: null
+            type: string
+        selected: false
+        title: 清洗模型回复
+        type: code
+        variables:
+        - value_selector:
+          - llm_marketing
+          - text
+          variable: text
+      height: 87
+      id: clean_llm_marketing
+      position:
+        x: 3140
+        y: 2003
+      positionAbsolute:
+        x: 3140
+        y: 2003
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "import json\n\ndef main(body, service_type, start_time, end_time, content) -> dict:\n    if isinstance(body, str):\n        try:\n            body = json.loads(body)\n        except ValueError:\n\
+          \            body = None\n    data = body.get('data') if isinstance(body, dict) else None\n    if not data:\n        return {'receipt': '提交结果未知，请到「进度追踪」查看。'}\n    rid = data.get('id')\n    status\
+          \ = data.get('status')\n    approver = data.get('approver_id')\n    approver_text = ('审批人 ID %s' % approver) if approver else '审批人待分配'\n    if data.get('duplicate'):\n        text = '该%s申请此前已提交过，本次未重复建单（单号\
+          \ %s，状态 %s，%s）。' % (\n            service_type, rid, status, approver_text)\n    else:\n        text = '已提交%s申请（单号 %s，状态 %s，%s）。' % (\n            service_type, rid, status, approver_text)\n \
+          \   if service_type == '请假' and start_time and end_time:\n        text += '\\n请假时间：%s 至 %s；事由：%s' % (start_time, end_time, content)\n    else:\n        text += '\\n事由：%s' % (content or '')\n \
+          \   warning = data.get('warning')\n    if warning:\n        text += '\\n提示：%s' % warning\n    return {'receipt': text}\n"
+        code_language: python3
+        desc: 把 HTTP 回执字段压平成一句话，供 answer 直接引用
+        outputs:
+          receipt:
+            children: null
+            type: string
+        selected: false
+        title: 回执格式化
+        type: code
+        variables:
+        - value_selector:
+          - http_admin
+          - body
+          variable: body
+        - value_selector:
+          - leave_check
+          - service_type
+          variable: service_type
+        - value_selector:
+          - leave_check
+          - start_time
+          variable: start_time
+        - value_selector:
+          - leave_check
+          - end_time
+          variable: end_time
+        - value_selector:
+          - leave_check
+          - content
+          variable: content
+      height: 87
+      id: receipt_admin
+      position:
+        x: 4160
+        y: 80
+      positionAbsolute:
+        x: 4160
+        y: 80
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "import json\n\ndef main(body) -> dict:\n    if isinstance(body, str):\n        try:\n            body = json.loads(body)\n        except ValueError:\n            body = None\n    data = body.get('data')\
+          \ if isinstance(body, dict) else None\n    if not data:\n        return {'receipt': '提交结果未知，请到「进度追踪」查看。'}\n    rid = data.get('id')\n    status = data.get('status')\n    hours = data.get('expected_hours')\n\
+          \    if data.get('duplicate'):\n        text = '该投诉/建议此前已提交过，本次未重复建单（工单号 %s，状态 %s，预计 %s 小时内处理）。' % (\n            rid, status, hours)\n    else:\n        text = '已提交投诉/建议工单（工单号 %s，状态 %s，预计 %s\
+          \ 小时内处理）。' % (\n            rid, status, hours)\n    summary = data.get('summary')\n    if summary:\n        text += '\\n摘要：%s' % summary\n    return {'receipt': text}\n"
+        code_language: python3
+        desc: 把 HTTP 回执字段压平成一句话，供 answer 直接引用
+        outputs:
+          receipt:
+            children: null
+            type: string
+        selected: false
+        title: 回执格式化
+        type: code
+        variables:
+        - value_selector:
+          - http_feedback
+          - body
+          variable: body
+      height: 87
+      id: receipt_feedback
+      position:
+        x: 4160
+        y: 950
+      positionAbsolute:
+        x: 4160
+        y: 950
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "def main(input_id: str, conv_id: str) -> dict:\n    sid = (input_id or '').strip() or (conv_id or '').strip()\n    return {'student_id': sid}\n"
+        code_language: python3
+        desc: 本轮输入为空时复用会话中保存的学号
+        outputs:
+          student_id:
+            children: null
+            type: string
+        selected: false
+        title: 合并学号
+        type: code
+        variables:
+        - value_selector:
+          - start
+          - student_id
+          variable: input_id
+        - value_selector:
+          - conversation
+          - student_id
+          variable: conv_id
+      height: 87
+      id: merge_student
+      position:
+        x: 420
+        y: 80
+      positionAbsolute:
+        x: 420
+        y: 80
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        desc: 把本轮学号写入会话变量，供后续轮次使用
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - merge_student
+          - student_id
+          variable_selector:
+          - conversation
+          - student_id
+        selected: false
+        title: 保存学号
+        type: assigner
+        version: '2'
+      height: 87
+      id: save_student
+      position:
+        x: 760
+        y: 80
+      positionAbsolute:
+        x: 760
+        y: 80
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "def main(query: str, pending: str, pending_feedback: str) -> dict:\n    q = (query or '').strip()\n    p = (pending or '').strip()\n    pf = (pending_feedback or '').strip()\n    if p:\n\
+          \        return {'query': '（上一轮待补充事项：%s）%s' % (p, q),\n                'has_pending': True, 'has_pending_feedback': False}\n    if pf:\n        return {'query': '（上一轮待补充事项：%s）%s' % (pf, q),\n\
+          \                'has_pending': False, 'has_pending_feedback': True}\n    return {'query': q, 'has_pending': False, 'has_pending_feedback': False}\n"
+        code_language: python3
+        desc: 拼接待补充事项上下文，分别标记行政/售后是否有未完成事项
+        outputs:
+          query:
+            children: null
+            type: string
+          has_pending:
+            children: null
+            type: boolean
+          has_pending_feedback:
+            children: null
+            type: boolean
+        selected: false
+        title: 拼接上下文
+        type: code
+        variables:
+        - value_selector:
+          - sys
+          - query
+          variable: query
+        - value_selector:
+          - conversation
+          - pending_admin
+          variable: pending
+        - value_selector:
+          - conversation
+          - pending_feedback
+          variable: pending_feedback
+      height: 87
+      id: context_query
+      position:
+        x: 1440
+        y: 80
+      positionAbsolute:
+        x: 1440
+        y: 80
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        desc: 更新会话中的待补充事项
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - leave_check
+          - service_type
+          variable_selector:
+          - conversation
+          - pending_admin
+        - input_type: variable
+          operation: over-write
+          value:
+          - leave_check
+          - draft_json
+          variable_selector:
+          - conversation
+          - leave_draft
+        selected: false
+        title: 记录待补充事项
+        type: assigner
+        version: '2'
+      height: 87
+      id: save_pending
+      position:
+        x: 3480
+        y: 515
+      positionAbsolute:
+        x: 3480
+        y: 515
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        desc: 更新会话中的待补充事项
+        items:
+        - input_type: constant
+          operation: over-write
+          value: ''
+          variable_selector:
+          - conversation
+          - pending_admin
+        - input_type: constant
+          operation: over-write
+          value: ''
+          variable_selector:
+          - conversation
+          - leave_draft
+        selected: false
+        title: 清空待补充事项
+        type: assigner
+        version: '2'
+      height: 87
+      id: clear_pending
+      position:
+        x: 4840
+        y: 80
+      positionAbsolute:
+        x: 4840
+        y: 80
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          logical_operator: and
+          conditions:
+          - comparison_operator: is
+            id: cond-has-pending
+            value: 'true'
+            variable_selector:
+            - context_query
+            - has_pending
+        desc: 有待补充事项时直接续办，跳过意图分类，避免补充内容被误判
+        selected: false
+        title: 是否延续待补充事项
+        type: if-else
+      height: 126
+      id: check_pending
+      position:
+        x: 1780
+        y: 80
+      positionAbsolute:
+        x: 1780
+        y: 80
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        desc: 提交前暂存事项类型与草稿，400 时可直接继续追问
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - leave_check
+          - service_type
+          variable_selector:
+          - conversation
+          - pending_admin
+        - input_type: variable
+          operation: over-write
+          value:
+          - leave_check
+          - draft_json
+          variable_selector:
+          - conversation
+          - leave_draft
+        selected: false
+        title: 暂存待提交信息
+        type: assigner
+        version: '2'
+      height: 87
+      id: save_draft
+      position:
+        x: 3480
+        y: 80
+      positionAbsolute:
+        x: 3480
+        y: 80
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "import json\n\ndef main(body) -> dict:\n    if isinstance(body, str):\n        try:\n            body = json.loads(body)\n        except ValueError:\n            body = None\n    detail =\
+          \ ''\n    if isinstance(body, dict):\n        detail = body.get('detail') or body.get('message') or ''\n        if isinstance(detail, list):\n            parts = []\n            for item in detail:\n\
+          \                if isinstance(item, dict):\n                    parts.append(str(item.get('msg') or item))\n                else:\n                    parts.append(str(item))\n            detail\
+          \ = '；'.join(parts)\n        elif not isinstance(detail, str):\n            detail = str(detail)\n        if not detail:\n            detail = str(body)[:200]\n    return {'error_text': (detail\
+          \ or '参数校验未通过')[:200]}\n"
+        code_language: python3
+        desc: 提取接口 400 的 detail，供续问模板展示
+        outputs:
+          error_text:
+            children: null
+            type: string
+        selected: false
+        title: 接口错误提取
+        type: code
+        variables:
+        - value_selector:
+          - http_admin
+          - body
+          variable: body
+      height: 87
+      id: api_error
+      position:
+        x: 4840
+        y: 225
+      positionAbsolute:
+        x: 4840
+        y: 225
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: '本次提交未成功（状态码 {{#http_admin.status_code#}}）。接口提示：{{#api_error.error_text#}}
+
+
+          {{#leave_check.ask_text#}}'
+        desc: 接口返回 400 时展示原因并重复同一追问模板
+        selected: false
+        title: 参数不足继续追问
+        type: answer
+        variables:
+        - value_selector:
+          - http_admin
+          - status_code
+          variable: status_code
+        - value_selector:
+          - api_error
+          - error_text
+          variable: error_text
+        - value_selector:
+          - leave_check
+          - ask_text
+          variable: ask_text
+      height: 101
+      id: answer_api_ask
+      position:
+        x: 5180
+        y: 225
+      positionAbsolute:
+        x: 5180
+        y: 225
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          logical_operator: and
+          conditions:
+          - comparison_operator: is
+            id: cond-has-pending-feedback
+            value: 'true'
+            variable_selector:
+            - context_query
+            - has_pending_feedback
+        desc: 有待补充反馈时直接续办，跳过意图分类
+        selected: false
+        title: 是否延续待补充反馈
+        type: if-else
+      height: 126
+      id: check_pending_feedback
+      position:
+        x: 2120
+        y: 80
+      positionAbsolute:
+        x: 2120
+        y: 80
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "import json\nimport re\n\nPENDING_PREFIX = re.compile(r'^（上一轮待补充事项：[^）]*）')\nINTENT_RE = re.compile(r'(我要|我想|我需要|帮我|麻烦|申请|提交|发起|进行)?\\s*(投诉|建议|反馈|评价|举报)')\n\ndef _substantive(raw):\n    t\
+          \ = INTENT_RE.sub('', raw)\n    t = re.sub(r'[\\s，,。、;；:：!！?？~～\\-—]', '', t)\n    if len(t) >= 3:\n        return True\n    return any(k in raw for k in (\n        '因为', '问题', '情况', '希望', '建议',\
+          \ '要求', '经过', '时间', '地点',\n        '人员', '食堂', '宿舍', '老师', '课程', '费用'))\n\ndef main(query: str, draft: str) -> dict:\n    raw = PENDING_PREFIX.sub('', (query or '').strip()).strip()\n    try:\n\
+          \        state = json.loads(draft) if draft else {}\n    except Exception:\n        state = {}\n    if not isinstance(state, dict):\n        state = {}\n    prev = (state.get('detail') or '').strip()\n\
+          \    if _substantive(raw):\n        detail = (prev + '；' + raw) if (prev and prev not in raw) else raw\n    else:\n        detail = prev\n    state['detail'] = detail\n    params_complete = bool(detail.strip())\n\
+          \    ask_text = (\n        '请一次性把投诉/建议内容说清楚，便于我生成工单：\\n'\n        '1. 发生了什么：时间、地点、涉及人员、经过\\n'\n        '2. 你的诉求：希望如何处理（可选）\\n'\n        '3. 联系方式（可选）\\n'\n        '已收到：%s\\n'\n        '可直接回复：11月28日中午在二食堂吃到异物，希望排查卫生并回复处理结果'\n\
+          \    ) % (detail or '未提供')\n    return {\n        'content': detail or raw,\n        'content_json': json.dumps(detail or raw, ensure_ascii=False),\n        'draft_json': json.dumps(state, ensure_ascii=False),\n\
+          \        'params_complete': params_complete,\n        'ask_text': ask_text,\n    }\n"
+        code_language: python3
+        desc: 合并会话草稿与本轮输入，判断投诉内容是否足够生成工单
+        outputs:
+          content:
+            children: null
+            type: string
+          content_json:
+            children: null
+            type: string
+          draft_json:
+            children: null
+            type: string
+          params_complete:
+            children: null
+            type: boolean
+          ask_text:
+            children: null
+            type: string
+        selected: false
+        title: 反馈内容收集与校验
+        type: code
+        variables:
+        - value_selector:
+          - context_query
+          - query
+          variable: query
+        - value_selector:
+          - conversation
+          - feedback_draft
+          variable: draft
+      height: 87
+      id: feedback_collect
+      position:
+        x: 2800
+        y: 950
+      positionAbsolute:
+        x: 2800
+        y: 950
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          logical_operator: and
+          conditions:
+          - comparison_operator: is
+            id: cond-feedback-params
+            value: 'true'
+            variable_selector:
+            - feedback_collect
+            - params_complete
+        desc: 内容足够才建单，否则保存草稿并重复同一追问模板
+        selected: false
+        title: 反馈内容是否齐全
+        type: if-else
+      height: 126
+      id: check_feedback_params
+      position:
+        x: 3140
+        y: 950
+      positionAbsolute:
+        x: 3140
+        y: 950
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        desc: 提交前暂存反馈草稿，400 时可直接续问
+        items:
+        - input_type: constant
+          operation: over-write
+          value: 投诉或建议
+          variable_selector:
+          - conversation
+          - pending_feedback
+        - input_type: variable
+          operation: over-write
+          value:
+          - feedback_collect
+          - draft_json
+          variable_selector:
+          - conversation
+          - feedback_draft
+        selected: false
+        title: 暂存待提交反馈
+        type: assigner
+        version: '2'
+      height: 87
+      id: save_feedback_draft
+      position:
+        x: 3480
+        y: 950
+      positionAbsolute:
+        x: 3480
+        y: 950
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        desc: 内容不足时记录待补充状态与草稿
+        items:
+        - input_type: constant
+          operation: over-write
+          value: 投诉或建议
+          variable_selector:
+          - conversation
+          - pending_feedback
+        - input_type: variable
+          operation: over-write
+          value:
+          - feedback_collect
+          - draft_json
+          variable_selector:
+          - conversation
+          - feedback_draft
+        selected: false
+        title: 记录待补充反馈
+        type: assigner
+        version: '2'
+      height: 87
+      id: save_feedback_pending
+      position:
+        x: 3480
+        y: 1385
+      positionAbsolute:
+        x: 3480
+        y: 1385
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        desc: 工单创建成功后清空反馈待补充状态
+        items:
+        - input_type: constant
+          operation: over-write
+          value: ''
+          variable_selector:
+          - conversation
+          - pending_feedback
+        - input_type: constant
+          operation: over-write
+          value: ''
+          variable_selector:
+          - conversation
+          - feedback_draft
+        selected: false
+        title: 清空反馈草稿
+        type: assigner
+        version: '2'
+      height: 87
+      id: clear_feedback_pending
+      position:
+        x: 4840
+        y: 950
+      positionAbsolute:
+        x: 4840
+        y: 950
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "import json\n\ndef main(body) -> dict:\n    if isinstance(body, str):\n        try:\n            body = json.loads(body)\n        except ValueError:\n            body = None\n    detail =\
+          \ ''\n    if isinstance(body, dict):\n        detail = body.get('detail') or body.get('message') or ''\n        if isinstance(detail, list):\n            parts = []\n            for item in detail:\n\
+          \                if isinstance(item, dict):\n                    parts.append(str(item.get('msg') or item))\n                else:\n                    parts.append(str(item))\n            detail\
+          \ = '；'.join(parts)\n        elif not isinstance(detail, str):\n            detail = str(detail)\n        if not detail:\n            detail = str(body)[:200]\n    return {'error_text': (detail\
+          \ or '参数校验未通过')[:200]}\n"
+        code_language: python3
+        desc: 提取接口 400 的 detail，供续问模板展示
+        outputs:
+          error_text:
+            children: null
+            type: string
+        selected: false
+        title: 反馈接口错误提取
+        type: code
+        variables:
+        - value_selector:
+          - http_feedback
+          - body
+          variable: body
+      height: 87
+      id: feedback_api_error
+      position:
+        x: 4840
+        y: 1095
+      positionAbsolute:
+        x: 4840
+        y: 1095
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: '{{#feedback_collect.ask_text#}}'
+        desc: ''
+        selected: false
+        title: 反馈内容一次性追问
+        type: answer
+        variables:
+        - value_selector:
+          - feedback_collect
+          - ask_text
+          variable: ask_text
+      height: 101
+      id: answer_feedback_ask
+      position:
+        x: 3820
+        y: 1385
+      positionAbsolute:
+        x: 3820
+        y: 1385
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: '本次提交未成功（状态码 {{#http_feedback.status_code#}}）。接口提示：{{#feedback_api_error.error_text#}}
+
+
+          {{#feedback_collect.ask_text#}}'
+        desc: ''
+        selected: false
+        title: 反馈参数不足继续追问
+        type: answer
+        variables:
+        - value_selector:
+          - http_feedback
+          - status_code
+          variable: status_code
+        - value_selector:
+          - feedback_api_error
+          - error_text
+          variable: error_text
+        - value_selector:
+          - feedback_collect
+          - ask_text
+          variable: ask_text
+      height: 101
+      id: answer_feedback_api_ask
+      position:
+        x: 5180
+        y: 1095
+      positionAbsolute:
+        x: 5180
+        y: 1095
+      sourcePosition: null
+      targetPosition: null
+      type: custom
+      width: 241
+      zIndex: 0
+    viewport:
+      x: 0
+      y: 0
+      zoom: 0.7
+  rag_pipeline_variables: []

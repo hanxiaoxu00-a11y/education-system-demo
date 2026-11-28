@@ -8,6 +8,11 @@ import uuid
 
 import requests
 
+# 测试一律直连本地服务：本机开着系统代理（如 Clash）时，requests 会把 localhost
+# 请求也发给代理导致 Connection aborted（ISSUE-033），故显式绕过
+os.environ.setdefault('NO_PROXY', 'localhost,127.0.0.1')
+os.environ.setdefault('no_proxy', 'localhost,127.0.0.1')
+
 BASE_URL = os.environ.get('STUDENT_API_BASE', 'http://127.0.0.1:8000/student_agent')
 TIMEOUT = 90  # 部分接口会发邮件，SMTP 耗时较长
 
