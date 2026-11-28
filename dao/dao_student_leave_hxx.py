@@ -2,7 +2,7 @@ from datetime import datetime
 
 from sqlalchemy.orm import Session
 
-from db_model.StudentAffairs import StudentAdminService
+from db_model.student_admin_service import StudentAdminService
 
 
 def create_leave(db: Session, student_id: int, start_time: datetime, end_time: datetime,

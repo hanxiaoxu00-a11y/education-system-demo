@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 
-from db_model.StudentAffairs import StudentScore
+from db_model.student_score import StudentScore
 from db_model.sys_user import SysUser
 
 

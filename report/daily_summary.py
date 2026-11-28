@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 
 from config import settings
 from db_manager import session_maker
-from db_model.emp_daily_report import EmployeeDailyReport
+from db_model.employee_daily_report import EmployeeDailyReport
 from db_model.org import EmployeeInfo
 from report.mail_sender import send_mail
 

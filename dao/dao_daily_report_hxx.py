@@ -2,7 +2,7 @@ from datetime import date, datetime, timedelta
 
 from sqlalchemy.orm import Session
 
-from db_model.emp_daily_report import EmployeeDailyReport
+from db_model.employee_daily_report import EmployeeDailyReport
 from db_model.org import EmployeeInfo
 
 # 领导岗位关键词

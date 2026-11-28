@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from config import settings
 from db_manager import session_maker
-from db_model.StudentAffairs import StudentFeedbackTicket
+from db_model.student_feedback_ticket import StudentFeedbackTicket
 from db_model.org import EmployeeInfo
 from report.mail_sender import send_mail
 
