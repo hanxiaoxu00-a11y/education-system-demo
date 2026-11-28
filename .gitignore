@@ -138,3 +138,6 @@ dmypy.json
 cython_debug/
 
 .idea/
+
+# dify_push.py / dify_pull.py 自动生成的备份
+backups/

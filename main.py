@@ -2,9 +2,15 @@ from fastapi import FastAPI
 import uvicorn
 from fastapi.openapi.utils import get_openapi
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pathlib import Path
+
+STATIC_DIR = Path(__file__).resolve().parent / 'static'
 
 from api.student_agent_api import student_agent_router
 from api.sys_user_api import sys_user_router
+from api.report_api import report_router
 
 from api import api_contact_hxx
 from api import api_student_score_hxx
@@ -31,15 +37,20 @@ app.add_middleware(
 
 app.include_router(student_agent_router,prefix='/student_agent',tags=["学生智能助手  |  丘桦东"])
 app.include_router(sys_user_router,prefix='/sys/user',tags=["用户管理"])
+app.include_router(report_router,prefix='/report',tags=["智能报告  |  全域经营分析"])
 
 app.include_router(api_contact_hxx.router)
 app.include_router(api_student_score_hxx.router)
 app.include_router(api_student_leave_hxx.router)
 app.include_router(api_student_feedback_hxx.router)
 
-@app.get("/")
+@app.get("/", include_in_schema=False)
 def root():
-    return {"message": "服务已启动", "docs": "/docs"}
+    """平台首页：移动端优先的轻量前端（智能报告中心 + 三大助手预留入口）"""
+    return FileResponse(STATIC_DIR / 'index.html')
+
+
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
 # 专门给 Dify 用的 Schema 端点

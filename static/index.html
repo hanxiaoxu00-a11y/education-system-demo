@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>海外留学教育平台</title>
+<style>
+  :root{
+    --primary:#2f6bff; --primary-dark:#1e4fd6; --bg:#f5f7fa; --card:#ffffff;
+    --text:#1f2937; --text-sub:#6b7280; --line:#e5e7eb;
+    --ok:#16a34a; --warn:#d97706; --danger:#dc2626;
+    --radius:12px; --shadow:0 1px 4px rgba(16,24,40,.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;
+    padding-bottom:calc(64px + env(safe-area-inset-bottom));
+  }
+  .container{max-width:680px;margin:0 auto;padding:0 16px}
+
+  header{
+    background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+    color:#fff;padding:20px 16px 16px;
+  }
+  header .container{display:flex;align-items:center;justify-content:space-between}
+  header h1{font-size:18px;font-weight:600;letter-spacing:.5px}
+  header .sub{font-size:12px;opacity:.85}
+
+  .page{display:none;padding-top:16px}
+  .page.active{display:block}
+  .page-title{font-size:16px;font-weight:600;margin:4px 0 12px}
+
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+        padding:16px;margin-bottom:14px;border:1px solid var(--line)}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media(min-width:480px){.grid-3{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(3,1fr)}}
+
+  /* 欢迎页三入口 */
+  .hero{text-align:center;padding:22px 16px 14px}
+  .hero .t{font-size:21px;font-weight:700;letter-spacing:1px}
+  .hero .d{font-size:13px;color:var(--text-sub);margin-top:8px}
+  .entry-list{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+  .entry-block{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);
+    border-radius:16px;padding:16px;box-shadow:var(--shadow);cursor:pointer;transition:transform .15s}
+  .entry-block:active{transform:scale(.98)}
+  .entry-block .ic{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:18px;font-weight:700;flex-shrink:0}
+  .entry-block .txt{flex:1}
+  .entry-block .txt .n{font-size:16px;font-weight:600}
+  .entry-block .txt .d{font-size:12.5px;color:var(--text-sub);margin-top:2px;line-height:1.5}
+  .entry-block .arw{color:#cbd5e1;font-size:20px;flex-shrink:0}
+  .ic-kefu{background:#0ea5e9}.ic-qiye{background:#2f6bff}.ic-xue{background:#16a34a}
+
+  /* 登录门禁 */
+  .login-gate{display:none;padding:10px 0}
+  .login-gate .card{max-width:420px;margin:0 auto}
+  .login-gate .g-title{font-size:16px;font-weight:600;margin-bottom:6px}
+  .login-gate .g-desc{font-size:13px;color:var(--text-sub);margin-bottom:14px}
+  .login-gate .g-center{text-align:center;padding:24px 8px}
+
+  .login-title{font-size:15px;font-weight:600;margin-bottom:12px}
+  .hint{font-size:12.5px;color:var(--text-sub);margin-top:10px}
+
+  .user-bar{display:none;background:linear-gradient(135deg,#eef4ff,#e8f1ff);border:1px solid #cfe0ff;
+    border-radius:var(--radius);padding:10px 14px;font-size:13px;margin-bottom:12px;line-height:1.7}
+  .user-bar b{color:var(--primary-dark)}
+  .user-bar .mini{color:var(--warn)}
+  .user-bar button{float:right;border:none;background:transparent;color:var(--text-sub);
+    font-size:12.5px;cursor:pointer;padding:0 2px;font-family:inherit}
+
+  .report-entry{position:relative;padding:14px 12px;border-radius:var(--radius);
+    background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+    cursor:pointer;transition:transform .15s}
+  .report-entry:active{transform:scale(.97)}
+  .report-entry .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;margin-bottom:6px}
+  .report-entry .tag.live{background:#e8f1ff;color:var(--primary)}
+  .report-entry .tag.soon{background:#f3f4f6;color:var(--text-sub)}
+  .report-entry .name{font-size:14px;font-weight:600}
+  .report-entry .desc{font-size:12px;color:var(--text-sub);margin-top:4px;line-height:1.5}
+  .report-entry.disabled{opacity:.55;cursor:not-allowed}
+
+  .agent-card{display:flex;gap:14px;align-items:flex-start}
+  .avatar{width:44px;height:44px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;
+    justify-content:center;color:#fff;font-size:17px;font-weight:600}
+  .a-kefu{background:#0ea5e9}
+  .badge-soon{display:inline-block;font-size:11px;color:var(--warn);background:#fef3c7;
+    border-radius:999px;padding:1px 8px;margin-left:6px}
+
+  .form-row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+  .field{flex:1;min-width:130px}
+  .field label{display:block;font-size:12px;color:var(--text-sub);margin-bottom:4px}
+  .field input{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;
+    font-size:14px;background:#fff;color:var(--text);font-family:inherit}
+  .btn{border:none;border-radius:8px;padding:10px 16px;font-size:14px;cursor:pointer;font-family:inherit}
+  .btn-primary{background:var(--primary);color:#fff;width:100%}
+  .btn-primary:active{background:var(--primary-dark)}
+  .btn-ghost{background:#fff;color:var(--primary);border:1px solid var(--primary)}
+  .btn[disabled]{opacity:.5;cursor:not-allowed}
+
+  .metric{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:12px;text-align:center;box-shadow:var(--shadow)}
+  .metric .num{font-size:22px;font-weight:700;color:var(--primary)}
+  .metric .num.red{color:var(--danger)}
+  .metric .lbl{font-size:12px;color:var(--text-sub);margin-top:2px}
+
+  .bar-row{margin:8px 0}
+  .bar-row .bar-lbl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--text-sub)}
+  .bar-row .bar-track{height:8px;background:#eef1f6;border-radius:999px;margin-top:4px;overflow:hidden}
+  .bar-row .bar-fill{height:100%;background:var(--primary);border-radius:999px}
+
+  .risk-item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;
+    border-radius:8px;background:#fef2f2;margin-bottom:8px;font-size:13.5px}
+  .risk-item b{color:var(--danger)}
+
+  .md h2{font-size:15.5px;margin:14px 0 8px;padding-left:8px;border-left:3px solid var(--primary)}
+  .md h3{font-size:14px;margin:10px 0 6px}
+  .md ul,.md ol{margin:6px 0 6px 18px;font-size:13.5px}
+  .md p{font-size:13.5px;margin:6px 0}
+  .md table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0}
+  .md th,.md td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+  .md th{background:#f8fafc}
+  .md strong{color:var(--primary-dark)}
+
+  .chat-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .chat-head .t{font-size:14px;font-weight:600}
+  .chat-head a{font-size:12.5px;color:var(--primary);text-decoration:none}
+  .chat-frame{width:100%;height:calc(100vh - 230px);min-height:460px;border:1px solid var(--line);
+    border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);display:block}
+  .chat-note{font-size:12px;color:var(--text-sub);margin-top:8px;text-align:center}
+
+  .hist-item{display:flex;justify-content:space-between;align-items:center;padding:11px 4px;
+    border-bottom:1px solid var(--line);cursor:pointer;font-size:13.5px}
+  .hist-item:last-child{border-bottom:none}
+  .hist-item:active{background:#f8fafc}
+  .hist-item .t{color:var(--text-sub);font-size:12px}
+
+  nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);
+    display:flex;z-index:50;padding-bottom:env(safe-area-inset-bottom)}
+  nav .tab{flex:1;text-align:center;padding:8px 0 6px;cursor:pointer;color:var(--text-sub);font-size:10.5px}
+  nav .tab .ico{width:22px;height:22px;margin:0 auto 2px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;
+    background:#eef1f6;color:var(--text-sub)}
+  nav .tab.active{color:var(--primary);font-weight:600}
+  nav .tab.active .ico{background:var(--primary);color:#fff}
+
+  #mask{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:99;display:none;
+    align-items:center;justify-content:center;flex-direction:column;color:#fff}
+  #mask .spin{width:34px;height:34px;border:3px solid rgba(255,255,255,.3);
+    border-top-color:#fff;border-radius:50%;animation:s 1s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  #mask p{margin-top:12px;font-size:14px}
+  #toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);
+    background:rgba(15,23,42,.85);color:#fff;padding:9px 16px;border-radius:8px;font-size:13px;
+    z-index:100;display:none;max-width:86vw;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div>
+      <h1>海外留学教育平台</h1>
+      <div class="sub">客服 · 员工 · 学生 三大智能助手</div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 欢迎页：三个入口（员工/学生进入后各自登录） ============ -->
+<section class="page container active" id="page-welcome">
+  <div class="hero">
+    <div class="t">欢迎来到海外留学教育平台</div>
+    <div class="d">请选择您的身份进入对应服务</div>
+  </div>
+  <div class="entry-list">
+    <div class="entry-block" id="go-kefu">
+      <div class="ic ic-kefu">客</div>
+      <div class="txt">
+        <div class="n">客服咨询</div>
+        <div class="d">访客无需登录：公司信息、留学政策、课程推荐、活动报名</div>
+      </div>
+      <div class="arw">›</div>
+    </div>
+    <div class="entry-block" id="go-qiye">
+      <div class="ic ic-qiye">员</div>
+      <div class="txt">
+        <div class="n">员工工作台</div>
+        <div class="d">员工登录后使用：新人入职、公司架构、学生综管等模块</div>
+      </div>
+      <div class="arw">›</div>
+    </div>
+    <div class="entry-block" id="go-xue">
+      <div class="ic ic-xue">学</div>
+      <div class="txt">
+        <div class="n">学生服务</div>
+        <div class="d">学生登录后使用：请假、心理关怀、投诉、学业与进度查询</div>
+      </div>
+      <div class="arw">›</div>
+    </div>
+  </div>
+  <div class="hint" style="text-align:center">智能报告仅对已登录的主管开放（底部「报告」）</div>
+</section>
+
+<!-- ============ 智能报告（仅主管） ============ -->
+<section class="page container" id="page-report">
+  <div class="login-gate" id="gate-report">
+    <div class="card g-center">
+      <div class="g-title">智能报告仅限主管查看</div>
+      <div class="g-desc" id="gateReportMsg">请先登录员工账号，主管登录后可查看</div>
+      <button class="btn btn-ghost" style="width:auto;padding:9px 22px" onclick="showPage('page-qiye')">去员工登录</button>
+    </div>
+  </div>
+  <div id="reportWrap" style="display:none">
+    <div class="user-bar" id="ubar-report"></div>
+    <div class="page-title">智能报告中心</div>
+    <div class="grid grid-3" id="reportEntries">
+      <div class="report-entry" data-report="全域经营">
+        <span class="tag live">可用</span>
+        <div class="name">全域客户经营分析</div>
+        <div class="desc">意向 · 成交 · 流失三客群 AI 洞察</div>
+      </div>
+      <div class="report-entry disabled" data-soon="员工日报汇总（日）">
+        <span class="tag soon">待接入</span>
+        <div class="name">员工日报汇总（日）</div>
+        <div class="desc">依赖员工日报表（企业侧）</div>
+      </div>
+      <div class="report-entry disabled" data-soon="员工日报汇总（周）">
+        <span class="tag soon">待接入</span>
+        <div class="name">员工日报汇总（周）</div>
+        <div class="desc">依赖员工日报表（企业侧）</div>
+      </div>
+      <div class="report-entry disabled" data-soon="学生心理健康周报">
+        <span class="tag soon">待接入</span>
+        <div class="name">学生心理健康周报</div>
+        <div class="desc">依赖心理画像/预警数据（学生侧）</div>
+      </div>
+      <div class="report-entry disabled" data-soon="投诉处理周报">
+        <span class="tag soon">待接入</span>
+        <div class="name">投诉处理周报</div>
+        <div class="desc">依赖售后反馈工单数据（学生侧）</div>
+      </div>
+    </div>
+
+    <div id="reportPanel" style="display:none;margin-top:16px">
+      <div class="card">
+        <div class="page-title" style="margin-top:0">全域客户经营分析报告</div>
+        <div class="form-row">
+          <div class="field"><label>统计周期开始（含）</label><input type="date" id="pStart"></div>
+          <div class="field"><label>统计周期结束（不含）</label><input type="date" id="pEnd"></div>
+          <button class="btn btn-primary" style="width:auto" id="btnGen">生成报告</button>
+          <button class="btn btn-ghost" id="btnRegen">重算</button>
+        </div>
+      </div>
+
+      <div id="reportBody" style="display:none">
+        <div class="page-title" style="font-size:14px;color:var(--text-sub)">
+          统计周期：<span id="periodText"></span>
+        </div>
+        <div class="grid" id="metricCards"></div>
+
+        <div class="card" id="riskCard" style="display:none">
+          <div class="page-title" style="margin-top:0;font-size:14px">流失风险预警名单</div>
+          <div id="riskList"></div>
+        </div>
+
+        <div class="card" id="detailCard" style="display:none">
+          <div class="page-title" style="margin-top:0;font-size:14px">分组明细</div>
+          <div id="detailBody"></div>
+        </div>
+
+        <div class="card">
+          <div class="page-title" style="margin-top:0;font-size:14px">AI 洞察与行动建议</div>
+          <div class="md" id="aiSummary"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="page-title" style="margin-top:0;font-size:14px">历史报告</div>
+        <div id="histList"><div style="font-size:13px;color:var(--text-sub)">暂无</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 客服（访客） ============ -->
+<section class="page container" id="page-kefu">
+  <div class="chat-head">
+    <div class="t">客服智能助手 <span class="badge-soon">Dify 接入中</span></div>
+  </div>
+  <div class="card agent-card">
+    <div class="avatar a-kefu">客</div>
+    <div>
+      <h3 style="font-size:15px">访客咨询 · 获客引流</h3>
+      <ul style="margin:6px 0 0 18px;font-size:12.5px;color:var(--text-sub)">
+        <li>公司信息咨询 / 业务查询</li>
+        <li>海外留学政策查询（RAG）</li>
+        <li>课程与项目推荐 · 活动与讲座报名</li>
+        <li>常见问题自助解答 · 日常闲聊</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 员工工作台（页内登录） ============ -->
+<section class="page container" id="page-qiye">
+  <div class="login-gate" id="gate-qiye">
+    <div class="card">
+      <div class="login-title">员工登录</div>
+      <div class="form-row" style="flex-direction:column;gap:10px">
+        <div class="field"><label>工号</label><input type="text" id="empUser" placeholder="如 wangjianguo" autocomplete="username"></div>
+        <div class="field"><label>密码</label><input type="password" id="empPass" placeholder="请输入密码" autocomplete="current-password"></div>
+        <button class="btn btn-primary" id="empLogin">登 录</button>
+      </div>
+      <div class="hint">演示账号（密码均为 123456）：wangjianguo / lisiyuan / chenxiaowen / zhangmingyang</div>
+      <div class="hint" id="empWarn" style="display:none;color:var(--warn)"></div>
+    </div>
+  </div>
+  <div id="chat-qiye" style="display:none">
+    <div class="user-bar" id="ubar-qiye"></div>
+    <div id="qiyeDesk">
+      <div class="page-title" style="margin-top:0">员工工作台</div>
+      <div class="grid grid-3" id="qiyeModules"></div>
+      <div class="hint" style="margin-top:4px;text-align:center">智能助手按业务板块拆分，选择对应模块进入对话</div>
+    </div>
+    <div id="qiyeModuleView" style="display:none">
+      <div class="chat-head">
+        <div class="t" id="qiyeModuleTitle"></div>
+        <div style="display:flex;gap:12px">
+          <a id="qiyeModuleOpen" href="#" target="_blank" rel="noopener">新窗口打开</a>
+          <a href="javascript:void(0)" id="qiyeBack">返回工作台</a>
+        </div>
+      </div>
+      <iframe class="chat-frame" id="qiyeFrame" loading="lazy" title="企业智能助手"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 学生服务（页内登录） ============ -->
+<section class="page container" id="page-xue">
+  <div class="login-gate" id="gate-xue">
+    <div class="card">
+      <div class="login-title">学生登录</div>
+      <div class="form-row" style="flex-direction:column;gap:10px">
+        <div class="field"><label>学号</label><input type="text" id="stuUser" placeholder="如 zhangwei" autocomplete="username"></div>
+        <div class="field"><label>密码</label><input type="password" id="stuPass" placeholder="请输入密码" autocomplete="current-password"></div>
+        <button class="btn btn-primary" id="stuLogin">登 录</button>
+      </div>
+      <div class="hint">演示账号（密码均为 123456）：zhangwei</div>
+      <div class="hint" id="stuWarn" style="display:none;color:var(--warn)"></div>
+    </div>
+  </div>
+  <div id="chat-xue" style="display:none">
+    <div class="user-bar" id="ubar-xue"></div>
+    <div class="chat-head">
+      <div class="t">学生服务智能体</div>
+      <a href="http://192.168.2.34/chat/i9MAFeOIkCyOhDOn" target="_blank" rel="noopener">新窗口打开</a>
+    </div>
+    <iframe class="chat-frame" data-src="http://192.168.2.34/chat/i9MAFeOIkCyOhDOn"
+            loading="lazy" title="学生服务智能体"></iframe>
+    <div class="chat-note">请假 · 心理关怀 · 投诉 · 学业考务 · 进度追踪 · 生活支持 · 增值转化</div>
+  </div>
+</section>
+
+<!-- ============ 底部导航 ============ -->
+<nav>
+  <div class="tab active" data-page="page-welcome"><div class="ico">首</div>首页</div>
+  <div class="tab" data-page="page-report"><div class="ico">报</div>报告</div>
+  <div class="tab" data-page="page-kefu"><div class="ico">客</div>客服</div>
+  <div class="tab" data-page="page-qiye"><div class="ico">员</div>员工</div>
+  <div class="tab" data-page="page-xue"><div class="ico">学</div>学生</div>
+</nav>
+
+<div id="mask"><div class="spin"></div><p id="maskText">生成中，约需 1 分钟…</p></div>
+<div id="toast"></div>
+
+<script>
+/* ---------------- 基础工具 ---------------- */
+const el = id => document.getElementById(id);
+function toast(msg){
+  const t = el('toast'); t.textContent = msg; t.style.display = 'block';
+  clearTimeout(t._timer); t._timer = setTimeout(()=>t.style.display='none', 2600);
+}
+function mask(show, text){
+  if (text) el('maskText').textContent = text;
+  el('mask').style.display = show ? 'flex' : 'none';
+}
+async function api(path, body){
+  /* 兼容不同接口的 message 文案（'success' / '登录成功' 等）：2xx 即成功，取 data；非 2xx 抛 detail 中文提示 */
+  const resp = await fetch(path, {method:'POST', headers:{'Content-Type':'application/json'},
+                                   body: JSON.stringify(body || {})});
+  const j = await resp.json().catch(()=>({}));
+  if (!resp.ok){
+    throw new Error(typeof j.detail === 'string' ? j.detail : (j.detail ? JSON.stringify(j.detail) : ('HTTP ' + resp.status)));
+  }
+  return j.data !== undefined ? j.data : j;
+}
+function esc(s){ return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+/* ---------------- 登录态 ---------------- */
+let USER = null;
+try { USER = JSON.parse(localStorage.getItem('platform_user') || 'null'); } catch(e){ USER = null; }
+
+function roleText(u){
+  if (!u) return '';
+  if (u.user_type === 'STUDENT') return '学生';
+  return u.employee_role ? ('员工 · ' + u.employee_role) : '员工';
+}
+/* 主管判定：员工且 employee_role 含「主管」 */
+function isSupervisor(u){
+  return !!u && u.user_type === 'EMPLOYEE' && String(u.employee_role || '').includes('主管');
+}
+function baseBarHtml(u, extra, tip){
+  const idLabel = u.user_type === 'STUDENT'
+    ? '学号：<b>'+ esc(u.username || u.id) +'</b>'
+    : '工号：<b>'+ esc(u.id) +'</b>（账号 '+ esc(u.username || '-') +'）';
+  return '<button onclick="logout()">退出</button>' +
+    '欢迎，<b>'+ esc(u.real_name || u.username) +'</b>（'+ roleText(u) +'）｜' + idLabel +
+    (extra ? '｜' + extra : '') +
+    (tip ? '<br><span class="mini">'+ tip +'</span>' : '');
+}
+
+/* ---------------- 页面切换（iframe 懒加载 + 各页门禁） ---------------- */
+function showPage(id){
+  document.querySelectorAll('nav .tab').forEach(x=>x.classList.toggle('active', x.dataset.page === id));
+  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active', x.id === id));
+  const frame = document.querySelector('#' + id + ' iframe[data-src]');
+  if (frame && !frame.src){ frame.src = frame.dataset.src; }
+  renderGates();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('nav .tab').forEach(t=>t.addEventListener('click', ()=>showPage(t.dataset.page)));
+
+/* 欢迎页三入口 */
+el('go-kefu').addEventListener('click', ()=>showPage('page-kefu'));
+el('go-qiye').addEventListener('click', ()=>showPage('page-qiye'));
+el('go-xue').addEventListener('click', ()=>showPage('page-xue'));
+
+/* ---------------- 员工/学生页内登录 ---------------- */
+async function loginAs(kind){
+  const isEmp = kind === 'EMPLOYEE';
+  const userEl = el(isEmp ? 'empUser' : 'stuUser'), passEl = el(isEmp ? 'empPass' : 'stuPass');
+  const username = userEl.value.trim(), password = passEl.value;
+  if (!username || !password){ toast('请输入账号与密码'); return; }
+  mask(true, '登录中…');
+  try{
+    const data = await api('/sys/user/login', {username, password});
+    if (isEmp && data.user_type !== 'EMPLOYEE'){ toast('该账号不是员工账号'); return; }
+    if (!isEmp && data.user_type !== 'STUDENT'){ toast('该账号不是学生账号'); return; }
+    USER = data;
+    localStorage.setItem('platform_user', JSON.stringify(USER));
+    passEl.value = '';
+    toast('登录成功：' + (USER.real_name || USER.username));
+    renderGates();
+    showPage(isEmp ? 'page-qiye' : 'page-xue');
+  }catch(e){
+    toast('登录失败：' + e.message);
+  }finally{
+    mask(false);
+  }
+}
+el('empLogin').addEventListener('click', ()=>loginAs('EMPLOYEE'));
+el('empPass').addEventListener('keydown', e=>{ if (e.key === 'Enter') loginAs('EMPLOYEE'); });
+el('stuLogin').addEventListener('click', ()=>loginAs('STUDENT'));
+el('stuPass').addEventListener('keydown', e=>{ if (e.key === 'Enter') loginAs('STUDENT'); });
+
+function logout(){
+  USER = null;
+  localStorage.removeItem('platform_user');
+  renderGates();
+  showPage('page-welcome');
+  toast('已退出登录');
+}
+
+/* ---------------- 各页门禁渲染 ---------------- */
+function renderGates(){
+  renderAgentGate('page-qiye');
+  renderAgentGate('page-xue');
+  renderReportGate();
+}
+function renderAgentGate(pageId){
+  const isXue = pageId === 'page-xue';
+  const gate = el('gate-' + pageId.slice(5)), chat = el('chat-' + pageId.slice(5)), bar = el('ubar-' + pageId.slice(5));
+  if (!gate || !chat) return;
+  const want = isXue ? 'STUDENT' : 'EMPLOYEE';
+  const ok = !!USER && USER.user_type === want;
+  const warn = el(isXue ? 'stuWarn' : 'empWarn');
+  if (ok){
+    gate.style.display = 'none'; chat.style.display = 'block'; bar.style.display = 'block';
+    const tip = isXue
+      ? 'MVP 提示：请把您的<b>学号「'+ esc(USER.username || USER.id) +'」</b>手动告诉助手，以便查询个人数据'
+      : 'MVP 提示：请把您的<b>工号「'+ esc(USER.id) +'」/姓名「'+ esc(USER.real_name || '') +'」</b>手动告诉助手，以便查询个人数据';
+    bar.innerHTML = baseBarHtml(USER, '', tip);
+    if (!isXue) renderQiyeDesk();
+  } else {
+    gate.style.display = 'block'; chat.style.display = 'none'; bar.style.display = 'none';
+    if (USER && warn){
+      warn.style.display = 'block';
+      warn.innerHTML = '当前已登录 ' + esc(USER.real_name || USER.username) + '（' + roleText(USER) + '），' +
+        '请 <a href="javascript:void(0)" onclick="logout()">退出</a> 后使用' + (isXue ? '学生' : '员工') + '账号登录';
+    } else if (warn){
+      warn.style.display = 'none';
+    }
+  }
+}
+function renderReportGate(){
+  const gate = el('gate-report'), wrap = el('reportWrap'), bar = el('ubar-report');
+  if (!gate || !wrap) return;
+  if (isSupervisor(USER)){
+    gate.style.display = 'none'; wrap.style.display = 'block';
+    bar.style.display = 'block';
+    bar.innerHTML = baseBarHtml(USER, '智能报告仅主管可见', '');
+  } else {
+    gate.style.display = 'block'; wrap.style.display = 'none';
+    el('gateReportMsg').innerHTML = !USER
+      ? '请先登录员工账号，<b>主管</b>登录后可查看智能报告'
+      : '当前登录 ' + esc(USER.real_name || USER.username) + '（' + roleText(USER) + '），智能报告仅限<b>主管</b>查看';
+  }
+}
+
+/* ---------------- 员工工作台：企业侧拆分的 4 个 Dify 应用 ---------------- */
+const QIYE_MODULES = [
+  {title:'新人入职 / 公司架构', desc:'入职办理流程、组织架构、部门职责与汇报关系',
+   url:'http://192.168.2.63/chat/LWzg8sJAA2V79tuT'},
+  {title:'学生综管', desc:'学生信息、请假、成绩、投诉工单等事务处理',
+   url:'http://192.168.2.63/chat/PhKrWnapetgtcmd5'},
+  {title:'模块三（待补充）', desc:'第三个智能助手，暂未接入', url:''},
+  {title:'模块四（待补充）', desc:'第四个智能助手，暂未接入', url:''},
+];
+function renderQiyeDesk(){
+  const box = el('qiyeModules');
+  if (!box || box.dataset.ready) return;
+  box.dataset.ready = '1';
+  box.innerHTML = QIYE_MODULES.map((m, i) =>
+    '<div class="report-entry' + (m.url ? '' : ' disabled') + '" data-mod="' + i + '">' +
+    '<span class="tag ' + (m.url ? 'live' : 'soon') + '">' + (m.url ? '可用' : '待接入') + '</span>' +
+    '<div class="name">' + esc(m.title) + '</div><div class="desc">' + esc(m.desc) + '</div></div>'
+  ).join('');
+  box.querySelectorAll('.report-entry').forEach(card => card.addEventListener('click', () => {
+    const m = QIYE_MODULES[+card.dataset.mod];
+    if (!m.url){ toast('【' + m.title + '】待接入'); return; }
+    el('qiyeModuleTitle').textContent = m.title;
+    el('qiyeModuleOpen').href = m.url;
+    const f = el('qiyeFrame');
+    if (f.src !== m.url) f.src = m.url;
+    el('qiyeDesk').style.display = 'none';
+    el('qiyeModuleView').style.display = 'block';
+    window.scrollTo(0,0);
+  }));
+}
+function backToDesk(){
+  el('qiyeModuleView').style.display = 'none';
+  el('qiyeDesk').style.display = 'block';
+}
+el('qiyeBack').addEventListener('click', backToDesk);
+
+/* ---------------- 全域经营报告 ---------------- */
+const REPORT_API = '/report';
+
+function defaultPeriod(){
+  const end = new Date(); end.setDate(end.getDate() + 1);
+  const start = new Date(); start.setDate(start.getDate() - 13);
+  const f = d => d.toISOString().slice(0,10);
+  el('pStart').value = f(start); el('pEnd').value = f(end);
+}
+document.querySelectorAll('#reportEntries .report-entry:not(.disabled)').forEach(e_=>{
+  e_.addEventListener('click', ()=>{
+    el('reportEntries').style.display = 'none';
+    el('reportPanel').style.display = 'block';
+    defaultPeriod(); loadHistory();
+  });
+});
+document.querySelectorAll('#reportEntries .report-entry.disabled').forEach(e_=>{
+  e_.addEventListener('click', ()=>toast('【' + e_.dataset.soon + '】待对应 Agent 数据接入后开放（见智能报告概要设计）'));
+});
+
+function inline(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>'); }
+function renderMd(src){
+  const lines = String(src || '').split(/\r?\n/);
+  let html = '', i = 0;
+  const flushList = buf => buf.length ? '<ul>' + buf.map(x=>'<li>'+inline(x)+'</li>').join('') + '</ul>' : '';
+  let listBuf = [], tableBuf = [];
+  const flushTable = buf => {
+    if (buf.length < 2) return '';
+    const cells = row => row.replace(/^\||\|$/g,'').split('|').map(c=>c.trim());
+    const head = cells(buf[0]);
+    let h = '<table><tr>' + head.map(c=>'<th>'+inline(c)+'</th>').join('') + '</tr>';
+    for (const row of buf.slice(1)){
+      if (/^\s*\|?[\s:|-]+\|?\s*$/.test(row)) continue;
+      h += '<tr>' + cells(row).map(c=>'<td>'+inline(c)+'</td>').join('') + '</tr>';
+    }
+    return h + '</table>';
+  };
+  for (; i < lines.length; i++){
+    const ln = lines[i];
+    if (/^\s*\|.*\|\s*$/.test(ln)){ tableBuf.push(ln); continue; }
+    else { html += flushTable(tableBuf); tableBuf = []; }
+    if (/^#{1,4}\s/.test(ln)){
+      html += flushList(listBuf); listBuf = [];
+      const level = ln.match(/^#+/)[0].length;
+      const text = ln.replace(/^#+\s*/,'');
+      html += (level <= 2 ? '<h2>'+inline(text)+'</h2>' : '<h3>'+inline(text)+'</h3>');
+    } else if (/^\s*[-*]\s+/.test(ln)){
+      listBuf.push(ln.replace(/^\s*[-*]\s+/,''));
+    } else if (/^\s*\d+[.、]\s*/.test(ln)){
+      listBuf.push(ln.replace(/^\s*\d+[.、]\s*/,''));
+    } else if (ln.trim() === ''){
+      html += flushList(listBuf); listBuf = [];
+    } else if (ln.trim() === '---'){
+      html += flushList(listBuf); listBuf = []; html += '<hr style="border:none;border-top:1px solid var(--line);margin:10px 0">';
+    } else {
+      html += flushList(listBuf); listBuf = [];
+      html += '<p>' + inline(ln) + '</p>';
+    }
+  }
+  html += flushList(listBuf); html += flushTable(tableBuf);
+  return html;
+}
+function groupBars(title, obj, exclude){
+  if (!obj) return '';
+  const entries = Object.entries(obj)
+    .filter(([k,v]) => !exclude || !exclude.includes(k))
+    .sort((a,b)=>b[1]-a[1]);
+  const max = Math.max(1, ...entries.map(e=>e[1]));
+  const rows = entries.map(([k,v]) =>
+    '<div class="bar-row"><div class="bar-lbl"><span>'+esc(k)+'</span><span>'+v+'</span></div>' +
+    '<div class="bar-track"><div class="bar-fill" style="width:'+(v/max*100)+'%"></div></div></div>').join('');
+  return rows ? '<h3>'+esc(title)+'</h3>' + rows : '';
+}
+function topList(title, arr, fields){
+  if (!arr || !arr.length) return '';
+  const rows = arr.map(x=>'<li>'+fields.map(f=>esc(x[f])).join(' · ')+'</li>').join('');
+  return '<h3>'+esc(title)+'</h3><ul>'+rows+'</ul>';
+}
+function renderReport(data){
+  const m = data.metrics || {};
+  el('periodText').textContent = (m['周期']?.period_start || data.period_start) + ' ~ ' + (m['周期']?.period_end || data.period_end);
+  const intent = m['意向'] || {}, deal = m['成交'] || {}, lost = m['流失'] || {};
+  const total = (m['周期'] && m['周期']['线索总数']) || 0;
+  const cards = [
+    {num: intent['新增数'] ?? 0,      lbl:'本期新增意向'},
+    {num: deal['已签约数'] ?? 0,      lbl:'已签约'},
+    {num: deal['转化率'] ?? '—',      lbl:'转化率'},
+    {num: (deal['平均转化周期天'] ?? '—') + (deal['平均转化周期天']!=null?' 天':''), lbl:'平均转化周期'},
+    {num: lost['已流失数'] ?? 0,      lbl:'已流失', red:true},
+    {num: lost['流失率'] ?? '—',      lbl:'流失率', red:true},
+  ];
+  el('metricCards').innerHTML = cards.map(c=>
+    '<div class="metric"><div class="num'+(c.red?' red':'')+'">'+esc(c.num)+'</div><div class="lbl">'+esc(c.lbl)+'</div></div>').join('')
+    + '<div class="metric" style="grid-column:1/-1"><div class="num">'+total+'</div><div class="lbl">线索总数（全库）</div></div>';
+  const risks = m['风险名单'] || [];
+  el('riskCard').style.display = risks.length ? 'block' : 'none';
+  el('riskList').innerHTML = risks.map(r=>
+    '<div class="risk-item"><span>线索 #'+esc(r['线索id'])+'</span><span>负责员工ID '+esc(r['负责员工ID'] ?? '—')+
+    '</span><span><b>超期 '+esc(r['超期天数'] ?? '—')+' 天</b></span></div>').join('');
+  const pic = (intent['画像分组']) || {};
+  el('detailBody').innerHTML =
+    groupBars('意向国家分布', pic['意向国家'], ['未填写']) +
+    groupBars('目标学历分布', pic['目标学历'], ['未填写']) +
+    groupBars('获客渠道', intent['获客渠道']) +
+    topList('共性画像 Top3', intent['共性画像Top3'], ['组合','数量']) +
+    topList('高价值特征 Top3', deal['高价值特征Top3'], ['维度','取值','超额占比']) +
+    groupBars('流失归因', lost['归因分组']);
+  el('detailCard').style.display = 'block';
+  el('aiSummary').innerHTML = renderMd(data.ai_summary || '（暂无洞察）');
+  el('reportBody').style.display = 'block';
+}
+async function generate(regenerate){
+  const start = el('pStart').value, end = el('pEnd').value;
+  if (!start || !end){ toast('请选择统计周期'); return; }
+  mask(true, regenerate ? '重新计算中（含 AI 提取与洞察），约需 1 分钟…' : '生成中（含 AI 提取与洞察），约需 1 分钟…');
+  try{
+    const data = await api(REPORT_API + '/全域经营',
+      {period_start:start, period_end:end, regenerate:!!regenerate, stale_days:14});
+    renderReport(data);
+    toast(data.cached ? '已返回同周期缓存报告' : '报告生成成功');
+    loadHistory();
+  }catch(e){
+    toast('生成失败：' + e.message);
+  }finally{
+    mask(false);
+  }
+}
+el('btnGen').addEventListener('click', ()=>generate(false));
+el('btnRegen').addEventListener('click', ()=>generate(true));
+async function loadHistory(){
+  try{
+    const data = await api(REPORT_API + '/查询', {report_type:'全域经营', limit:10});
+    const list = (data.list || []);
+    el('histList').innerHTML = list.length ? '' : '<div style="font-size:13px;color:var(--text-sub)">暂无</div>';
+    list.forEach(item=>{
+      const div = document.createElement('div');
+      div.className = 'hist-item';
+      div.innerHTML = '<span>#'+item.id+'　'+item.period_start+' ~ '+item.period_end+'</span>' +
+                      '<span class="t">'+(item.create_time || '')+'</span>';
+      div.addEventListener('click', async ()=>{
+        mask(true, '加载报告全文…');
+        try{
+          const d = await api(REPORT_API + '/查询', {report_id: item.id});
+          renderReport(d.detail);
+          el('pStart').value = d.detail.period_start;
+          el('pEnd').value = d.detail.period_end;
+          window.scrollTo({top:0, behavior:'smooth'});
+        }catch(e){ toast('加载失败：' + e.message); }
+        finally{ mask(false); }
+      });
+      el('histList').appendChild(div);
+    });
+  }catch(e){
+    el('histList').innerHTML = '<div style="font-size:13px;color:var(--danger)">加载失败：'+esc(e.message)+'</div>';
+  }
+}
+
+defaultPeriod();
+renderGates();
+showPage('page-welcome');
+</script>
+</body>
+</html>
