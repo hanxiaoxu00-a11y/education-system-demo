@@ -4,18 +4,20 @@
 对应 sqls/建库+建表+插入模拟数据.sql 中的 course_project 表
 """
 from sqlalchemy import Column, Integer, String, Text
+from sqlalchemy.dialects.mysql import TINYINT
 
 from db_manager import Base
 
 
 class CourseProject(Base):
-    # 表名
+    """课程与项目表（客服推荐留学方案与课程）"""
+
     __tablename__ = 'course_project'
 
     # 主键，自增
     id = Column(Integer, primary_key=True, autoincrement=True, comment='主键')
     # 逻辑删除标记：0=正常，1=已删除（查询时要过滤 is_deleted=0）
-    is_deleted = Column(Integer, nullable=False, default=0, comment='是否删除：0否 1是')
+    is_deleted = Column(TINYINT, nullable=False, default=0, comment='是否删除：0否 1是')
     # 项目/课程名称，必填
     project_name = Column(String(100), nullable=False, comment='项目/课程名称')
     # 类别：学历提升/职业教育/语言培训/背景提升

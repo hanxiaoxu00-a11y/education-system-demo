@@ -13,6 +13,8 @@ class Settings(BaseSettings):
 
     DEEPSEEK_KEY: str = ""
     DEEPSEEK_URL: str = ""
+    # 本机直连模型 API 被拦截时，LLM 出站走该代理（如 http://127.0.0.1:7897）；留空直连
+    LLM_PROXY: str = ""
 
     EMAIL_FROM: str = ''
     EMAIL_PWD: str = ''

@@ -1,5 +1,10 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pathlib import Path
+
+STATIC_DIR = Path(__file__).resolve().parent / 'static'
 from fastapi.openapi.utils import get_openapi          # 新增（Dify 端点用）
 
 # ============ 同事的模块 ============
@@ -9,6 +14,7 @@ from api.student_agent_api import student_agent_router
 from api.crm_lead_api import crm_lead_router
 from api.employee_daily_report_api import employee_daily_report_router
 from api.customer_service_api import customer_service_router
+from api.report_api import report_router
 
 # ============ 你的模块 ============
 from api import api_contact_hxx
@@ -36,6 +42,7 @@ app.add_middleware(
 # ============ 注册路由 ============
 app.include_router(student_agent_router, prefix='/student_agent', tags=["学生智能助手  |  丘桦东"])
 app.include_router(sys_user_router, prefix='/sys/user', tags=["用户管理"])
+app.include_router(report_router, prefix='/report', tags=["智能报告  |  全域经营分析"])
 app.include_router(crm_lead_router, prefix='/crm_lead', tags=["意向客户管理模块  |  企业智能助手"])
 app.include_router(employee_daily_report_router, prefix='/employee_daily_report', tags=["员工日报管理模块  |  企业智能助手"])
 app.include_router(customer_service_router, prefix='/customer_service', tags=["客服Agent  |  留学课程活动"])
@@ -47,9 +54,13 @@ app.include_router(api_student_feedback_hxx.router)
 app.include_router(api_daily_report_hxx.router)
 
 
-@app.get("/")
+@app.get("/", include_in_schema=False)
 def root():
-    return {"message": "服务已启动", "docs": "/docs"}
+    """平台首页：移动端优先的轻量前端（智能报告中心 + 三大助手预留入口）"""
+    return FileResponse(STATIC_DIR / 'index.html')
+
+
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
 # ============ 专门给 Dify 用的 Schema 端点（同事的） ============
@@ -63,8 +74,7 @@ async def dify_openapi():
         openapi_version="3.0.2",
     )
 
-
-# 启动时检查库/表/测试数据（同事的）
+# 启动时检查库/表/测试数据, 缺失则自动创建, 已存在则不做任何操作
 init_database()
 
 

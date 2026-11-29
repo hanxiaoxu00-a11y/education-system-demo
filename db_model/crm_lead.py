@@ -1,11 +1,13 @@
 from sqlalchemy import Column, Integer, String, Text, DateTime, text
 
-from db_manager import Base, engine
+from db_manager import Base
 
 
 # 意向客户表（对应 SQL 中的 crm_lead 表）
 # 记录客户基本信息、跟进记录及当前状态
 class CrmLead(Base):
+    """意向客户表（销售线索与客户跟进）"""
+
     __tablename__ = 'crm_lead'
     __table_args__ = {'comment': '意向客户表'}
 
@@ -87,5 +89,3 @@ class CrmLead(Base):
     )
 
 
-if __name__ == '__main__':
-    Base.metadata.create_all(engine)

@@ -29,6 +29,7 @@ SQL_FILES = [
     '员工信息表+部门表.sql',
     '售后反馈工单表新增字段+插数.sql',
     '班级班主任映射表.sql',
+    '全域经营报告表+演示线索.sql',
 ]
 
 # 判断"表/数据是否已存在"的基准表
@@ -196,6 +197,17 @@ def _sync_demo_emails(cur):
     )
 
 
+def _missing_columns(cur) -> list[str]:
+    """关键新增列检测：库已存在但缺列时给出重建提示（init_data 不做结构变更）"""
+    expected = {'student_emotion_log': ('risk_level', 'risk_dimensions')}
+    missing = []
+    for table, cols in expected.items():
+        cur.execute(f"SHOW COLUMNS FROM `{table}`")
+        existing = {row[0] for row in cur.fetchall()}
+        missing.extend(f'{table}.{c}' for c in cols if c not in existing)
+    return missing
+
+
 def init_database():
     """
     库/表/数据缺失时自动补齐，全部存在则直接返回。
@@ -213,7 +225,13 @@ def init_database():
             data_ready = tables_ready and _has_data(cur)
 
         if tables_ready and data_ready:
-            print('  · 表与测试数据已存在, 跳过初始化')
+            with conn.cursor() as cur:
+                missing = _missing_columns(cur)
+            if missing:
+                print(f'  ⚠ 表结构缺少新增列：{", ".join(missing)}')
+                print('  ⚠ 请删除数据库后重启以重建表（init_data 不做结构变更，否则相关接口会 500）')
+            else:
+                print('  · 表与测试数据已存在, 跳过初始化')
             return
 
         reason = '缺少数据表' if not tables_ready else '数据表为空'

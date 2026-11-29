@@ -144,3 +144,7 @@ report/preview/
 # IDE 配置（个人本地，禁止提交）
 .idea/
 *.iml
+
+
+# dify_push.py / dify_pull.py 自动生成的备份
+backups/
