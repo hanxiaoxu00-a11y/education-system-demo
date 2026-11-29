@@ -21,6 +21,15 @@ class Settings(BaseSettings):
 
     GIT_STATUS: str = "product"
 
+    # 教务 / CRM 外部系统（留空则走本地表，见 docs/跨Agent契约.md 第 5 节）
+    ACADEMIC_BASE_URL: str = ""
+    ACADEMIC_TOKEN: str = ""
+    CRM_BASE_URL: str = ""
+    CRM_TOKEN: str = ""
+    EXTERNAL_CONNECT_TIMEOUT: float = 2.0
+    EXTERNAL_READ_TIMEOUT: float = 5.0
+    EXTERNAL_RETRIES: int = 2
+
     # 配置读取 .env 文件
     model_config = SettingsConfigDict(
         env_file=".env",
