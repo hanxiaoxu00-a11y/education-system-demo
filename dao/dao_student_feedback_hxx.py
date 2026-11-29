@@ -3,7 +3,7 @@ from datetime import datetime
 
 from sqlalchemy.orm import Session
 
-from db_model.StudentAffairs import StudentFeedbackTicket
+from db_model.student_feedback_ticket import StudentFeedbackTicket
 
 ALLOWED_STATUS = {"待处理", "处理中", "已解决"}
 

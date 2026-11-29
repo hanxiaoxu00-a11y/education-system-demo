@@ -7,8 +7,14 @@ CREATE TABLE IF NOT EXISTS `class_headteacher` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_class_name` (`class_name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='班级班主任映射表';
+  UNIQUE KEY `uk_class_name` (`class_name`),
+  KEY `idx_head_teacher` (`teacher_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='班级-班主任映射表';
 
 INSERT INTO `class_headteacher` (`class_name`, `teacher_id`) VALUES
+-- 演示数据：4 个演示班级统一挂到王建国（sys_user.id = 1）
+-- 用 INSERT IGNORE，重复执行不会因为唯一键冲突而中断初始化
+INSERT IGNORE INTO `class_headteacher` (`class_name`, `teacher_id`) VALUES
 ('新加坡项目2025级', 1),
 ('酒店运营2025级', 1),
 ('专升本2025级', 1),
