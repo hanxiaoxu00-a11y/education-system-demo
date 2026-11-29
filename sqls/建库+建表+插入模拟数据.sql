@@ -24,6 +24,7 @@ CREATE TABLE `sys_user` (
   `employee_role` VARCHAR(20)  DEFAULT NULL            COMMENT '员工角色：顾问/主管/管理员',
   `department`    VARCHAR(50)  DEFAULT NULL            COMMENT '所属部门或班级',
   `contact_info`  VARCHAR(50)  DEFAULT NULL            COMMENT '手机号或邮箱',
+  `email`         VARCHAR(50)  DEFAULT NULL            COMMENT '邮箱（用于通知）',
   `status`        VARCHAR(10)  NOT NULL DEFAULT '正常' COMMENT '账号状态：正常/禁用',
   `create_time`   DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time`   DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
@@ -95,6 +96,8 @@ CREATE TABLE `student_admin_service` (
   `status`              VARCHAR(20)  NOT NULL DEFAULT '待审批' COMMENT '审批状态：待审批/已通过/已驳回',
   `approver_id`         INT UNSIGNED DEFAULT NULL            COMMENT '审批人/班主任ID（关联 sys_user.id）',
   `related_academic_id` INT UNSIGNED DEFAULT NULL            COMMENT '关联教务节点ID（关联 student_academic_node.id）',
+  `approve_comment`     VARCHAR(500) DEFAULT NULL            COMMENT '审批意见',
+  `approve_time`        DATETIME     DEFAULT NULL            COMMENT '审批时间',
   `create_time`         DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time`         DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`),
@@ -210,6 +213,7 @@ CREATE TABLE `student_academic_node` (
   `title`       VARCHAR(100) NOT NULL                COMMENT '节点标题',
   `course_name` VARCHAR(50)  DEFAULT NULL            COMMENT '关联课程名称',
   `node_time`   DATETIME     NOT NULL                COMMENT '节点时间（考试开始或截止时间）',
+  `reminded`    SMALLINT     NOT NULL DEFAULT 0      COMMENT '是否已发送提醒：0否 1是',
   PRIMARY KEY (`id`),
   KEY `idx_node_student` (`student_id`),
   KEY `idx_node_time` (`node_time`)
@@ -252,17 +256,17 @@ CREATE TABLE `student_application` (
 -- =============================================================
 USE `edu_ai`;
 
--- 1. 用户：4 名员工 + 5 名学生
-INSERT INTO `sys_user` (`id`,`username`,`password_hash`,`real_name`,`user_type`,`employee_role`,`department`,`contact_info`,`status`) VALUES
-(1,'wangjianguo','e10adc3949ba59abbe56e057f20f883e','王建国','EMPLOYEE','主管','学历咨询部','13800138000','正常'),
-(2,'lisiyuan',   'e10adc3949ba59abbe56e057f20f883e','李思远','EMPLOYEE','顾问','学历咨询部','13800138002','正常'),
-(3,'chenxiaowen','e10adc3949ba59abbe56e057f20f883e','陈晓雯','EMPLOYEE','顾问','学历咨询部','13800138003','正常'),
-(4,'zhangmingyang','e10adc3949ba59abbe56e057f20f883e','张明洋','EMPLOYEE','管理员','IT部','13800138004','正常'),
-(5,'zhangwei',   'e10adc3949ba59abbe56e057f20f883e','张伟','STUDENT',NULL,'新加坡项目2025级','13800138001','正常'),
-(6,'lina',       'e10adc3949ba59abbe56e057f20f883e','李娜','STUDENT',NULL,'酒店运营2025级','13800138005','正常'),
-(7,'wangfang',   'e10adc3949ba59abbe56e057f20f883e','王芳','STUDENT',NULL,'专升本2025级','13800138006','正常'),
-(8,'chenhao',    'e10adc3949ba59abbe56e057f20f883e','陈浩','STUDENT',NULL,'德国双元制2025级','13800138007','正常'),
-(9,'liuyang',    'e10adc3949ba59abbe56e057f20f883e','刘洋','STUDENT',NULL,'新加坡项目2025级','13800138008','正常');
+-- 1. 用户：4 名员工 + 5 名学生 密码123456
+INSERT INTO `sys_user` (`id`,`username`,`password_hash`,`real_name`,`user_type`,`employee_role`,`department`,`contact_info`,`email`,`status`) VALUES
+(1,'wangjianguo','e10adc3949ba59abbe56e057f20f883e','王建国','EMPLOYEE','主管','学历咨询部','13800138000','wangjianguo@example.com','正常'),
+(2,'lisiyuan',   'e10adc3949ba59abbe56e057f20f883e','李思远','EMPLOYEE','顾问','学历咨询部','13800138002','lisiyuan@example.com','正常'),
+(3,'chenxiaowen','e10adc3949ba59abbe56e057f20f883e','陈晓雯','EMPLOYEE','顾问','学历咨询部','13800138003','chenxiaowen@example.com','正常'),
+(4,'zhangmingyang','e10adc3949ba59abbe56e057f20f883e','张明洋','EMPLOYEE','管理员','IT部','13800138004','zhangmingyang@example.com','正常'),
+(5,'zhangwei',   'e10adc3949ba59abbe56e057f20f883e','张伟','STUDENT',NULL,'新加坡项目2025级','13800138001','zhangwei@example.com','正常'),
+(6,'lina',       'e10adc3949ba59abbe56e057f20f883e','李娜','STUDENT',NULL,'酒店运营2025级','13800138005','lina@example.com','正常'),
+(7,'wangfang',   'e10adc3949ba59abbe56e057f20f883e','王芳','STUDENT',NULL,'专升本2025级','13800138006','wangfang@example.com','正常'),
+(8,'chenhao',    'e10adc3949ba59abbe56e057f20f883e','陈浩','STUDENT',NULL,'德国双元制2025级','13800138007','chenhao@example.com','正常'),
+(9,'liuyang',    'e10adc3949ba59abbe56e057f20f883e','刘洋','STUDENT',NULL,'新加坡项目2025级','13800138008','liuyang@example.com','正常');
 
 -- 2. 意向客户（8 条，覆盖新增意向/跟进中/已签约/已流失，时间跨 3 周）
 INSERT INTO `crm_lead` (`id`,`customer_name`,`contact_info`,`background_info`,`follow_up_history`,`status`,`source_channel`,`owner_employee_id`,`create_time`) VALUES
