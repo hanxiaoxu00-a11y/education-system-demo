@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 
-from db_model.crm_lead_model import CrmLead
+from db_model.crm_lead import CrmLead
 
 
 # 根据 id 查询单个意向客户

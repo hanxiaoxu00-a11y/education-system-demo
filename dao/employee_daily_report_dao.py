@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 
-from db_model.employee_daily_report_model import EmployeeDailyReport
+from db_model.employee_daily_report import EmployeeDailyReport
 
 
 # 根据 id 查询单条员工日报

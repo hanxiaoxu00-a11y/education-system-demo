@@ -72,8 +72,9 @@ if __name__ == "__main__":
     import os
     from datetime import date, timedelta
 
-    # 演示时启动就发邮件（默认开启；如不想发，设置环境变量 SEND_REPORT_ON_START=0）
-    if os.getenv("SEND_REPORT_ON_START", "1") == "1":
+    # 演示用：设置 SEND_REPORT_ON_START=1 可在启动时发日报/周报/投诉周报
+    # 默认关闭，避免开发环境反复重启就往外发邮件
+    if os.getenv("SEND_REPORT_ON_START", "0") == "1":
         from report.weekly_feedback import send_weekly_report
         from report.daily_summary import send_summary
 
