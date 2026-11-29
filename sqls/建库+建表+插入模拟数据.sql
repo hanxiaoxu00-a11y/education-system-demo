@@ -112,7 +112,7 @@ CREATE TABLE `student_psych_profile` (
   `id`                  INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
   `student_id`          INT UNSIGNED NOT NULL                COMMENT '学生ID（关联 sys_user.id，唯一）',
   `latest_emotion_tag`  VARCHAR(20)  DEFAULT NULL            COMMENT '最新情绪标签：平稳/焦虑/低落/兴奋',
-  `emotion_score`       INT          DEFAULT NULL            COMMENT '情绪分值 0-100（越高越平稳）',
+  `emotion_score`       TINYINT UNSIGNED DEFAULT NULL        COMMENT '情绪分值 0-100（越高越平稳）',
   `last_interaction_time` DATETIME   DEFAULT NULL            COMMENT '最近一次交互时间',
   `emotion_history`     TEXT                                 COMMENT '历史情绪波动（JSON 字符串，演示用）',
   `update_time`         DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
@@ -147,7 +147,7 @@ CREATE TABLE `student_feedback_ticket` (
   `detail`      TEXT                                 COMMENT '详细反馈内容',
   `status`      VARCHAR(20)  NOT NULL DEFAULT '待处理' COMMENT '处理进度：待处理/处理中/已解决',
   `solution`    TEXT                                 COMMENT '最终解决方案',
-  `is_notified` SMALLINT     NOT NULL DEFAULT 0      COMMENT '是否已通知学生：0否 1是',
+  `is_notified` TINYINT(1)   NOT NULL DEFAULT 0      COMMENT '是否已通知学生：0否 1是',
   `create_time` DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`),
@@ -160,6 +160,7 @@ CREATE TABLE `student_feedback_ticket` (
 -- -------------------------------------------------------------
 CREATE TABLE `course_project` (
   `id`              INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `is_deleted`      TINYINT      NOT NULL DEFAULT 0 COMMENT '是否删除：0否 1是',
   `project_name`    VARCHAR(100) NOT NULL                COMMENT '项目/课程名称',
   `category`        VARCHAR(30)  DEFAULT NULL            COMMENT '类别：学历提升/职业教育/语言培训/背景提升',
   `description`     TEXT                                 COMMENT '项目详情介绍',
@@ -174,6 +175,7 @@ CREATE TABLE `course_project` (
 -- -------------------------------------------------------------
 CREATE TABLE `event_lecture` (
   `id`                   INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `is_deleted`      TINYINT      NOT NULL DEFAULT 0 COMMENT '是否删除：0否 1是',
   `event_name`           VARCHAR(100) NOT NULL                COMMENT '活动/讲座名称',
   `event_type`           VARCHAR(20)  DEFAULT NULL            COMMENT '类型：线上/线下',
   `start_time`           DATETIME     NOT NULL                COMMENT '开始时间',
@@ -188,14 +190,17 @@ CREATE TABLE `event_lecture` (
 -- 11. 活动报名表
 -- -------------------------------------------------------------
 CREATE TABLE `event_registration` (
-  `id`          INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
-  `event_id`    INT UNSIGNED NOT NULL                COMMENT '关联活动ID（event_lecture.id）',
-  `customer_id` INT UNSIGNED NOT NULL                COMMENT '报名客户ID（crm_lead.id）',
-  `status`      VARCHAR(20)  NOT NULL DEFAULT '已报名' COMMENT '报名状态：已报名/已签到/已取消',
-  `create_time` DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `id`               INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `is_deleted`      TINYINT      NOT NULL DEFAULT 0 COMMENT '是否删除：0否 1是',
+  `event_id`         INT UNSIGNED NOT NULL                COMMENT '关联活动ID（event_lecture.id）',
+  `customer_id_card` VARCHAR(18)  NOT NULL                COMMENT '报名客户身份证号',
+  `customer_name`    VARCHAR(50)  NOT NULL                COMMENT '报名客户姓名',
+  `customer_phone`   VARCHAR(20)  NOT NULL                COMMENT '报名客户电话',
+  `status`           VARCHAR(20)  NOT NULL DEFAULT '已报名' COMMENT '报名状态：已报名/已签到/已取消',
+  `create_time`      DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   PRIMARY KEY (`id`),
   KEY `idx_reg_event` (`event_id`),
-  KEY `idx_reg_customer` (`customer_id`)
+  KEY `idx_reg_id_card` (`customer_id_card`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='活动报名表';
 
 -- -------------------------------------------------------------
@@ -222,7 +227,7 @@ CREATE TABLE `student_emotion_log` (
   `student_id`    INT UNSIGNED NOT NULL                COMMENT '学生ID（关联 sys_user.id）',
   `log_date`      DATE         NOT NULL                COMMENT '打卡日期',
   `emotion_tag`   VARCHAR(20)  NOT NULL                COMMENT '情绪标签：平稳/焦虑/低落/兴奋',
-  `emotion_score` INT           NOT NULL                COMMENT '情绪分值 0-100（越高越平稳）',
+  `emotion_score` TINYINT UNSIGNED NOT NULL            COMMENT '情绪分值 0-100（越高越平稳）',
   `source`        VARCHAR(20)  NOT NULL DEFAULT '对话' COMMENT '来源：对话/打卡/老师记录',
   `remark`        VARCHAR(255) DEFAULT NULL            COMMENT '备注（脱敏后的一句话描述）',
   PRIMARY KEY (`id`),
@@ -374,12 +379,12 @@ INSERT INTO `event_lecture` (`id`,`event_name`,`event_type`,`start_time`,`locati
 (4,'往届学员经验分享会','线下',NOW() - INTERVAL 6 DAY,'高教大厦三楼会议室',40,40);
 
 -- 13. 活动报名
-INSERT INTO `event_registration` (`event_id`,`customer_id`,`status`,`create_time`) VALUES
-(1,1,'已报名',NOW() - INTERVAL 1 DAY),
-(1,4,'已报名',NOW() - INTERVAL 2 DAY),
-(2,4,'已报名',NOW() - INTERVAL 2 DAY),
-(3,3,'已报名',NOW() - INTERVAL 5 DAY),
-(4,2,'已签到',NOW() - INTERVAL 7 DAY);
+INSERT INTO `event_registration` (`event_id`,`customer_id_card`,`customer_name`,`customer_phone`,`status`,`create_time`) VALUES
+(1,'440101199001011233','张伟','13800138001','已报名',NOW() - INTERVAL 1 DAY),
+(1,'440101199203025676','陈丽','13800138004','已报名',NOW() - INTERVAL 2 DAY),
+(2,'440101199203025676','陈丽','13800138004','已报名',NOW() - INTERVAL 2 DAY),
+(3,'440101198805103454','王强','13800138003','已报名',NOW() - INTERVAL 5 DAY),
+(4,'440101199507072340','李梅','13800138002','已签到',NOW() - INTERVAL 7 DAY);
 
 -- 14. 申请进度
 INSERT INTO `student_application` (`student_id`,`stage`,`status`,`progress_note`) VALUES

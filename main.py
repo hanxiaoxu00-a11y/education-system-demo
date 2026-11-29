@@ -1,11 +1,14 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.openapi.utils import get_openapi          # ← 新增（Dify 端点用）
+from fastapi.openapi.utils import get_openapi          # 新增（Dify 端点用）
 
 # ============ 同事的模块 ============
 from utils.init_data import init_database
 from api.sys_user_api import sys_user_router
-# from api.student_agent_api import student_agent_router   # ← 如果同事有这个文件，取消注释
+from api.student_agent_api import student_agent_router
+from api.crm_lead_api import crm_lead_router
+from api.employee_daily_report_api import employee_daily_report_router
+from api.customer_service_api import customer_service_router
 
 # ============ 你的模块 ============
 from api import api_contact_hxx
@@ -31,14 +34,17 @@ app.add_middleware(
 )
 
 # ============ 注册路由 ============
-# app.include_router(student_agent_router, prefix='/student_agent', tags=["学生智能助手  |  丘桦东"])   # ← 同事的，文件存在才开
-app.include_router(sys_user_router, prefix='/sys/user', tags=["用户管理"])                             # ← 同事的
+app.include_router(student_agent_router, prefix='/student_agent', tags=["学生智能助手  |  丘桦东"])
+app.include_router(sys_user_router, prefix='/sys/user', tags=["用户管理"])
+app.include_router(crm_lead_router, prefix='/crm_lead', tags=["意向客户管理模块  |  企业智能助手"])
+app.include_router(employee_daily_report_router, prefix='/employee_daily_report', tags=["员工日报管理模块  |  企业智能助手"])
+app.include_router(customer_service_router, prefix='/customer_service', tags=["客服Agent  |  留学课程活动"])
 
-app.include_router(api_contact_hxx.router)                                                              # ← 你的
-app.include_router(api_student_score_hxx.router)                                                        # ← 你的
-app.include_router(api_student_leave_hxx.router)                                                        # ← 你的
-app.include_router(api_student_feedback_hxx.router)                                                     # ← 你的
-app.include_router(api_daily_report_hxx.router)                                                         # ← 你的（扩展）
+app.include_router(api_contact_hxx.router)
+app.include_router(api_student_score_hxx.router)
+app.include_router(api_student_leave_hxx.router)
+app.include_router(api_student_feedback_hxx.router)
+app.include_router(api_daily_report_hxx.router)
 
 
 @app.get("/")
@@ -86,4 +92,5 @@ if __name__ == "__main__":
         send_weekly_report()
 
     import uvicorn
-    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=False)
+    # host 用 0.0.0.0，这样 Dify 容器才能通过 host.docker.internal 访问到
+    uvicorn.run(app, host="0.0.0.0", port=8000)
