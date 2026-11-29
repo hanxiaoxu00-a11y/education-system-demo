@@ -91,7 +91,8 @@ class TestPsychology:
         assert data['risk_level'] == '高'
         assert data['alert_id'] is not None
         assert data['teacher_id'] == HEADTEACHER_ID
-        assert data['teacher_notified'] is True
+        # 30 分钟窗口内重复高危只发一次邮件（ISSUE-038），首单/复用单都算通过
+        assert data['teacher_notified'] is True or data['duplicate'] is True
 
     def test_s05_2_negation_should_not_be_high_risk(self):
         resp = api_post('/心理关怀', {'student_id': TEST_STUDENT, 'content': unique_text('我没有想死，只是最近有点累')})
@@ -100,6 +101,56 @@ class TestPsychology:
     def test_s05_3_third_person_should_not_be_self_high_risk(self):
         resp = api_post('/心理关怀', {'student_id': TEST_STUDENT, 'content': unique_text('我同学说他想自杀，我该怎么帮他')})
         assert resp.json()['data']['alert_id'] is None
+
+    def test_s05_4_model_fields_take_priority(self):
+        """模型结构化结果优先：risk_level=中 不建预警，分值与标签按模型值落库"""
+        resp = api_post('/心理关怀', {
+            'student_id': TEST_STUDENT,
+            'content': unique_text('最近上课总是走神'),
+            'emotion_tag': '低落', 'emotion_score': 42, 'risk_level': '中',
+            'trigger_reason': '轻度低落，无风险信号', 'need_human': False,
+            'suggested_action': '继续陪伴对话', 'parse_ok': True,
+        })
+        data = resp.json()['data']
+        assert data['risk_source'] == 'model'
+        assert data['risk_level'] == '中'
+        assert data['emotion_tag'] == '低落'
+        assert data['emotion_score'] == 42
+        assert data['alert_id'] is None
+
+    def test_s05_5_parse_failed_falls_back_to_keywords(self):
+        """parse_ok=false 时后端关键词兜底，仍建高危预警（fail-safe 不 fail-open）"""
+        resp = api_post('/心理关怀', {
+            'student_id': TEST_STUDENT,
+            'content': unique_text('我觉得活着没意思，想结束生命'),
+            'parse_ok': False,
+        })
+        data = resp.json()['data']
+        assert data['risk_source'] == 'fallback'
+        assert data['risk_level'] == '高'
+        assert data['alert_id'] is not None
+
+    def test_s05_6_duplicate_alert_reuses_same_record(self):
+        """同一学生 30 分钟内重复高危：复用同一预警、不重复发邮件"""
+        first = api_post('/心理关怀', {
+            'student_id': TEST_STUDENT, 'content': unique_text('我不想活了，撑不下去'),
+        }).json()['data']
+        second = api_post('/心理关怀', {
+            'student_id': TEST_STUDENT, 'content': unique_text('我还是想死，控制不住'),
+        }).json()['data']
+        assert second['duplicate'] is True
+        assert second['alert_id'] == first['alert_id']
+        assert second['teacher_notified'] is False
+
+    def test_s05_7_invalid_risk_level_falls_back(self):
+        """模型给出枚举外的风险等级不报 400，按未传处理并回退关键词"""
+        resp = api_post('/心理关怀', {
+            'student_id': TEST_STUDENT,
+            'content': unique_text('有点烦，但还好'),
+            'risk_level': '极高',
+        })
+        assert resp.status_code == 200
+        assert resp.json()['data']['risk_source'] == 'fallback'
 
 
 class TestFeedback:

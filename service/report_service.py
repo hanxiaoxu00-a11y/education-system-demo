@@ -18,6 +18,7 @@ from utils.llm import ask_deepseek, ask_deepseek_json
 from utils.sendmail import send_mail_163
 
 REPORT_TYPE = '全域经营'
+REPORT_TYPE_CHOICES = ('全域经营', '心理周报')
 
 # 提取维度枚举白名单（概要设计 6.2）；不在白名单一律落 unknown，聚合时计入"未填写"
 COUNTRY_ENUM = ('美国', '英国', '澳洲', '加拿大', '德国', '香港', '日本', '新加坡', '欧洲其他')
@@ -335,6 +336,8 @@ def query_reports(db, body) -> dict:
         if row is None:
             raise ReportNotFoundError(f'报告 {body.report_id} 不存在')
         return {'message': 'success', 'data': {'detail': _report_response(row, cached=True)}}
+    if body.report_type not in REPORT_TYPE_CHOICES:
+        raise ValueError(f'report_type 不在白名单：{body.report_type}（可选：{"/".join(REPORT_TYPE_CHOICES)}）')
     rows = report_dao.list_reports(db, body.report_type, body.limit)
     items = [{
         'id': row.id,

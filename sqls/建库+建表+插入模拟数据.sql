@@ -230,6 +230,8 @@ CREATE TABLE `student_emotion_log` (
   `emotion_score` TINYINT UNSIGNED NOT NULL            COMMENT '情绪分值 0-100（越高越平稳）',
   `source`        VARCHAR(20)  NOT NULL DEFAULT '对话' COMMENT '来源：对话/打卡/老师记录',
   `remark`        VARCHAR(255) DEFAULT NULL            COMMENT '备注（脱敏后的一句话描述）',
+  `risk_level`        VARCHAR(10)  DEFAULT NULL            COMMENT '风险等级：高/中/低（B 阶段结构化落库，可空兼容历史数据）',
+  `risk_dimensions`   TEXT         DEFAULT NULL            COMMENT '风险维度 JSON 数组：学业压力/孤独感/文化冲突/睡眠食欲异常/绝望感/人际困扰',
   PRIMARY KEY (`id`),
   KEY `idx_emotion_student_date` (`student_id`, `log_date`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='情绪打卡流水表';
@@ -303,13 +305,13 @@ INSERT INTO `student_score` (`student_id`,`course_name`,`score`,`semester`) VALU
 (9,'学术英语',68.00,'2025-2026-1'),
 (9,'数学',59.00,'2025-2026-1');
 
--- 5. 学业节点（考试 / DDL）—— 与张伟请假时间故意重叠，用于"撞考试"演示
+-- 5. 学业节点（考试 / DDL）—— 统一落在本周（周一~周日）内，便于周报演示"考试周节点"与前后均值
 INSERT INTO `student_academic_node` (`id`,`student_id`,`node_type`,`title`,`course_name`,`node_time`) VALUES
-(1,5,'考试','新加坡项目期中考试','学术英语',NOW() + INTERVAL 3 DAY),
-(2,5,'DDL','计算机基础课程论文提交截止','计算机基础',NOW() + INTERVAL 5 DAY),
-(3,6,'考试','酒店服务礼仪实操考核','服务礼仪',NOW() + INTERVAL 4 DAY),
-(4,8,'考试','德语B1模拟考','德语B1',NOW() + INTERVAL 7 DAY),
-(5,9,'DDL','学术英语课程作业截止','学术英语',NOW() + INTERVAL 2 DAY);
+(1,5,'考试','新加坡项目期中考试','学术英语',DATE_ADD(DATE_SUB(CURDATE(), INTERVAL WEEKDAY(CURDATE()) DAY), INTERVAL 2 DAY) + INTERVAL 9 HOUR),
+(2,5,'DDL','计算机基础课程论文提交截止','计算机基础',DATE_ADD(DATE_SUB(CURDATE(), INTERVAL WEEKDAY(CURDATE()) DAY), INTERVAL 4 DAY) + INTERVAL 18 HOUR),
+(3,6,'考试','酒店服务礼仪实操考核','服务礼仪',DATE_ADD(DATE_SUB(CURDATE(), INTERVAL WEEKDAY(CURDATE()) DAY), INTERVAL 3 DAY) + INTERVAL 9 HOUR),
+(4,8,'考试','德语B1模拟考','德语B1',DATE_ADD(DATE_SUB(CURDATE(), INTERVAL WEEKDAY(CURDATE()) DAY), INTERVAL 1 DAY) + INTERVAL 9 HOUR),
+(5,9,'DDL','学术英语课程作业截止','学术英语',DATE_ADD(DATE_SUB(CURDATE(), INTERVAL WEEKDAY(CURDATE()) DAY), INTERVAL 0 DAY) + INTERVAL 18 HOUR);
 
 -- 6. 学生行政服务（请假 / 考务）
 INSERT INTO `student_admin_service` (`id`,`student_id`,`service_type`,`start_time`,`end_time`,`reason`,`status`,`approver_id`,`related_academic_id`,`create_time`) VALUES
@@ -335,24 +337,26 @@ INSERT INTO `student_psych_alert` (`student_id`,`trigger_reason`,`risk_level`,`s
 (6,'已恢复平稳，预警解除','低','已解除',2,NOW() - INTERVAL 6 DAY);
 
 -- 9. 情绪打卡流水（3 名学生 × 近两周，制造周报趋势）
-INSERT INTO `student_emotion_log` (`student_id`,`log_date`,`emotion_tag`,`emotion_score`,`source`,`remark`) VALUES
-(5,CURDATE() - INTERVAL 13 DAY,'平稳',54,'打卡','开学初状态正常'),
-(5,CURDATE() - INTERVAL 11 DAY,'焦虑',48,'对话','提到课程听不懂'),
-(5,CURDATE() - INTERVAL 9 DAY,'焦虑',45,'对话','数学小测成绩不理想'),
-(5,CURDATE() - INTERVAL 7 DAY,'焦虑',42,'打卡','睡眠变差'),
-(5,CURDATE() - INTERVAL 5 DAY,'低落',38,'对话','说"最近有点撑不住"'),
-(5,CURDATE() - INTERVAL 3 DAY,'低落',36,'对话','回避社团活动'),
-(5,CURDATE() - INTERVAL 1 DAY,'焦虑',35,'打卡','考试临近'),
-(6,CURDATE() - INTERVAL 12 DAY,'平稳',76,'打卡',NULL),
-(6,CURDATE() - INTERVAL 8 DAY,'平稳',79,'打卡',NULL),
-(6,CURDATE() - INTERVAL 4 DAY,'兴奋',84,'对话','实操考核拿了高分'),
-(6,CURDATE() - INTERVAL 1 DAY,'平稳',82,'打卡',NULL),
-(8,CURDATE() - INTERVAL 10 DAY,'焦虑',56,'对话','德语听力跟不上'),
-(8,CURDATE() - INTERVAL 6 DAY,'焦虑',50,'打卡',NULL),
-(8,CURDATE() - INTERVAL 2 DAY,'焦虑',48,'对话','担心B1考不过'),
-(9,CURDATE() - INTERVAL 9 DAY,'平稳',58,'打卡',NULL),
-(9,CURDATE() - INTERVAL 5 DAY,'低落',47,'对话','和室友相处不顺'),
-(9,CURDATE() - INTERVAL 1 DAY,'低落',41,'打卡',NULL);
+INSERT INTO `student_emotion_log` (`student_id`,`log_date`,`emotion_tag`,`emotion_score`,`source`,`remark`,`risk_level`,`risk_dimensions`) VALUES
+(5,CURDATE() - INTERVAL 13 DAY,'平稳',54,'打卡','开学初状态正常','低','[]'),
+(5,CURDATE() - INTERVAL 11 DAY,'焦虑',48,'对话','提到课程听不懂','中','["学业压力"]'),
+(5,CURDATE() - INTERVAL 9 DAY,'焦虑',45,'对话','数学小测成绩不理想','中','["学业压力"]'),
+(5,CURDATE() - INTERVAL 7 DAY,'焦虑',42,'打卡','睡眠变差','中','["睡眠食欲异常","学业压力"]'),
+(5,CURDATE() - INTERVAL 5 DAY,'低落',38,'对话','说"最近有点撑不住"','高','["绝望感","学业压力"]'),
+(5,CURDATE() - INTERVAL 3 DAY,'低落',36,'对话','回避社团活动','中','["孤独感","人际困扰"]'),
+(5,CURDATE() - INTERVAL 1 DAY,'焦虑',35,'打卡','考试临近','中','["学业压力"]'),
+(6,CURDATE() - INTERVAL 12 DAY,'平稳',76,'打卡',NULL,'低','[]'),
+(6,CURDATE() - INTERVAL 8 DAY,'平稳',79,'打卡',NULL,'低','[]'),
+(6,CURDATE() - INTERVAL 4 DAY,'兴奋',84,'对话','实操考核拿了高分','低','[]'),
+(6,CURDATE() - INTERVAL 1 DAY,'平稳',82,'打卡',NULL,'低','[]'),
+(8,CURDATE() - INTERVAL 10 DAY,'焦虑',56,'对话','德语听力跟不上','中','["学业压力","文化冲突"]'),
+(8,CURDATE() - INTERVAL 6 DAY,'焦虑',50,'打卡',NULL,'中','["学业压力"]'),
+(8,CURDATE() - INTERVAL 2 DAY,'焦虑',48,'对话','担心B1考不过','中','["学业压力"]'),
+(9,CURDATE() - INTERVAL 9 DAY,'平稳',58,'打卡',NULL,'低','[]'),
+(9,CURDATE() - INTERVAL 5 DAY,'低落',47,'对话','和室友相处不顺','中','["人际困扰"]'),
+(9,CURDATE() - INTERVAL 1 DAY,'低落',41,'打卡',NULL,'中','["人际困扰","孤独感"]'),
+(7,CURDATE() - INTERVAL 6 DAY,'焦虑',55,'对话','一个人在国外很想家，周末没人说话','中','["孤独感"]'),
+(7,CURDATE() - INTERVAL 2 DAY,'焦虑',52,'对话','和当地同学文化差异大，融不进圈子，饮食也不习惯','中','["孤独感","文化冲突"]');
 
 -- 10. 售后反馈工单
 INSERT INTO `student_feedback_ticket` (`student_id`,`content`,`detail`,`status`,`solution`,`is_notified`,`create_time`) VALUES

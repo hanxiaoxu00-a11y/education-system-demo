@@ -3,8 +3,13 @@ from datetime import date, datetime, timedelta
 
 from sqlalchemy import func, or_, select
 
+from db_model.class_headteacher import ClassHeadteacher
 from db_model.crm_lead import CrmLead
 from db_model.report_analysis import ReportAnalysis
+from db_model.student_academic_node import StudentAcademicNode
+from db_model.student_emotion_log import StudentEmotionLog
+from db_model.student_psych_alert import StudentPsychAlert
+from db_model.sys_user import SysUser
 
 # 意向客群口径：仍处于意向阶段的线索（与概要设计 2.1 口径一致）
 INTENT_STATUSES = ('新增意向', '跟进中')
@@ -93,3 +98,67 @@ def upsert_report(db, report_type: str, period_type: str, start: date, end: date
     row.creator_id = creator_id
     db.flush()
     return row
+
+
+# ---------------------------------------------------------------- 心理健康周报查询（只读消费学生侧表）
+
+def count_active_students(db) -> int:
+    """在册学生数（覆盖率分母）：user_type=STUDENT 且 status=正常"""
+    return db.scalar(
+        select(func.count(SysUser.id))
+        .where(SysUser.user_type == 'STUDENT', SysUser.status == '正常')
+    ) or 0
+
+
+def list_active_student_ids(db) -> set[int]:
+    """在册学生 id 集合：用于过滤非在册学生的历史流水/预警（保证覆盖率 ≤ 100%）"""
+    rows = db.execute(
+        select(SysUser.id).where(SysUser.user_type == 'STUDENT', SysUser.status == '正常')
+    ).all()
+    return {row[0] for row in rows}
+
+
+def list_emotion_logs(db, start: date, end: date) -> list[StudentEmotionLog]:
+    """周期内情绪流水（log_date ∈ [start, end)），按日期升序"""
+    return list(db.scalars(
+        select(StudentEmotionLog)
+        .where(StudentEmotionLog.log_date >= start, StudentEmotionLog.log_date < end)
+        .order_by(StudentEmotionLog.log_date, StudentEmotionLog.id)
+    ))
+
+
+def list_alerts(db, start: date, end: date) -> list[StudentPsychAlert]:
+    """周期内心理预警（create_time ∈ [start, end)）"""
+    return list(db.scalars(
+        select(StudentPsychAlert)
+        .where(StudentPsychAlert.create_time >= start, StudentPsychAlert.create_time < end)
+        .order_by(StudentPsychAlert.create_time)
+    ))
+
+
+def list_academic_nodes(db, start: date, end: date) -> list[StudentAcademicNode]:
+    """周期内学业节点（node_time ∈ [start, end)），用于考试周趋势标注"""
+    return list(db.scalars(
+        select(StudentAcademicNode)
+        .where(StudentAcademicNode.node_time >= start, StudentAcademicNode.node_time < end)
+        .order_by(StudentAcademicNode.node_time)
+    ))
+
+
+def list_students_by_ids(db, ids: list[int]) -> list[SysUser]:
+    if not ids:
+        return []
+    return list(db.scalars(select(SysUser).where(SysUser.id.in_(list(ids)))))
+
+
+def list_headteacher_map(db) -> dict:
+    """班级(class_name=sys_user.department) → 班主任 teacher_id"""
+    rows = db.execute(select(ClassHeadteacher.class_name, ClassHeadteacher.teacher_id)).all()
+    return {name: tid for name, tid in rows}
+
+
+def get_user_name(db, user_id: int | None) -> str | None:
+    if not user_id:
+        return None
+    user = db.get(SysUser, user_id)
+    return user.real_name if user else None

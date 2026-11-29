@@ -1,6 +1,7 @@
 import json
 from datetime import date, datetime, timedelta
 
+from api_body.student_agent_body import EMOTION_TAG_CHOICES, RISK_LEVEL_CHOICES
 from dao import student_agent_dao as dao
 from integration import build_academic_client, build_crm_client
 from integration.base import ExternalNotFoundError, ExternalServiceError
@@ -27,6 +28,8 @@ EMOTION_SCORE = {
 
 # 相同内容在窗口内重复提交视为同一次请求（幂等），不重复建单
 DUPLICATE_WINDOW = timedelta(minutes=10)
+# 同一学生 30 分钟内重复高危只保留一条预警（ISSUE-038），避免老师被反复轰炸
+ALERT_DEDUP_WINDOW = timedelta(minutes=30)
 
 # 否定词/转述标记：用于降低"我没有想死""我同学想自杀"这类句子的误判
 NEGATION_WORDS = ('没有', '不想', '不会', '并不', '并没有', '不是', '并非', '从不', '从未', '没', '不', '未', '别')
@@ -165,8 +168,21 @@ def submit_leave(db, body) -> dict:
     return {'message': 'success', 'data': data}
 
 
+def _psych_remark(content: str, trigger_reason: str) -> str:
+    """情绪流水 remark：优先用模型给老师看的客观摘要，缺省才用首句，不存整段对话"""
+    reason = ' '.join((trigger_reason or '').split())
+    if reason:
+        return reason[:255]
+    return _summarize(content)[:255]
+
+
 def handle_psychology(db, body) -> dict:
-    """记录情绪画像与流水，高危时写入心理预警"""
+    """记录情绪画像与流水，高危时写入心理预警
+
+    风险/情绪判定以 Dify 模型的结构化输出为准（ISSUE-034）；只有模型未传或
+    parse_ok=false 时才回退关键词判定，并在返回体标 risk_source=fallback。
+    高危 30 分钟内重复触发复用同一预警（ISSUE-038），邮件只发一次。
+    """
     student = _get_student(db, body.student_id)
 
     content = (body.content or '').strip()
@@ -174,12 +190,33 @@ def handle_psychology(db, body) -> dict:
         raise ValueError('心理关怀内容不能为空')
 
     now = datetime.now()
-    risk_level = _detect_risk(content)
-    if risk_level == '高':
-        emotion_tag, emotion_score = '低落', 20
+    model_risk = body.risk_level
+    if model_risk in RISK_LEVEL_CHOICES and body.parse_ok is not False:
+        risk_level = model_risk
+        risk_source = 'model'
     else:
+        risk_level = _detect_risk(content)
+        risk_source = 'fallback'
+
+    emotion_tag = body.emotion_tag
+    if emotion_tag not in EMOTION_TAG_CHOICES:
         emotion_tag = _detect_emotion(content)
-        emotion_score = EMOTION_SCORE[emotion_tag]
+    emotion_score = body.emotion_score
+    if emotion_score is None:
+        emotion_score = 20 if risk_level == '高' else EMOTION_SCORE[emotion_tag]
+    if risk_level == '高':
+        # 高危时情绪分不高估：模型给的高分压回困扰区间，标签缺省按低落
+        emotion_score = min(emotion_score, 20)
+        if body.emotion_tag is None:
+            emotion_tag = '低落'
+
+    reason_text = ' '.join((body.trigger_reason or '').split())
+    evidence = [item for item in (body.risk_evidence or []) if item][:3]
+    trigger_reason = reason_text
+    if evidence:
+        prefix = '；原话：' if trigger_reason else '原话：'
+        trigger_reason = trigger_reason + prefix + '；'.join(evidence)
+    trigger_reason = (trigger_reason or content)[:1000]
 
     profile = dao.save_psych_profile(db, student.id, emotion_tag, emotion_score, now)
     dao.create_emotion_log(
@@ -188,23 +225,38 @@ def handle_psychology(db, body) -> dict:
         log_date=date.today(),
         emotion_tag=emotion_tag,
         emotion_score=emotion_score,
-        remark=content[:255],
+        remark=_psych_remark(content, reason_text),
+        source=(body.source or '对话')[:20],
+        risk_level=risk_level,
+        risk_dimensions=body.report_dimensions,
     )
 
     alert_id = None
     teacher_id = None
+    teacher_name = None
+    duplicate = False
     if risk_level == '高':
-        # 按班级映射分配跟进老师，与请假审批人同一来源
-        mapping = dao.get_headteacher(db, student.department)
-        teacher_id = mapping.teacher_id if mapping else None
-        alert = dao.create_psych_alert(
-            db,
-            student_id=student.id,
-            trigger_reason=content[:1000],
-            risk_level=risk_level,
-            teacher_id=teacher_id,
-        )
-        alert_id = alert.id
+        # 30 分钟内已有未解除的高危预警：复用，不重复建单/发邮件
+        recent = dao.find_recent_psych_alert(db, student.id, now - ALERT_DEDUP_WINDOW)
+        if recent is not None:
+            alert_id = recent.id
+            teacher_id = recent.teacher_id
+            duplicate = True
+        else:
+            # 按班级映射分配跟进老师，与请假审批人同一来源
+            mapping = dao.get_headteacher(db, student.department)
+            teacher_id = mapping.teacher_id if mapping else None
+            alert = dao.create_psych_alert(
+                db,
+                student_id=student.id,
+                trigger_reason=trigger_reason,
+                risk_level=risk_level,
+                teacher_id=teacher_id,
+            )
+            alert_id = alert.id
+        if teacher_id:
+            teacher = dao.get_user(db, teacher_id)
+            teacher_name = teacher.real_name if teacher else None
 
     data = {
         'student_name': student.real_name,
@@ -212,22 +264,31 @@ def handle_psychology(db, body) -> dict:
         'emotion_tag': emotion_tag,
         'emotion_score': emotion_score,
         'risk_level': risk_level,
+        'risk_source': risk_source,
+        'risk_dimensions': list(body.risk_dimensions or []),
+        'report_dimensions': list(body.report_dimensions or []),
+        'need_human': bool(body.need_human) or risk_level == '高',
+        'suggested_action': (body.suggested_action or '')[:50],
         'alert_id': alert_id,
         'teacher_id': teacher_id,
+        'teacher_name': teacher_name,
+        'duplicate': duplicate,
     }
     db.commit()
 
-    # 高危预警邮件通知跟进老师；无班主任映射时明确告警
+    # 高危预警邮件通知跟进老师（同一事件只发一次）；无班主任映射时明确告警
     if alert_id is not None:
         data['teacher_notified'] = False
-        if teacher_id is None:
+        if duplicate:
+            pass
+        elif teacher_id is None:
             data['warning'] = f'班级 {student.department} 未配置班主任，高危预警待分配跟进老师'
         else:
             teacher = dao.get_user(db, teacher_id)
             if teacher:
                 text = (
                     f"【心理高危预警】学生 {student.real_name}（{student.department}，学号 {student.username}）"
-                    f"触发高危预警，预警单号 {alert_id}。触发原因：{content[:200]}。"
+                    f"触发高危预警，预警单号 {alert_id}。触发原因：{trigger_reason[:300]}。"
                     f"请尽快联系学生介入干预，并在企业助手中更新跟进状态。"
                 )
                 data['teacher_notified'] = _send_email(

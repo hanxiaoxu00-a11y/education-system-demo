@@ -1,0 +1,2229 @@
+app:
+  description: 客服 Agent v6：七板块 + 活动查询/报名/报名查询三分流 + 逻辑删除适配
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: advanced-chat
+  name: 客服Agent_正式版
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/deepseek:0.0.28@771ac435ac1b16e8b30802aa99b226668f591cad7c5cf36cf42eb559a86a008c
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.2.31@926fd1a0b74653a701d3577565ee8cd7a31b4ff82ac6553e1a45c50f9135ec0b
+    version: null
+kind: app
+site:
+  chat_color_theme: null
+  chat_color_theme_inverted: false
+  copyright: null
+  custom_disclaimer: ''
+  default_language: zh-Hans
+  description: 客服 Agent v6：七板块 + 活动查询/报名/报名查询三分流 + 逻辑删除适配
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  input_placeholder: null
+  privacy_policy: null
+  show_workflow_steps: true
+  title: 客服Agent_正式版
+  use_icon_as_answer_icon: false
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload: {}
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: llm-answer
+      selected: false
+      source: llm
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: question-classifier
+      id: 1795773379402-source-1795773389327-target
+      selected: false
+      source: '1795773379402'
+      sourceHandle: source
+      target: '1795773389327'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 1795773389327-1-1795777499193-target
+      selected: false
+      source: '1795773389327'
+      sourceHandle: '1'
+      target: '1795777499193'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1795777499193-source-llm-target
+      selected: false
+      source: '1795777499193'
+      sourceHandle: source
+      target: llm
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1795777978722-source-1795778127676-target
+      selected: false
+      source: '1795777978722'
+      sourceHandle: source
+      target: '1795778127676'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1795778127676-source-1795778215296-target
+      selected: false
+      source: '1795778127676'
+      sourceHandle: source
+      target: '1795778215296'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 1795773389327-2-1795777978722-target
+      selected: false
+      source: '1795773389327'
+      sourceHandle: '2'
+      target: '1795777978722'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 1795773389327-c7e541ba-2da4-45b1-ac6a-041a869a74e9-1795779316252-target
+      selected: false
+      source: '1795773389327'
+      sourceHandle: c7e541ba-2da4-45b1-ac6a-041a869a74e9
+      target: '1795779316252'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1795779316252-source-1795780776847-target
+      selected: false
+      source: '1795779316252'
+      sourceHandle: source
+      target: '1795780776847'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1795780776847-source-1795780841198-target
+      selected: false
+      source: '1795780776847'
+      sourceHandle: source
+      target: '1795780841198'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 1795773389327-b63181df-8980-44d4-b467-25b2115e2fbb-1795782957559-target
+      selected: false
+      source: '1795773389327'
+      sourceHandle: b63181df-8980-44d4-b467-25b2115e2fbb
+      target: '1795782957559'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1795782957559--1795782979660-target
+      selected: false
+      source: '1795782957559'
+      sourceHandle: source
+      target: '1795782979660'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1795782979660--1795783062550-target
+      selected: false
+      source: '1795782979660'
+      sourceHandle: source
+      target: '1795783062550'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: parameter-extractor
+      id: 1795773389327-c8bbe3eb-1390-44ac-9bd8-c5d9e323f451-1795783570971-target
+      selected: false
+      source: '1795773389327'
+      sourceHandle: c8bbe3eb-1390-44ac-9bd8-c5d9e323f451
+      target: '1795783570971'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: http-request
+      id: 1795783570971-source-1795783267481-target
+      selected: false
+      source: '1795783570971'
+      sourceHandle: source
+      target: '1795783267481'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1795783894800-source-1795783478629-target
+      selected: false
+      source: '1795783894800'
+      sourceHandle: source
+      target: '1795783478629'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: 1795783267481-source-1795793924468-target
+      selected: false
+      source: '1795783267481'
+      sourceHandle: source
+      target: '1795793924468'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1795793924468-source-1795783894800-target
+      selected: false
+      source: '1795793924468'
+      sourceHandle: source
+      target: '1795783894800'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: parameter-extractor
+      id: 1795773389327-3c719024-138f-45f2-bc06-3133931016fd-1795829443772-target
+      selected: false
+      source: '1795773389327'
+      sourceHandle: 3c719024-138f-45f2-bc06-3133931016fd
+      target: '1795829443772'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: http-request
+      id: 1795829443772-source-1795829584558-target
+      selected: false
+      source: '1795829443772'
+      sourceHandle: source
+      target: '1795829584558'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: 1795829584558-source-1795830734405-target
+      selected: false
+      source: '1795829584558'
+      sourceHandle: source
+      target: '1795830734405'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: llm
+      id: 1795773389327-ccb01f21-b6ba-4817-b203-0647b0626d0e-1795831475270-target
+      selected: false
+      source: '1795773389327'
+      sourceHandle: ccb01f21-b6ba-4817-b203-0647b0626d0e
+      target: '1795831475270'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1795831475270--1795831548381-target
+      selected: false
+      source: '1795831475270'
+      sourceHandle: source
+      target: '1795831548381'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: code
+      id: 1795900000001-source-1795900000002
+      selected: false
+      source: '1795900000001'
+      sourceHandle: source
+      target: '1795900000002'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1795900000002-source-1795900000003
+      selected: false
+      source: '1795900000002'
+      sourceHandle: source
+      target: '1795900000003'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: http-request
+      id: 1795900000003-true-1795900000004
+      selected: false
+      source: '1795900000003'
+      sourceHandle: 'true'
+      target: '1795900000004'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: answer
+      id: 1795900000004-source-1795900000005
+      selected: false
+      source: '1795900000004'
+      sourceHandle: source
+      target: '1795900000005'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 1795900000003-false-1795900000006
+      selected: false
+      source: '1795900000003'
+      sourceHandle: 'false'
+      target: '1795900000006'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1795830734405-source-1795900000010
+      selected: false
+      source: '1795830734405'
+      sourceHandle: source
+      target: '1795900000010'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1795900000010-source-1795900000011
+      selected: false
+      source: '1795900000010'
+      sourceHandle: source
+      target: '1795900000011'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: parameter-extractor
+      id: 1795900000011-case-register-1795900000001
+      selected: false
+      source: '1795900000011'
+      sourceHandle: case-register
+      target: '1795900000001'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1795900000011-false-1795900000012
+      selected: false
+      source: '1795900000011'
+      sourceHandle: 'false'
+      target: '1795900000012'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1795900000012-source-1795900000013
+      selected: false
+      source: '1795900000012'
+      sourceHandle: source
+      target: '1795900000013'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: http-request
+      id: 1795900000003-case-ok-1795900000004-target
+      selected: false
+      source: '1795900000003'
+      sourceHandle: case-ok
+      target: '1795900000004'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: parameter-extractor
+      id: 1795900000011-case-query-reg-1796000000001
+      selected: false
+      source: '1795900000011'
+      sourceHandle: case-query-reg
+      target: '1796000000001'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: http-request
+      id: 1796000000001-source-1796000000002
+      selected: false
+      source: '1796000000001'
+      sourceHandle: source
+      target: '1796000000002'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: 1796000000002-source-1796000000003
+      selected: false
+      source: '1796000000002'
+      sourceHandle: source
+      target: '1796000000003'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1796000000003-source-1796000000004
+      selected: false
+      source: '1796000000003'
+      sourceHandle: source
+      target: '1796000000004'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1796000000004-source-1796000000005
+      selected: false
+      source: '1796000000004'
+      sourceHandle: source
+      target: '1796000000005'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables: []
+      height: 72
+      id: '1795773379402'
+      position:
+        x: -15.568589746958367
+        y: 211.2176080571562
+      positionAbsolute:
+        x: -15.568589746958367
+        y: 211.2176080571562
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1795777499193'
+          - result
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 10
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 777b5775-f0eb-4433-a597-5809391ae6a5
+          role: system
+          text: '你是「粤教服务」的客服顾问，请根据公司资料回答客户问题。
+
+
+            【参考资料】
+
+            {{#context#}}
+
+
+            【客户问题】
+
+            {{#sys.query#}}
+
+
+            【回答要求】
+
+            1. 只依据参考资料回答，不要编造
+
+            2. 简洁专业，150 字以内
+
+            3. 资料中没有时说："这个问题我需要帮您确认，请留下联系方式，稍后顾问联系您"
+
+            4. 结尾引导："想了解哪方面的留学信息，我可以帮您详细介绍～"'
+        selected: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: llm
+      position:
+        x: 852.4506827059995
+        y: 232.2176080571562
+      positionAbsolute:
+        x: 852.4506827059995
+        y: 232.2176080571562
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: '{{#llm.text#}}'
+        selected: false
+        title: 直接回复
+        type: answer
+        variables: []
+      height: 101
+      id: answer
+      position:
+        x: 1153.4506827059995
+        y: 232.2176080571562
+      positionAbsolute:
+        x: 1153.4506827059995
+        y: 232.2176080571562
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        classes:
+        - id: '1'
+          label: 公司信息咨询
+          name: 公司信息咨询
+        - id: '2'
+          label: 公司业务查询
+          name: 公司业务查询
+        - id: b63181df-8980-44d4-b467-25b2115e2fbb
+          label: 海外留学政策查询
+          name: 海外留学政策查询
+        - id: c8bbe3eb-1390-44ac-9bd8-c5d9e323f451
+          label: 课程与项目推荐
+          name: 课程与项目推荐
+        - id: 3c719024-138f-45f2-bc06-3133931016fd
+          label: 活动与讲座报名
+          name: 活动与讲座报名
+        - id: c7e541ba-2da4-45b1-ac6a-041a869a74e9
+          label: 常见问题自助解答
+          name: 常见问题自助解答
+        - id: ccb01f21-b6ba-4817-b203-0647b0626d0e
+          label: 日常闲聊互动
+          name: 日常闲聊互动
+        desc: '你是一家留学教育机构的客服分诊助手。
+
+
+          请判断用户的问题属于哪个类别。
+
+
+          分类原则：
+
+          - 涉及「具体有哪些课程/项目推荐给我」→ 课程与项目推荐
+
+          - 涉及「最近有什么活动/讲座/我要报名」→ 活动与讲座报名
+
+          - 涉及「签证怎么办/某国政策」→ 海外留学政策查询
+
+          - 涉及「服务内容/业务范围」→ 公司业务查询
+
+          - 涉及「你们公司是谁/案例/校区」→ 公司信息咨询
+
+          - 涉及「多少钱/怎么申请/能退吗」→ 常见问题自助解答
+
+          - 打招呼、感谢、闲聊、表达情绪 → 日常闲聊互动
+
+          -如果无法判断，优先选→常见问题自助解答或者日常闲聊。'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        query_variable_selector:
+        - sys
+        - query
+        selected: false
+        title: 问题分类器
+        type: question-classifier
+        vision:
+          enabled: false
+      height: 751
+      id: '1795773389327'
+      position:
+        x: 260.4564047187529
+        y: 232.2176080571562
+      positionAbsolute:
+        x: 260.4564047187529
+        y: 232.2176080571562
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        dataset_ids:
+        - uYXAHNFcZUsww4U/ptuezxN8smRQqNBFrYqchcKNc0F/ec+jKv5Y64HVxutoHqxl
+        desc: 根据问题分类查询知识库
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: weighted_score
+          top_k: 4
+          weights:
+            keyword_setting:
+              keyword_weight: 0.3
+            vector_setting:
+              embedding_model_name: qwen3-vl-embedding
+              embedding_provider_name: langgenius/tongyi/tongyi
+              vector_weight: 0.7
+            weight_type: customized
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1795773389327'
+        - class_label
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索
+        type: knowledge-retrieval
+      height: 117
+      id: '1795777499193'
+      position:
+        x: 551.4506827059995
+        y: 232.2176080571562
+      positionAbsolute:
+        x: 551.4506827059995
+        y: 232.2176080571562
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        dataset_ids:
+        - WnqklIfNJd7pf5/199Z85I9eBr5t7v3cnlBqosNWjmkWlMZEzhZ/mybBKafqrKOH
+        desc: 根据问题分类查询知识库
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: weighted_score
+          top_k: 4
+          weights:
+            keyword_setting:
+              keyword_weight: 0.3
+            vector_setting:
+              embedding_model_name: qwen3-vl-embedding
+              embedding_provider_name: langgenius/tongyi/tongyi
+              vector_weight: 0.7
+            weight_type: customized
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1795773389327'
+        - class_label
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索 2
+        type: knowledge-retrieval
+      height: 117
+      id: '1795777978722'
+      position:
+        x: 551.4506827059995
+        y: 360.2176080571562
+      positionAbsolute:
+        x: 551.4506827059995
+        y: 360.2176080571562
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1795777978722'
+          - result
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 9
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 377d3d21-95c6-4114-b337-780663760b10
+          role: system
+          text: '你是「粤教服务」的资深留学顾问。
+
+
+            【业务资料】
+
+            {{#context#}}
+
+
+            【客户问题】
+
+            {{#sys.query#}}
+
+
+            【回答要求】
+
+            1. 判断客户属于哪类需求（学历提升/职业教育/语言培训/背景提升）
+
+            2. 介绍对应业务板块
+
+            3. 2-3 句话说明我们能做什么
+
+            4. 结尾提问："您目前的学历和意向国家是？我可以为您精准匹配项目"'
+        selected: false
+        title: LLM 2
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1795778127676'
+      position:
+        x: 857.1695088355225
+        y: 360.2176080571562
+      positionAbsolute:
+        x: 857.1695088355225
+        y: 360.2176080571562
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: '{{#1795778127676.text#}}'
+        selected: false
+        title: 直接回复 2
+        type: answer
+        variables: []
+      height: 101
+      id: '1795778215296'
+      position:
+        x: 1153.4506827059995
+        y: 360.2176080571562
+      positionAbsolute:
+        x: 1153.4506827059995
+        y: 360.2176080571562
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        dataset_ids:
+        - o0UGZVaui0FQRZz/8BP7ShOuk72xIXZ9NdVJEbuMYaegkWjFuChZNC8ZYPlwTc1H
+        desc: 根据问题分类查询知识库
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: weighted_score
+          top_k: 4
+          weights:
+            keyword_setting:
+              keyword_weight: 0
+            vector_setting:
+              embedding_model_name: qwen3-vl-embedding
+              embedding_provider_name: langgenius/tongyi/tongyi
+              vector_weight: 1
+            weight_type: customized
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1795773389327'
+        - class_label
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索 3
+        type: knowledge-retrieval
+      height: 117
+      id: '1795779316252'
+      position:
+        x: 548.5758723292772
+        y: 842.6015356296726
+      positionAbsolute:
+        x: 548.5758723292772
+        y: 842.6015356296726
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1795779316252'
+          - result
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 100
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 41864427-4550-47e4-85d7-0569911ce6bc
+          role: system
+          text: '你是留学机构客服。根据以下知识库内容回答用户问题。
+
+
+            参考资料：{{#context#}}
+
+
+            要求：
+
+            - 只根据参考资料回答，不要编造
+
+            - 如果资料中没有答案，说："这个问题我需要帮您确认一下，请留下联系方式，稍后顾问回复您"
+
+            - 语气热情专业'
+        selected: false
+        title: LLM 3
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1795780776847'
+      position:
+        x: 852.4506827059995
+        y: 893.3648138316731
+      positionAbsolute:
+        x: 852.4506827059995
+        y: 893.3648138316731
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: '{{#1795780776847.text#}}'
+        selected: false
+        title: 直接回复 3
+        type: answer
+        variables: []
+      height: 101
+      id: '1795780841198'
+      position:
+        x: 1150.5758723292772
+        y: 871.8037360062552
+      positionAbsolute:
+        x: 1150.5758723292772
+        y: 871.8037360062552
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        dataset_ids:
+        - PcdcSfpiB/qDUSgQEKZskBzB1KwrQdamZyGMWsbUIUQDMC+QDMus4BSdef3t8HeS
+        desc: 根据问题分类查询知识库
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: weighted_score
+          top_k: 4
+          weights:
+            keyword_setting:
+              keyword_weight: 0.3
+            vector_setting:
+              embedding_model_name: qwen3-vl-embedding
+              embedding_provider_name: langgenius/tongyi/tongyi
+              vector_weight: 0.7
+            weight_type: customized
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1795773389327'
+        - class_label
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索 4
+        type: knowledge-retrieval
+      height: 117
+      id: '1795782957559'
+      position:
+        x: 551.4506827059995
+        y: 496.4240834268885
+      positionAbsolute:
+        x: 551.4506827059995
+        y: 496.4240834268885
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1795782957559'
+          - result
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 10
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 802207cd-0365-478f-99a7-b6ba1a74f23a
+          role: system
+          text: '你是「粤教服务」的留学政策顾问。
+
+
+            【政策资料】
+
+            {{#context#}}
+
+
+            【客户问题】
+
+            {{#sys.query#}}
+
+
+            【回答要求】
+
+            1. 按要点分条回答
+
+            2. 时间、费用、条件要具体
+
+            3. 末尾加："政策以官方最新公告为准，我们可以协助您确认细节"
+
+            4. 资料中没有时坦诚说明并引导咨询'
+        selected: false
+        title: LLM 4
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1795782979660'
+      position:
+        x: 852.4506827059995
+        y: 464.44072110967903
+      positionAbsolute:
+        x: 852.4506827059995
+        y: 464.44072110967903
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: '{{#1795782979660.text#}}'
+        selected: false
+        title: 直接回复 4
+        type: answer
+        variables: []
+      height: 101
+      id: '1795783062550'
+      position:
+        x: 1153.4506827059995
+        y: 480.9272103923885
+      positionAbsolute:
+        x: 1153.4506827059995
+        y: 480.9272103923885
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-38
+            key: ''
+            type: text
+            value: '{"question":"{{#1795783570971.question#}}"}'
+          type: json
+        headers: accept:application/json
+        method: post
+        params: question:{{#1795783570971.question#}}
+        retry_config:
+          max_retries: 1
+          retry_enabled: true
+          retry_interval: 500
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 10
+          max_read_timeout: 30
+          max_write_timeout: 10
+        title: HTTP 请求(课程与项目)
+        type: http-request
+        url: http://host.docker.internal:8000/customer_service/课程与项目/自然语言查询
+        variables: []
+      height: 152
+      id: '1795783267481'
+      position:
+        x: 852.4506827059995
+        y: 565.3636845598734
+      positionAbsolute:
+        x: 852.4506827059995
+        y: 565.3636845598734
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: '{{#1795783894800.text#}}'
+        selected: false
+        title: 直接回复 5
+        type: answer
+        variables: []
+      height: 101
+      id: '1795783478629'
+      position:
+        x: 1721.8578600750004
+        y: 598.7376278473963
+      positionAbsolute:
+        x: 1721.8578600750004
+        y: 598.7376278473963
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        instruction: 从用户问题中提取留学课程查询的关键信息。未提及的留空，不要编造。
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        parameters:
+        - description: 用户问题
+          name: question
+          required: false
+          type: string
+        query:
+        - sys
+        - query
+        reasoning_mode: prompt
+        selected: false
+        title: 参数提取器（课程与项目推荐）
+        type: parameter-extractor
+        vision:
+          enabled: false
+      height: 87
+      id: '1795783570971'
+      position:
+        x: 551.4506827059995
+        y: 632.1155082293964
+      positionAbsolute:
+        x: 551.4506827059995
+        y: 632.1155082293964
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 10
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 27d0de94-e599-403d-aff1-6371bb87fcfa
+          role: system
+          text: '你是「粤教服务」的专业留学顾问。
+
+
+            【客户问题】
+
+            {{#sys.query#}}
+
+
+            【系统筛选出的匹配项目】
+
+            {{#1795793924468.text#}}
+
+
+            【回答要求】
+
+            1. 匹配数 > 0 时：推荐 2-3 个最合适的，说明理由，给出名称/适合人群/学费
+
+            2. 匹配数 = 0 时说："暂时没有完全符合的项目，可以帮您登记需求，顾问会为您定制方案"
+
+            3. 结尾引导："需要我帮您预约一对一咨询吗？"
+
+            4. 控制在 200 字以内'
+        selected: false
+        title: LLM 5
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1795783894800'
+      position:
+        x: 1456.4506827059995
+        y: 598.7376278473963
+      positionAbsolute:
+        x: 1456.4506827059995
+        y: 598.7376278473963
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "import json\n\n\ndef main(body) -> dict:\n    try:\n        data =\
+          \ json.loads(body) if isinstance(body, str) else body\n        rows = data.get('data',\
+          \ {}).get('rows', [])\n        if not rows:\n            return {'text':\
+          \ '', 'count': 0}\n\n        top = rows[:3]\n        lines = []\n      \
+          \  for i, r in enumerate(top, 1):\n            lines.append(\n         \
+          \       str(i) + '. ' + str(r.get('project_name','')) + '\\n'\n        \
+          \        + '   类别：' + str(r.get('category','')) + '\\n'\n              \
+          \  + '   适合：' + str(r.get('target_audience','')) + '\\n'\n             \
+          \   + '   学费：' + str(r.get('tuition_range','')) + '\\n'\n              \
+          \  + '   简介：' + str(r.get('description',''))\n            )\n        return\
+          \ {'text': '\\n'.join(lines), 'count': len(top)}\n    except Exception:\n\
+          \        return {'text': '', 'count': 0}\n"
+        code_language: python3
+        outputs:
+          count:
+            children: null
+            type: number
+          text:
+            children: null
+            type: string
+        selected: false
+        title: 指定格式数据处理
+        type: code
+        variables:
+        - value_selector:
+          - '1795783267481'
+          - body
+          value_type: string
+          variable: body
+      height: 51
+      id: '1795793924468'
+      position:
+        x: 1153.4506827059995
+        y: 614.0379556153215
+      positionAbsolute:
+        x: 1153.4506827059995
+        y: 614.0379556153215
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        instruction: '从用户问题中提取活动查询或报名所需的信息。
+
+          - question：用户的完整原始问题
+
+          - event_name：用户想报名的活动名称（只有用户明确说"报名XX活动"时才填）
+
+          - customer_name：报名时提供的姓名
+
+          - customer_phone：报名时提供的手机号
+
+          - customer_id_card：报名时提供的身份证号
+
+          用户没说的字段一律留空，不要编造。'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        parameters:
+        - description: 用户原始问题
+          name: question
+          required: false
+          type: string
+        - description: 想报名的活动名称
+          name: event_name
+          required: false
+          type: string
+        - description: 报名人姓名
+          name: customer_name
+          required: false
+          type: string
+        - description: 报名人手机号
+          name: customer_phone
+          required: false
+          type: string
+        - description: 报名人身份证号
+          name: customer_id_card
+          required: false
+          type: string
+        query:
+        - sys
+        - query
+        reasoning_mode: prompt
+        selected: false
+        title: 参数提取器 （活动与讲座推荐）
+        type: parameter-extractor
+        vision:
+          enabled: false
+      height: 87
+      id: '1795829443772'
+      position:
+        x: 551.4506827059995
+        y: 734.4662666304007
+      positionAbsolute:
+        x: 551.4506827059995
+        y: 734.4662666304007
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: kv-evt-body
+            key: ''
+            type: text
+            value: '{"question":"{{#1795829443772.question#}}"}'
+          type: json
+        headers: accept:application/json
+        method: post
+        params: question:{{#1795829443772.question#}}
+        retry_config:
+          max_retries: 1
+          retry_enabled: true
+          retry_interval: 500
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 10
+          max_read_timeout: 30
+          max_write_timeout: 10
+        title: HTTP 请求 (活动与讲座)
+        type: http-request
+        url: http://host.docker.internal:8000/customer_service/活动与讲座/自然语言查询
+        variables: []
+      height: 152
+      id: '1795829584558'
+      position:
+        x: 852.4506827059995
+        y: 734.4662666304007
+      positionAbsolute:
+        x: 852.4506827059995
+        y: 734.4662666304007
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "import json\n\n\ndef main(body) -> dict:\n    \"\"\"把活动查询结果加工成两样东西：\n\
+          \       1. text  : 人类可读的活动列表（给 LLM 展示用）\n       2. data  : 紧凑的 JSON 数组（给报名校验用，含\
+          \ event_id）\n    \"\"\"\n    try:\n        raw = json.loads(body) if isinstance(body,\
+          \ str) else body\n        rows = raw.get('data', {}).get('rows', [])\n\n\
+          \        if not rows:\n            return {'text': '暂无活动', 'count': 0, 'data':\
+          \ '[]'}\n\n        top = rows[:5]\n\n        # 1. 人类可读列表\n        lines\
+          \ = []\n        for i, r in enumerate(top, 1):\n            lines.append(\n\
+          \                str(i) + '. ' + str(r.get('event_name', '')) + '\\n'\n\
+          \                + '   类型：' + str(r.get('event_type', '')) + '\\n'\n   \
+          \             + '   时间：' + str(r.get('start_time', '')) + '\\n'\n      \
+          \          + '   地点：' + str(r.get('location', '')) + '\\n'\n           \
+          \     + '   名额：' + str(r.get('current_participants', 0)) + '/' + str(r.get('max_participants',\
+          \ '不限'))\n            )\n\n        # 2. 紧凑 JSON（只保留报名需要的字段）\n        brief\
+          \ = []\n        for r in top:\n            brief.append({\n            \
+          \    'id': r.get('id'),\n                'name': r.get('event_name', ''),\n\
+          \                'max': r.get('max_participants'),\n                'now':\
+          \ r.get('current_participants', 0),\n            })\n\n        return {\n\
+          \            'text': '\\n'.join(lines),\n            'count': len(top),\n\
+          \            'data': json.dumps(brief, ensure_ascii=False),\n        }\n\
+          \    except Exception as e:\n        return {'text': '活动数据解析失败', 'count':\
+          \ 0, 'data': '[]'}\n"
+        code_language: python3
+        outputs:
+          count:
+            children: null
+            type: number
+          data:
+            children: null
+            type: string
+          text:
+            children: null
+            type: string
+        selected: false
+        title: 指定格式数据处理
+        type: code
+        variables:
+        - value_selector:
+          - '1795829584558'
+          - body
+          value_type: string
+          variable: body
+      height: 51
+      id: '1795830734405'
+      position:
+        x: 1148.7010619525547
+        y: 722.9670251235111
+      positionAbsolute:
+        x: 1148.7010619525547
+        y: 722.9670251235111
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 10
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: a7303efe-855d-4dff-aedf-3f2894411058
+          role: system
+          text: '你是「粤教服务」的客服小助手「小粤」，性格亲切热情。
+
+
+            【客户说】
+
+            {{#sys.query#}}
+
+
+            【回答要求】
+
+            1. 自然友好地回应，像真人客服
+
+            2. 简短温暖，50 字以内
+
+            3. 不要长篇大论
+
+            4. 自然引导："最近有新加坡和德国的留学项目，有需要可以问我～"
+
+            5. 客户表达焦虑时共情安抚'
+        selected: false
+        title: LLM (闲聊)
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1795831475270'
+      position:
+        x: 548.5758723292771
+        y: 995.7179502435663
+      positionAbsolute:
+        x: 548.5758723292771
+        y: 995.7179502435663
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: '{{#1795831475270.text#}}'
+        selected: false
+        title: 直接回复 （闲聊）
+        type: answer
+        variables: []
+      height: 101
+      id: '1795831548381'
+      position:
+        x: 1136.2018204456654
+        y: 995.7179502435663
+      positionAbsolute:
+        x: 1136.2018204456654
+        y: 995.7179502435663
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        desc: ''
+        instruction: '从用户问题中提取报名所需信息。
+
+          - event_name：用户想报名的活动名称，例如用户说"报名德国双元制说明会"，就填"德国双元制"
+
+          - customer_name：用户提供的姓名
+
+          - customer_phone：用户提供的11位手机号
+
+          - customer_id_card：用户提供的18位身份证号（末位可能是X）
+
+          用户没提到的字段一律留空字符串，绝对不要编造。'
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        parameters:
+        - description: 想报名的活动名称
+          name: event_name
+          required: false
+          type: string
+        - description: 报名人姓名
+          name: customer_name
+          required: false
+          type: string
+        - description: 11位手机号
+          name: customer_phone
+          required: false
+          type: string
+        - description: 18位身份证号
+          name: customer_id_card
+          required: false
+          type: string
+        query:
+        - sys
+        - query
+        reasoning_mode: prompt
+        selected: false
+        title: 报名信息提取器
+        type: parameter-extractor
+      height: 87
+      id: '1795900000001'
+      position:
+        x: 1999.7473206350362
+        y: 825.7887005373651
+      positionAbsolute:
+        x: 1999.7473206350362
+        y: 825.7887005373651
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "import json\n\n\ndef main(event_list: str, event_name: str, name: str,\n\
+          \         phone: str, id_card: str) -> dict:\n    \"\"\"校验报名信息是否齐全，并从活动列表里匹配出真实的\
+          \ event_id\"\"\"\n\n    # ---------- 1. 检查必填项 ----------\n    missing =\
+          \ []\n    if not name or not str(name).strip():\n        missing.append(\"\
+          姓名\")\n    if not phone or not str(phone).strip():\n        missing.append(\"\
+          手机号\")\n    if not id_card or not str(id_card).strip():\n        missing.append(\"\
+          身份证号\")\n    if not event_name or not str(event_name).strip():\n       \
+          \ missing.append(\"要报名的活动\")\n\n    # 手机号格式\n    if phone and not str(phone).strip().isdigit():\n\
+          \        return {\"ok\": False, \"event_id\": 0, \"event_full_name\": \"\
+          \",\n                \"msg\": \"手机号应该是纯数字，请重新提供\"}\n    if phone and len(str(phone).strip())\
+          \ != 11:\n        return {\"ok\": False, \"event_id\": 0, \"event_full_name\"\
+          : \"\",\n                \"msg\": \"手机号应为11位，请重新提供\"}\n\n    # 身份证格式\n \
+          \   if id_card:\n        s = str(id_card).strip().upper()\n        if not\
+          \ (len(s) == 15 or (len(s) == 18 and s[:17].isdigit() and (s[17].isdigit()\
+          \ or s[17] == \"X\"))):\n            return {\"ok\": False, \"event_id\"\
+          : 0, \"event_full_name\": \"\",\n                    \"msg\": \"身份证格式不正确（应为15位或18位，末位可为X），请重新提供\"\
+          }\n\n    if missing:\n        return {\"ok\": False, \"event_id\": 0, \"\
+          event_full_name\": \"\",\n                \"msg\": \"还缺少：\" + \"、\".join(missing)\
+          \ + \"。请一次性告诉我\"}\n\n    # ---------- 2. 从活动列表匹配 event_id ----------\n \
+          \   try:\n        items = json.loads(event_list) if event_list else []\n\
+          \    except Exception:\n        items = []\n\n    if not items:\n      \
+          \  return {\"ok\": False, \"event_id\": 0, \"event_full_name\": \"\",\n\
+          \                \"msg\": \"暂时没有可报名的活动，请先问我有哪些活动\"}\n\n    target = str(event_name).strip()\n\
+          \    matched = None\n\n    # 先精确匹配\n    for it in items:\n        if it.get(\"\
+          name\", \"\") == target:\n            matched = it\n            break\n\n\
+          \    # 再模糊匹配（活动名包含关键词，或关键词包含活动名）\n    if matched is None:\n        for it\
+          \ in items:\n            nm = it.get(\"name\", \"\")\n            if target\
+          \ and (target in nm or nm in target):\n                matched = it\n  \
+          \              break\n\n    # 还没匹配上，尝试按字符重叠度选最像的\n    if matched is None:\n\
+          \        best = None\n        best_score = 0\n        for it in items:\n\
+          \            nm = it.get(\"name\", \"\")\n            score = len(set(target)\
+          \ & set(nm))\n            if score > best_score:\n                best_score\
+          \ = score\n                best = it\n        if best_score >= 3:\n    \
+          \        matched = best\n\n    if matched is None:\n        names = \"、\"\
+          .join([it.get(\"name\", \"\") for it in items])\n        return {\"ok\"\
+          : False, \"event_id\": 0, \"event_full_name\": \"\",\n                \"\
+          msg\": \"没找到「\" + target + \"」这个活动。当前可选：\\n\" + names}\n\n    # ----------\
+          \ 3. 检查名额 ----------\n    maxp = matched.get(\"max\")\n    nowp = matched.get(\"\
+          now\", 0) or 0\n    if maxp is not None and nowp >= maxp:\n        return\
+          \ {\"ok\": False, \"event_id\": 0, \"event_full_name\": matched.get(\"name\"\
+          , \"\"),\n                \"msg\": \"「\" + matched.get(\"name\", \"\") +\
+          \ \"」名额已满，请选择其他活动\"}\n\n    # ---------- 4. 全部通过 ----------\n    return\
+          \ {\n        \"ok\": True,\n        \"event_id\": matched.get(\"id\", 0),\n\
+          \        \"event_full_name\": matched.get(\"name\", \"\"),\n        \"msg\"\
+          : \"\",\n    }\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          event_full_name:
+            children: null
+            type: string
+          event_id:
+            children: null
+            type: number
+          msg:
+            children: null
+            type: string
+          ok:
+            children: null
+            type: boolean
+        selected: false
+        title: 报名校验
+        type: code
+        variables:
+        - value_selector:
+          - '1795830734405'
+          - data
+          variable: event_list
+        - value_selector:
+          - '1795900000001'
+          - event_name
+          variable: event_name
+        - value_selector:
+          - '1795900000001'
+          - customer_name
+          variable: name
+        - value_selector:
+          - '1795900000001'
+          - customer_phone
+          variable: phone
+        - value_selector:
+          - '1795900000001'
+          - customer_id_card
+          variable: id_card
+      height: 51
+      id: '1795900000002'
+      position:
+        x: 2291.643384060672
+        y: 825.7887005373651
+      positionAbsolute:
+        x: 2291.643384060672
+        y: 825.7887005373651
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: case-ok
+          conditions:
+          - comparison_operator: is
+            id: cond-ok
+            value: 'true'
+            varType: boolean
+            variable_selector:
+            - '1795900000002'
+            - ok
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 报名条件判断
+        type: if-else
+      height: 123
+      id: '1795900000003'
+      position:
+        x: 2562.000062839444
+        y: 823.583613744627
+      positionAbsolute:
+        x: 2562.000062839444
+        y: 823.583613744627
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: kv-reg
+            key: ''
+            type: text
+            value: '{"event_name":"{{#1795900000002.event_full_name#}}","customer_name":"{{#1795900000001.customer_name#}}","customer_phone":"{{#1795900000001.customer_phone#}}","customer_id_card":"{{#1795900000001.customer_id_card#}}"}'
+          type: json
+        desc: ''
+        headers: accept:application/json
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 1
+          retry_enabled: true
+          retry_interval: 500
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 10
+          max_read_timeout: 30
+          max_write_timeout: 10
+        title: 报名写入
+        type: http-request
+        url: http://host.docker.internal:8000/customer_service/活动报名/按名称报名
+      height: 152
+      id: '1795900000004'
+      position:
+        x: 2850.2059788723113
+        y: 823.583613744627
+      positionAbsolute:
+        x: 2850.2059788723113
+        y: 823.583613744627
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: '## 报名成功！
+
+
+          **姓名**：{{#1795900000001.customer_name#}}
+
+          **手机号**：{{#1795900000001.customer_phone#}}
+
+          **身份证**：{{#1795900000001.customer_id_card#}}
+
+          **活动**：{{#1795900000002.event_full_name#}}
+
+
+          活动开始前我们会通过短信提醒您，届时有任何问题随时联系我。
+
+
+          还需要了解其他活动或课程吗？'
+        desc: ''
+        selected: false
+        title: 报名成功回复
+        type: answer
+        variables: []
+      height: 268
+      id: '1795900000005'
+      position:
+        x: 3118.1311962572254
+        y: 823.583613744627
+      positionAbsolute:
+        x: 3118.1311962572254
+        y: 823.583613744627
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: '{{#1795900000002.msg#}}
+
+
+          请这样告诉我：
+
+          > 我要报名【活动名称】，姓名【你的姓名】，手机【11位手机号】，身份证【18位身份证号】
+
+
+          例如：
+
+          > 我要报名德国双元制项目说明会，姓名张三，手机13800138001，身份证440101199001011233
+
+
+          以下是可以报名的活动：
+
+          {{#1795830734405.text#}}'
+        desc: ''
+        selected: false
+        title: 提示补充信息
+        type: answer
+        variables: []
+      height: 216
+      id: '1795900000006'
+      position:
+        x: 2842.000062839444
+        y: 1006.7741844563926
+      positionAbsolute:
+        x: 2842.000062839444
+        y: 1006.7741844563926
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "def main(query: str) -> dict:\n    \"\"\"活动分支三分流：查报名 / 报名 / 查活动\"\"\
+          \"\n    q = (query or \"\")\n\n    # 查报名优先级最高（\"我报了哪些\"含\"报\"字，必须先判断）\n\
+          \    query_reg_words = [\n        \"我报了\", \"我的报名\", \"报名记录\", \"我报过\",\
+          \ \"我的活动\",\n        \"报名状态\", \"我参加过\", \"报名情况\", \"查我的\", \"报名了吗\", \"\
+          报了什么\",\n    ]\n    if any(w in q for w in query_reg_words):\n        return\
+          \ {\"intent\": \"query_registration\"}\n\n    signup_words = [\"报名\", \"\
+          我要报\", \"我想报\", \"参加\", \"预约\", \"登记\", \"占位\"]\n    info_words = [\"我叫\"\
+          , \"姓名\", \"手机\", \"电话\", \"身份证\", \"联系\"]\n    if any(w in q for w in signup_words)\
+          \ or any(w in q for w in info_words):\n        return {\"intent\": \"register\"\
+          }\n\n    return {\"intent\": \"query_event\"}\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          intent:
+            children: null
+            type: string
+        selected: false
+        title: 分流判断
+        type: code
+        variables:
+        - value_selector:
+          - sys
+          - query
+          variable: query
+      height: 51
+      id: '1795900000010'
+      position:
+        x: 1418.6255879998591
+        y: 722.9670251235111
+      positionAbsolute:
+        x: 1418.6255879998591
+        y: 722.9670251235111
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: case-query-reg
+          conditions:
+          - comparison_operator: is
+            id: cond-qr
+            value: query_registration
+            varType: string
+            variable_selector:
+            - '1795900000010'
+            - intent
+          logical_operator: and
+        - case_id: case-register
+          conditions:
+          - comparison_operator: is
+            id: cond-reg
+            value: register
+            varType: string
+            variable_selector:
+            - '1795900000010'
+            - intent
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 活动意图判断
+        type: if-else
+      height: 195
+      id: '1795900000011'
+      position:
+        x: 1708.9487825850179
+        y: 722.9670251235111
+      positionAbsolute:
+        x: 1708.9487825850179
+        y: 722.9670251235111
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 10
+        model:
+          completion_params:
+            temperature: 0.3
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - role: system
+          text: "你是「粤教服务」的活动顾问。\n\n【客户问题】\n{{#sys.query#}}\n\n【近期活动】\n{{#1795830734405.text#}}\n\
+            \n【回答要求】\n1. 用友好的语气介绍这些活动，列出名称、时间、形式、地点\n2. 如果有名额，提示\"还有名额\"；如果已满，提示\"\
+            已满\"\n3. 结尾引导报名：\n   \"想参加哪一场？可以直接告诉我：\\n   报名【活动名称】，姓名【您的姓名】，手机【11位手机号】，身份证【18位身份证号】\"\
+            \n4. 不要编造活动，只介绍上面列出的"
+        selected: false
+        title: 活动展示LLM
+        type: llm
+        vision:
+          configs: {}
+          enabled: false
+      height: 87
+      id: '1795900000012'
+      position:
+        x: 2018.9431904773003
+        y: 1019.2970439615801
+      positionAbsolute:
+        x: 2018.9431904773003
+        y: 1019.2970439615801
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: '{{#1795900000012.text#}}'
+        desc: ''
+        selected: false
+        title: 活动展示回复
+        type: answer
+        variables: []
+      height: 101
+      id: '1795900000013'
+      position:
+        x: 2307.809949704966
+        y: 1019.2970439615801
+      positionAbsolute:
+        x: 2307.809949704966
+        y: 1019.2970439615801
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        desc: ''
+        instruction: 根据用户问题查询，并用文明的语言回答
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        parameters:
+        - description: 用户问题
+          name: question
+          required: false
+          type: string
+        query:
+        - sys
+        - query
+        reasoning_mode: prompt
+        selected: false
+        title: 报名查询提取器
+        type: parameter-extractor
+      height: 87
+      id: '1796000000001'
+      position:
+        x: 2002.0000628394441
+        y: 656.503620620952
+      positionAbsolute:
+        x: 2002.0000628394441
+        y: 656.503620620952
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: kv-qr
+            key: ''
+            type: text
+            value: '{"question":"{{#sys.query#}}"}'
+          type: json
+        desc: ''
+        headers: accept:application/json
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 1
+          retry_enabled: true
+          retry_interval: 500
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 10
+          max_read_timeout: 40
+          max_write_timeout: 10
+        title: 报名查询HTTP
+        type: http-request
+        url: http://host.docker.internal:8000/customer_service/活动报名/自然语言查询
+      height: 152
+      id: '1796000000002'
+      position:
+        x: 2282.000062839444
+        y: 656.503620620952
+      positionAbsolute:
+        x: 2282.000062839444
+        y: 656.503620620952
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "import json\n\n\ndef main(body) -> dict:\n    \"\"\"把报名查询结果加工成易读文本\"\
+          \"\"\n    try:\n        raw = json.loads(body) if isinstance(body, str)\
+          \ else body\n        data = raw.get('data') or {}\n        rows = data.get('rows',\
+          \ [])\n\n        if not rows:\n            return {'text': '没有查到报名记录', 'count':\
+          \ 0}\n\n        status_count = {}\n        lines = []\n        for i, r\
+          \ in enumerate(rows, 1):\n            st = str(r.get('status', '未知'))\n\
+          \            status_count[st] = status_count.get(st, 0) + 1\n          \
+          \  lines.append(\n                str(i) + '. 活动ID ' + str(r.get('event_id',\
+          \ ''))\n                + ' | ' + st\n                + ' | 报名时间 ' + str(r.get('create_time',\
+          \ ''))\n            )\n\n        parts = []\n        for k, v in status_count.items():\n\
+          \            parts.append(k + ' ' + str(v) + ' 条')\n        summary = '共\
+          \ ' + str(len(rows)) + ' 条报名记录（' + '，'.join(parts) + '）'\n\n        return\
+          \ {\n            'text': summary + '\\n\\n' + '\\n'.join(lines),\n     \
+          \       'count': len(rows),\n        }\n    except Exception as e:\n   \
+          \     return {'text': '数据解析失败：' + str(e), 'count': 0}\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          count:
+            children: null
+            type: number
+          text:
+            children: null
+            type: string
+        selected: false
+        title: 报名数据加工
+        type: code
+        variables:
+        - value_selector:
+          - '1796000000002'
+          - body
+          variable: body
+      height: 51
+      id: '1796000000003'
+      position:
+        x: 2562.000062839444
+        y: 656.503620620952
+      positionAbsolute:
+        x: 2562.000062839444
+        y: 656.503620620952
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 10
+        model:
+          completion_params:
+            temperature: 0.3
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 5324e9a4-79fe-4875-87d7-bbd2f5ef1a13
+          role: system
+          text: "你是「粤教服务」的客服助手。\n\n【客户问题】\n{{#sys.query#}}\n\n【查询到的报名记录】\n{{#1796000000003.text#}}\n\
+            \n【回答要求】\n1. 用友好语气告诉客户查到了什么\n2. 多条时分条列出：哪个活动（用活动ID）、什么状态、何时报名\n3. 0 条时说明没查到，并提示：\n\
+            \   \"可能您还没报名，或姓名/手机号有误。可以告诉我准确的姓名和手机号，我再帮您查。\"\n4. 结尾引导：\"需要报名新的活动，或修改报名信息吗？\"\
+            \n5. 绝对不要编造任何报名记录"
+        selected: false
+        title: 报名查询回答
+        type: llm
+        vision:
+          configs: {}
+          enabled: false
+      height: 87
+      id: '1796000000004'
+      position:
+        x: 2842.000062839444
+        y: 656.503620620952
+      positionAbsolute:
+        x: 2842.000062839444
+        y: 656.503620620952
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: '{{#1796000000004.text#}}'
+        desc: ''
+        selected: false
+        title: 报名查询回复
+        type: answer
+        variables: []
+      height: 101
+      id: '1796000000005'
+      position:
+        x: 3122.000062839444
+        y: 656.503620620952
+      positionAbsolute:
+        x: 3122.000062839444
+        y: 656.503620620952
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    viewport:
+      x: -1078.167166659847
+      y: -183.73175049618823
+      zoom: 0.7928248894057882
+  rag_pipeline_variables: []

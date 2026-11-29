@@ -139,7 +139,14 @@ def save_psych_profile(db, student_id: int, emotion_tag: str, emotion_score: int
 
 
 def create_emotion_log(db, student_id: int, log_date, emotion_tag: str,
-                       emotion_score: int, remark: str, source: str = '对话'):
+                       emotion_score: int, remark: str, source: str = '对话',
+                       risk_level: str | None = None, risk_dimensions=None):
+    dims_str = None
+    if risk_dimensions:
+        try:
+            dims_str = json.dumps(risk_dimensions, ensure_ascii=False)
+        except (TypeError, ValueError):
+            dims_str = None
     row = StudentEmotionLog(
         student_id=student_id,
         log_date=log_date,
@@ -147,10 +154,26 @@ def create_emotion_log(db, student_id: int, log_date, emotion_tag: str,
         emotion_score=emotion_score,
         source=source,
         remark=remark,
+        risk_level=risk_level,
+        risk_dimensions=dims_str,
     )
     db.add(row)
     db.flush()
     return row
+
+
+def find_recent_psych_alert(db, student_id: int, since: datetime) -> StudentPsychAlert | None:
+    """查窗口内未解除的高危预警，用于预警幂等（同一事件不重复建单/发邮件）"""
+    return db.scalar(
+        select(StudentPsychAlert)
+        .where(
+            StudentPsychAlert.student_id == student_id,
+            StudentPsychAlert.risk_level == '高',
+            StudentPsychAlert.status != '已解除',
+            StudentPsychAlert.create_time >= since,
+        )
+        .order_by(StudentPsychAlert.create_time.desc())
+    )
 
 
 def create_psych_alert(db, student_id: int, trigger_reason: str,
