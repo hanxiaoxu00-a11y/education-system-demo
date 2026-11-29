@@ -7,6 +7,7 @@ from api.student_agent_api import student_agent_router
 from api.crm_lead_api import crm_lead_router
 from api.employee_daily_report_api import employee_daily_report_router
 from api.sys_user_api import sys_user_router
+from api.customer_service_api import customer_service_router
 
 from api import api_contact_hxx
 from api import api_student_score_hxx
@@ -15,8 +16,6 @@ from api import api_student_feedback_hxx
 
 
 from utils.init_data import init_database
-
-from api.sys_user_api import sys_user_router
 
 
 app = FastAPI(title='学生留学平台',description='提供客户智能助手,企业智能助手,学生智能助手',version='1.0.0')
@@ -60,11 +59,13 @@ async def dify_openapi():
 app.include_router(crm_lead_router, prefix='/crm_lead', tags=["意向客户管理模块  |  企业智能助手"])
 # 员工日报管理模块
 app.include_router(employee_daily_report_router, prefix='/employee_daily_report', tags=["员工日报管理模块  |  企业智能助手"])
+# 客服Agent模块（留学课程与活动）
+app.include_router(customer_service_router,prefix='/customer_service',tags=["客服Agent  |  留学课程活动"])
 
 # 启动时检查库/表/测试数据, 缺失则自动创建, 已存在则不做任何操作
 init_database()
 
 if __name__ == '__main__':
 
+    # host 用 0.0.0.0，这样 Dify 容器才能通过 host.docker.internal 访问到
     uvicorn.run(app, host='0.0.0.0', port=8000)
-
