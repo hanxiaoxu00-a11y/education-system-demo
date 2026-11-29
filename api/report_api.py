@@ -3,6 +3,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from api_body import report_body as bd
 from db_manager import get_db
+from service import psych_report_service as psych_serv
 from service import report_service as serv
 
 report_router = APIRouter()
@@ -30,5 +31,13 @@ def 全域经营(body: bd.ReportGenReq, db=Depends(get_db)):
 def 查询(body: bd.ReportQueryReq, db=Depends(get_db)):
     try:
         return serv.query_reports(db, body)
+    except (ValueError, SQLAlchemyError) as exc:
+        _handle_error(db, exc)
+
+
+@report_router.post('/心理周报', response_model=bd.ReportResp, summary='生成学生心理健康周报')
+def 心理周报(body: bd.PsychWeeklyReportGenReq, db=Depends(get_db)):
+    try:
+        return psych_serv.generate_psych_weekly_report(db, body)
     except (ValueError, SQLAlchemyError) as exc:
         _handle_error(db, exc)

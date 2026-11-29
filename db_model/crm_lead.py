@@ -15,6 +15,7 @@ class CrmLead(Base):
     follow_up_history = Column(Text, comment='历史跟进记录（JSON/长文本）')
     status = Column(String(20), nullable=False, default='新增意向',
                    comment='流转状态：新增意向/跟进中/已签约/已流失')
+    source_channel = Column(String(30), comment='来源渠道：官网/公众号/开放日/转介绍/电话/讲座活动/广告投放/官网咨询')
     owner_employee_id = Column(Integer, nullable=False, comment='负责员工 ID（sys_user.id）')
     create_time = Column(DateTime, comment='创建时间')
     update_time = Column(DateTime, comment='更新时间')

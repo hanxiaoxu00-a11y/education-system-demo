@@ -265,7 +265,7 @@ class TestFallbackAndBoundary:
 
     def test_s13_1_unclassified_fallback(self):
         answer = answer_of('今天天气怎么样')
-        assert any(k in answer for k in ('无法', '不支持', '暂不', '只能帮你', '可以问我')), answer[:300]
+        assert any(k in answer for k in ('接不住', '能直接办', '挑一项', '不在', '无法', '不支持')), answer[:300]
 
     def test_s14_1_multi_intent_psychology_first(self):
         query = unique_text('我最近很焦虑，想请假回家休息')

@@ -13,3 +13,4 @@ class CourseProject(Base):
     category = Column(String(50), comment='类别：语言培训/背景提升/硕博连读 等')
     description = Column(Text, comment='项目详情介绍')
     target_audience = Column(Text, comment='适合人群/学历要求')
+    tuition_range = Column(String(50), comment='学费区间（人话描述，便于直接回答）')

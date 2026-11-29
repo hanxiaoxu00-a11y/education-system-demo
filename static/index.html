@@ -3,117 +3,212 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>海外留学教育平台</title>
+<title>海外留学教育平台 · 智能体汇报演示</title>
 <style>
   :root{
-    --primary:#2f6bff; --primary-dark:#1e4fd6; --bg:#f5f7fa; --card:#ffffff;
-    --text:#1f2937; --text-sub:#6b7280; --line:#e5e7eb;
-    --ok:#16a34a; --warn:#d97706; --danger:#dc2626;
-    --radius:12px; --shadow:0 1px 4px rgba(16,24,40,.08);
+    --primary:#3b5bfd; --primary-dark:#2942c8; --primary-soft:#eef2ff;
+    --bg:#f3f5fb; --card:#ffffff; --text:#111827; --text-sub:#6b7280;
+    --line:#e5e8f0; --ok:#16a34a; --warn:#d97706; --danger:#dc2626;
+    --radius:14px; --shadow:0 2px 10px rgba(16,24,40,.06);
+    --header-h:68px;
   }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{height:100%}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
-    background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;
-    padding-bottom:calc(64px + env(safe-area-inset-bottom));
+    background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;
   }
-  .container{max-width:680px;margin:0 auto;padding:0 16px}
+  button{font-family:inherit}
+  a{color:var(--primary);text-decoration:none}
 
-  header{
-    background:linear-gradient(135deg,var(--primary),var(--primary-dark));
-    color:#fff;padding:20px 16px 16px;
+  /* ---------- 顶栏 ---------- */
+  .topbar{
+    height:var(--header-h);display:flex;align-items:center;gap:22px;
+    padding:0 22px;background:#fff;border-bottom:1px solid var(--line);
+    position:sticky;top:0;z-index:60;
   }
-  header .container{display:flex;align-items:center;justify-content:space-between}
-  header h1{font-size:18px;font-weight:600;letter-spacing:.5px}
-  header .sub{font-size:12px;opacity:.85}
+  .brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+  .brand .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--primary),#7c8cff);
+    color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:17px}
+  .brand h1{font-size:16px;font-weight:700;letter-spacing:.3px;line-height:1.25}
+  .brand .sub{font-size:11.5px;color:var(--text-sub)}
+  .tabs{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    border:none;background:transparent;color:var(--text-sub);font-size:13.5px;
+    padding:8px 14px;border-radius:9px;cursor:pointer;white-space:nowrap;
+  }
+  .tab:hover{background:#f1f3f9;color:var(--text)}
+  .tab.active{background:var(--primary-soft);color:var(--primary);font-weight:600}
+  .who{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--text-sub);flex-shrink:0}
+  .who b{color:var(--text)}
+  .who .out{border:1px solid var(--line);background:#fff;color:var(--text-sub);border-radius:8px;
+    padding:5px 10px;cursor:pointer;font-size:12px}
+  .who .out:hover{color:var(--danger);border-color:#fecaca}
 
-  .page{display:none;padding-top:16px}
+  /* ---------- 通用 ---------- */
+  .page{display:none}
   .page.active{display:block}
-  .page-title{font-size:16px;font-weight:600;margin:4px 0 12px}
-
-  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
-        padding:16px;margin-bottom:14px;border:1px solid var(--line)}
-  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-  @media(min-width:480px){.grid-3{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(3,1fr)}}
-
-  /* 欢迎页三入口 */
-  .hero{text-align:center;padding:22px 16px 14px}
-  .hero .t{font-size:21px;font-weight:700;letter-spacing:1px}
-  .hero .d{font-size:13px;color:var(--text-sub);margin-top:8px}
-  .entry-list{display:flex;flex-direction:column;gap:12px;margin-top:6px}
-  .entry-block{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);
-    border-radius:16px;padding:16px;box-shadow:var(--shadow);cursor:pointer;transition:transform .15s}
-  .entry-block:active{transform:scale(.98)}
-  .entry-block .ic{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;
-    color:#fff;font-size:18px;font-weight:700;flex-shrink:0}
-  .entry-block .txt{flex:1}
-  .entry-block .txt .n{font-size:16px;font-weight:600}
-  .entry-block .txt .d{font-size:12.5px;color:var(--text-sub);margin-top:2px;line-height:1.5}
-  .entry-block .arw{color:#cbd5e1;font-size:20px;flex-shrink:0}
-  .ic-kefu{background:#0ea5e9}.ic-qiye{background:#2f6bff}.ic-xue{background:#16a34a}
-
-  /* 登录门禁 */
-  .login-gate{display:none;padding:10px 0}
-  .login-gate .card{max-width:420px;margin:0 auto}
-  .login-gate .g-title{font-size:16px;font-weight:600;margin-bottom:6px}
-  .login-gate .g-desc{font-size:13px;color:var(--text-sub);margin-bottom:14px}
-  .login-gate .g-center{text-align:center;padding:24px 8px}
-
-  .login-title{font-size:15px;font-weight:600;margin-bottom:12px}
+  .wrap{max-width:1240px;margin:0 auto;padding:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:18px}
+  .muted{color:var(--text-sub)}
+  .pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 9px;border-radius:999px;
+    background:var(--primary-soft);color:var(--primary);font-weight:600}
+  .pill.gray{background:#f1f3f9;color:var(--text-sub);font-weight:500}
+  .pill.green{background:#e9f9ef;color:var(--ok)}
+  .btn{border:none;border-radius:9px;padding:9px 16px;font-size:13.5px;cursor:pointer}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:var(--primary-dark)}
+  .btn-ghost{background:#fff;color:var(--primary);border:1px solid #c7d2fe}
+  .btn-ghost:hover{background:var(--primary-soft)}
+  .btn-line{background:#fff;color:var(--text-sub);border:1px solid var(--line)}
+  .btn-line:hover{color:var(--text)}
+  .form-row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+  .field{flex:1;min-width:150px}
+  .field label{display:block;font-size:12px;color:var(--text-sub);margin-bottom:5px}
+  .field input{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:9px;
+    font-size:14px;background:#fff;color:var(--text);font-family:inherit}
+  .field input:focus{outline:2px solid #dbe3ff;border-color:var(--primary)}
   .hint{font-size:12.5px;color:var(--text-sub);margin-top:10px}
+  .hint a{color:var(--primary)}
 
-  .user-bar{display:none;background:linear-gradient(135deg,#eef4ff,#e8f1ff);border:1px solid #cfe0ff;
-    border-radius:var(--radius);padding:10px 14px;font-size:13px;margin-bottom:12px;line-height:1.7}
+  /* ---------- 欢迎页 ---------- */
+  .hero{background:linear-gradient(135deg,#eef2ff,#f8faff 55%,#fff);border:1px solid var(--line);
+    border-radius:18px;padding:30px 32px;margin-bottom:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-60px;top:-70px;width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle,#c7d2fe 0%,rgba(199,210,254,0) 70%)}
+  .hero h2{font-size:24px;letter-spacing:.4px;margin-bottom:8px}
+  .hero p{font-size:13.5px;color:var(--text-sub);max-width:720px}
+  .hero .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .entry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:980px){.entry-grid{grid-template-columns:1fr}}
+  .entry{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;cursor:pointer;
+    box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s;text-align:left}
+  .entry:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(16,24,40,.09)}
+  .entry .ic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:17px;font-weight:700;margin-bottom:14px}
+  .entry .ic.k{background:#0ea5e9}.entry .ic.e{background:#3b5bfd}.entry .ic.s{background:#16a34a}
+  .entry h3{font-size:16px;margin-bottom:6px}
+  .entry p{font-size:12.5px;color:var(--text-sub);min-height:38px}
+  .entry .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+  .entry .go{margin-top:14px;font-size:13px;color:var(--primary);font-weight:600}
+
+  /* ---------- 登录门禁 ---------- */
+  .login-gate{display:none;padding:26px 20px}
+  .login-gate .card{max-width:440px;margin:0 auto;padding:24px}
+  .login-title{font-size:17px;font-weight:700;margin-bottom:6px}
+  .login-desc{font-size:13px;color:var(--text-sub);margin-bottom:16px}
+  .login-gate .form-row{flex-direction:column;gap:12px;align-items:stretch}
+  .login-gate .btn-primary{width:100%;padding:11px}
+  .login-gate .hint{line-height:1.8}
+
+  /* ---------- 三栏 Agent 布局 ---------- */
+  .agent-shell{
+    display:grid;grid-template-columns:300px minmax(0,1fr) 350px;gap:14px;
+    padding:14px 18px;height:calc(100vh - var(--header-h));align-items:stretch;
+  }
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);min-height:0;display:flex;flex-direction:column;overflow:hidden}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:13px 15px;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:700;flex-shrink:0}
+  .panel-head .mini{font-size:11.5px;font-weight:400;color:var(--text-sub)}
+  .info-panel,.tests-panel{overflow-y:auto}
+  .info-panel .body,.tests-panel .body{padding:14px 15px}
+  .frame-panel{padding:0;background:#fff}
+  .frame-panel iframe{flex:1;width:100%;min-height:0;height:auto;border:0;display:block;background:#fff}
+  .frame-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;
+    border-bottom:1px solid var(--line);font-size:12.5px;font-weight:600;flex-shrink:0;background:#fbfcff}
+  .frame-head .mini{font-weight:400;color:var(--text-sub);font-size:11.5px}
+  .frame-placeholder{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:10px;color:var(--text-sub);font-size:13.5px;background:
+    repeating-linear-gradient(45deg,#fafbff,#fafbff 10px,#f5f7ff 10px,#f5f7ff 20px);text-align:center;padding:24px}
+  .frame-placeholder b{color:var(--text);font-size:15px}
+
+  .info-title{font-size:17px;font-weight:700;line-height:1.35}
+  .info-sub{font-size:12.5px;color:var(--text-sub);margin-top:6px}
+  .info-section{margin-top:16px}
+  .info-section .st{font-size:12px;font-weight:700;color:var(--text-sub);letter-spacing:.4px;margin-bottom:7px}
+  .info-list{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .info-list li{font-size:12.8px;color:#374151;padding-left:16px;position:relative;line-height:1.55}
+  .info-list li::before{content:"";position:absolute;left:2px;top:7px;width:6px;height:6px;border-radius:50%;
+    background:#c7d2fe}
+  .info-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+  .info-actions .btn{flex:1;white-space:nowrap}
+  .info-tip{margin-top:14px;font-size:12px;color:var(--text-sub);background:#f8faff;border:1px dashed #dbe3ff;
+    border-radius:10px;padding:10px 12px;line-height:1.65}
+
+  .module-list{display:flex;flex-direction:column;gap:8px}
+  .module{display:flex;align-items:center;gap:9px;padding:10px 11px;border:1px solid var(--line);
+    border-radius:10px;cursor:pointer;background:#fff;transition:.14s;text-align:left;width:100%}
+  .module:hover{border-color:#c7d2fe;background:#fbfcff}
+  .module.active{border-color:var(--primary);background:var(--primary-soft)}
+  .module[disabled],.module.off{opacity:.6;cursor:not-allowed}
+  .module .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex-shrink:0}
+  .module[disabled] .dot,.module.off .dot{background:#cbd5e1}
+  .module .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .module .n{display:block;width:100%;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .module .d{display:block;width:100%;font-size:11.5px;color:var(--text-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* ---------- 测试问题 ---------- */
+  .tests-toolbar{display:flex;gap:8px;padding:10px 15px 0;flex-wrap:wrap}
+  .tests-toolbar .btn{font-size:12px;padding:6px 10px}
+  .q-group{margin-top:15px}
+  .q-group:first-child{margin-top:4px}
+  .q-group-title{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;
+    color:#374151;margin-bottom:8px}
+  .q-group-title .cnt{font-size:10.5px;font-weight:600;color:var(--text-sub);background:#f1f3f9;
+    border-radius:999px;padding:1px 7px}
+  .q-item{display:flex;gap:8px;align-items:flex-start;padding:9px 10px;border:1px solid var(--line);
+    border-radius:10px;margin-bottom:7px;background:#fff;transition:.12s}
+  .q-item:hover{border-color:#c7d2fe;background:#fbfcff}
+  .q-main{flex:1;min-width:0}
+  .q-line{font-size:12.8px;line-height:1.55;color:#1f2937;word-break:break-word}
+  .q-step{display:flex;gap:6px;font-size:12.6px;line-height:1.55;color:#1f2937;margin-top:3px}
+  .q-step:first-child{margin-top:0}
+  .q-step .no{flex-shrink:0;font-size:10.5px;font-weight:700;color:var(--primary);background:var(--primary-soft);
+    border-radius:5px;padding:1px 5px;height:18px;line-height:16px;margin-top:1px}
+  .q-badge{display:inline-block;font-size:10.5px;font-weight:600;border-radius:5px;padding:1px 6px;margin-bottom:4px}
+  .q-badge.single{background:#eef2ff;color:#4453c4}
+  .q-badge.multi{background:#fff7e6;color:#b45309}
+  .q-expect{font-size:11.5px;color:var(--text-sub);margin-top:5px;line-height:1.5;
+    border-left:2px solid #e5e8f0;padding-left:7px}
+  .copy-btn{flex-shrink:0;border:1px solid var(--line);background:#fff;color:var(--text-sub);
+    border-radius:7px;padding:3px 8px;font-size:11.5px;cursor:pointer}
+  .copy-btn:hover{color:var(--primary);border-color:#c7d2fe;background:var(--primary-soft)}
+  .tests-note{padding:12px 15px 16px;font-size:11.5px;color:var(--text-sub);line-height:1.65;
+    border-top:1px dashed var(--line);margin-top:14px}
+
+  /* ---------- 报告页 ---------- */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+  .user-bar{display:none;background:var(--primary-soft);border:1px solid #dbe3ff;border-radius:12px;
+    padding:11px 15px;font-size:13px;margin-bottom:14px;line-height:1.7}
   .user-bar b{color:var(--primary-dark)}
   .user-bar .mini{color:var(--warn)}
-  .user-bar button{float:right;border:none;background:transparent;color:var(--text-sub);
-    font-size:12.5px;cursor:pointer;padding:0 2px;font-family:inherit}
-
-  .report-entry{position:relative;padding:14px 12px;border-radius:var(--radius);
-    background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
-    cursor:pointer;transition:transform .15s}
-  .report-entry:active{transform:scale(.97)}
-  .report-entry .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;margin-bottom:6px}
-  .report-entry .tag.live{background:#e8f1ff;color:var(--primary)}
-  .report-entry .tag.soon{background:#f3f4f6;color:var(--text-sub)}
+  .user-bar button{border:none;background:transparent;color:var(--text-sub);font-size:12.5px;cursor:pointer}
+  .report-entry{position:relative;padding:16px;border-radius:12px;background:#fff;border:1px solid var(--line);
+    box-shadow:var(--shadow);cursor:pointer;transition:.15s}
+  .report-entry:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,24,40,.08)}
+  .report-entry .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;margin-bottom:8px}
+  .report-entry .tag.live{background:#e9f9ef;color:var(--ok)}
+  .report-entry .tag.soon{background:#f1f3f9;color:var(--text-sub)}
   .report-entry .name{font-size:14px;font-weight:600}
-  .report-entry .desc{font-size:12px;color:var(--text-sub);margin-top:4px;line-height:1.5}
-  .report-entry.disabled{opacity:.55;cursor:not-allowed}
-
-  .agent-card{display:flex;gap:14px;align-items:flex-start}
-  .avatar{width:44px;height:44px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;
-    justify-content:center;color:#fff;font-size:17px;font-weight:600}
-  .a-kefu{background:#0ea5e9}
-  .badge-soon{display:inline-block;font-size:11px;color:var(--warn);background:#fef3c7;
-    border-radius:999px;padding:1px 8px;margin-left:6px}
-
-  .form-row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
-  .field{flex:1;min-width:130px}
-  .field label{display:block;font-size:12px;color:var(--text-sub);margin-bottom:4px}
-  .field input{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;
-    font-size:14px;background:#fff;color:var(--text);font-family:inherit}
-  .btn{border:none;border-radius:8px;padding:10px 16px;font-size:14px;cursor:pointer;font-family:inherit}
-  .btn-primary{background:var(--primary);color:#fff;width:100%}
-  .btn-primary:active{background:var(--primary-dark)}
-  .btn-ghost{background:#fff;color:var(--primary);border:1px solid var(--primary)}
-  .btn[disabled]{opacity:.5;cursor:not-allowed}
-
-  .metric{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:12px;text-align:center;box-shadow:var(--shadow)}
-  .metric .num{font-size:22px;font-weight:700;color:var(--primary)}
+  .report-entry .desc{font-size:12px;color:var(--text-sub);margin-top:4px}
+  .report-entry.disabled{opacity:.6;cursor:not-allowed}
+  .metric{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;
+    box-shadow:var(--shadow)}
+  .metric .num{font-size:23px;font-weight:700;color:var(--primary)}
   .metric .num.red{color:var(--danger)}
   .metric .lbl{font-size:12px;color:var(--text-sub);margin-top:2px}
-
-  .bar-row{margin:8px 0}
+  .bar-row{margin:10px 0}
   .bar-row .bar-lbl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--text-sub)}
   .bar-row .bar-track{height:8px;background:#eef1f6;border-radius:999px;margin-top:4px;overflow:hidden}
   .bar-row .bar-fill{height:100%;background:var(--primary);border-radius:999px}
-
   .risk-item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;
-    border-radius:8px;background:#fef2f2;margin-bottom:8px;font-size:13.5px}
+    border-radius:8px;background:#fef2f2;margin-bottom:8px;font-size:13px}
   .risk-item b{color:var(--danger)}
-
   .md h2{font-size:15.5px;margin:14px 0 8px;padding-left:8px;border-left:3px solid var(--primary)}
   .md h3{font-size:14px;margin:10px 0 6px}
   .md ul,.md ol{margin:6px 0 6px 18px;font-size:13.5px}
@@ -122,192 +217,296 @@
   .md th,.md td{border:1px solid var(--line);padding:6px 8px;text-align:left}
   .md th{background:#f8fafc}
   .md strong{color:var(--primary-dark)}
-
-  .chat-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-  .chat-head .t{font-size:14px;font-weight:600}
-  .chat-head a{font-size:12.5px;color:var(--primary);text-decoration:none}
-  .chat-frame{width:100%;height:calc(100vh - 230px);min-height:460px;border:1px solid var(--line);
-    border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);display:block}
-  .chat-note{font-size:12px;color:var(--text-sub);margin-top:8px;text-align:center}
-
   .hist-item{display:flex;justify-content:space-between;align-items:center;padding:11px 4px;
-    border-bottom:1px solid var(--line);cursor:pointer;font-size:13.5px}
+    border-bottom:1px solid var(--line);cursor:pointer;font-size:13px}
   .hist-item:last-child{border-bottom:none}
-  .hist-item:active{background:#f8fafc}
+  .hist-item:hover{background:#fafbff}
   .hist-item .t{color:var(--text-sub);font-size:12px}
 
-  nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);
-    display:flex;z-index:50;padding-bottom:env(safe-area-inset-bottom)}
-  nav .tab{flex:1;text-align:center;padding:8px 0 6px;cursor:pointer;color:var(--text-sub);font-size:10.5px}
-  nav .tab .ico{width:22px;height:22px;margin:0 auto 2px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;
-    background:#eef1f6;color:var(--text-sub)}
-  nav .tab.active{color:var(--primary);font-weight:600}
-  nav .tab.active .ico{background:var(--primary);color:#fff}
-
-  #mask{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:99;display:none;
+  #mask{position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:99;display:none;
     align-items:center;justify-content:center;flex-direction:column;color:#fff}
   #mask .spin{width:34px;height:34px;border:3px solid rgba(255,255,255,.3);
     border-top-color:#fff;border-radius:50%;animation:s 1s linear infinite}
   @keyframes s{to{transform:rotate(360deg)}}
   #mask p{margin-top:12px;font-size:14px}
-  #toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);
-    background:rgba(15,23,42,.85);color:#fff;padding:9px 16px;border-radius:8px;font-size:13px;
-    z-index:100;display:none;max-width:86vw;text-align:center}
+  #toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);background:rgba(15,23,42,.88);
+    color:#fff;padding:10px 18px;border-radius:9px;font-size:13px;z-index:100;display:none;
+    max-width:80vw;text-align:center}
+
+  /* ---------- 响应式 ---------- */
+  @media(max-width:1280px){
+    .agent-shell{grid-template-columns:270px minmax(0,1fr) 320px}
+  }
+  @media(max-width:1120px){
+    .agent-shell{grid-template-columns:250px minmax(0,1fr);height:auto;min-height:calc(100vh - var(--header-h))}
+    .tests-panel{grid-column:1/-1;max-height:360px}
+    .frame-panel{min-height:640px}
+  }
+  @media(max-width:820px){
+    .topbar{padding:0 14px;gap:12px}
+    .brand .sub{display:none}
+    .agent-shell{grid-template-columns:1fr;padding:12px;gap:12px;height:auto}
+    .frame-panel{min-height:70vh}
+    .tests-panel{max-height:none}
+    .info-panel{order:1}.frame-panel{order:2}.tests-panel{order:3}
+    .hero{padding:22px}
+    .hero h2{font-size:20px}
+  }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="container">
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">留</div>
     <div>
       <h1>海外留学教育平台</h1>
-      <div class="sub">客服 · 员工 · 学生 三大智能助手</div>
+      <div class="sub">客服 · 员工 · 学生 智能体汇报演示</div>
     </div>
   </div>
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-page="page-welcome">首页</button>
+    <button class="tab" data-page="page-report">智能报告</button>
+    <button class="tab" data-page="page-kefu">客服 Agent</button>
+    <button class="tab" data-page="page-qiye">企业 Agent</button>
+    <button class="tab" data-page="page-xue">学生 Agent</button>
+  </nav>
+  <div class="who" id="whoBox">未登录</div>
 </header>
 
-<!-- ============ 欢迎页：三个入口（员工/学生进入后各自登录） ============ -->
-<section class="page container active" id="page-welcome">
-  <div class="hero">
-    <div class="t">欢迎来到海外留学教育平台</div>
-    <div class="d">请选择您的身份进入对应服务</div>
+<!-- ============ 欢迎页 ============ -->
+<section class="page active" id="page-welcome">
+  <div class="wrap">
+    <div class="hero">
+      <h2>三大智能体 · 汇报演示</h2>
+      <p>左侧为 Agent 说明与模块入口，中间直接嵌入 Dify 对话应用，右侧是分好类的测试问题（点击「复制」即可粘贴到对话框）。所有问题覆盖单轮业务、多轮补参、状态机切换、安全兜底与越权边界。</p>
+      <div class="chips">
+        <span class="pill">7 大功能域</span>
+        <span class="pill">多轮状态机</span>
+        <span class="pill">心理安全兜底</span>
+        <span class="pill">RAG 知识库</span>
+        <span class="pill green">Service API 已验证</span>
+      </div>
+    </div>
+    <div class="entry-grid">
+      <button class="entry" id="go-kefu">
+        <div class="ic k">客</div>
+        <h3>客服 Agent</h3>
+        <p>访客无需登录：公司信息、留学政策、课程推荐、活动报名、常见问题。</p>
+        <div class="meta"><span class="pill">已接入</span><span class="pill gray">RAG</span></div>
+        <div class="go">进入演示 →</div>
+      </button>
+      <button class="entry" id="go-qiye">
+        <div class="ic e">员</div>
+        <h3>企业 Agent</h3>
+        <p>员工登录后使用：新人入职/公司架构、学生综管、客户访问与日报、日报周报汇总、客户研判。</p>
+        <div class="meta"><span class="pill">5 个模块</span><span class="pill gray">工号登录</span></div>
+        <div class="go">进入演示 →</div>
+      </button>
+      <button class="entry" id="go-xue">
+        <div class="ic s">学</div>
+        <h3>学生 Agent</h3>
+        <p>学生登录后使用：请假、心理关怀、投诉、学业、进度、生活、升学咨询。</p>
+        <div class="meta"><span class="pill">状态机</span><span class="pill gray">学号登录</span></div>
+        <div class="go">进入演示 →</div>
+      </button>
+    </div>
+    <div class="hint" style="margin-top:16px">智能报告仅对已登录的<b>主管</b>开放（顶部「智能报告」）。</div>
   </div>
-  <div class="entry-list">
-    <div class="entry-block" id="go-kefu">
-      <div class="ic ic-kefu">客</div>
-      <div class="txt">
-        <div class="n">客服咨询</div>
-        <div class="d">访客无需登录：公司信息、留学政策、课程推荐、活动报名</div>
-      </div>
-      <div class="arw">›</div>
-    </div>
-    <div class="entry-block" id="go-qiye">
-      <div class="ic ic-qiye">员</div>
-      <div class="txt">
-        <div class="n">员工工作台</div>
-        <div class="d">员工登录后使用：新人入职、公司架构、学生综管等模块</div>
-      </div>
-      <div class="arw">›</div>
-    </div>
-    <div class="entry-block" id="go-xue">
-      <div class="ic ic-xue">学</div>
-      <div class="txt">
-        <div class="n">学生服务</div>
-        <div class="d">学生登录后使用：请假、心理关怀、投诉、学业与进度查询</div>
-      </div>
-      <div class="arw">›</div>
-    </div>
-  </div>
-  <div class="hint" style="text-align:center">智能报告仅对已登录的主管开放（底部「报告」）</div>
 </section>
 
-<!-- ============ 智能报告（仅主管） ============ -->
-<section class="page container" id="page-report">
-  <div class="login-gate" id="gate-report">
-    <div class="card g-center">
-      <div class="g-title">智能报告仅限主管查看</div>
-      <div class="g-desc" id="gateReportMsg">请先登录员工账号，主管登录后可查看</div>
-      <button class="btn btn-ghost" style="width:auto;padding:9px 22px" onclick="showPage('page-qiye')">去员工登录</button>
-    </div>
-  </div>
-  <div id="reportWrap" style="display:none">
-    <div class="user-bar" id="ubar-report"></div>
-    <div class="page-title">智能报告中心</div>
-    <div class="grid grid-3" id="reportEntries">
-      <div class="report-entry" data-report="全域经营">
-        <span class="tag live">可用</span>
-        <div class="name">全域客户经营分析</div>
-        <div class="desc">意向 · 成交 · 流失三客群 AI 洞察</div>
-      </div>
-      <div class="report-entry disabled" data-soon="员工日报汇总（日）">
-        <span class="tag soon">待接入</span>
-        <div class="name">员工日报汇总（日）</div>
-        <div class="desc">依赖员工日报表（企业侧）</div>
-      </div>
-      <div class="report-entry disabled" data-soon="员工日报汇总（周）">
-        <span class="tag soon">待接入</span>
-        <div class="name">员工日报汇总（周）</div>
-        <div class="desc">依赖员工日报表（企业侧）</div>
-      </div>
-      <div class="report-entry disabled" data-soon="学生心理健康周报">
-        <span class="tag soon">待接入</span>
-        <div class="name">学生心理健康周报</div>
-        <div class="desc">依赖心理画像/预警数据（学生侧）</div>
-      </div>
-      <div class="report-entry disabled" data-soon="投诉处理周报">
-        <span class="tag soon">待接入</span>
-        <div class="name">投诉处理周报</div>
-        <div class="desc">依赖售后反馈工单数据（学生侧）</div>
+<!-- ============ 智能报告 ============ -->
+<section class="page" id="page-report">
+  <div class="wrap">
+    <div class="login-gate" id="gate-report">
+      <div class="card" style="text-align:center">
+        <div class="login-title">智能报告仅限主管查看</div>
+        <div class="login-desc" id="gateReportMsg">请先登录员工账号，主管登录后可查看</div>
+        <button class="btn btn-ghost" onclick="showPage('page-qiye')">去员工登录</button>
       </div>
     </div>
-
-    <div id="reportPanel" style="display:none;margin-top:16px">
-      <div class="card">
-        <div class="page-title" style="margin-top:0">全域客户经营分析报告</div>
-        <div class="form-row">
-          <div class="field"><label>统计周期开始（含）</label><input type="date" id="pStart"></div>
-          <div class="field"><label>统计周期结束（不含）</label><input type="date" id="pEnd"></div>
-          <button class="btn btn-primary" style="width:auto" id="btnGen">生成报告</button>
-          <button class="btn btn-ghost" id="btnRegen">重算</button>
+    <div id="reportWrap" style="display:none">
+      <div class="user-bar" id="ubar-report"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <h2 style="font-size:18px">智能报告中心</h2>
+        <span class="muted" style="font-size:12.5px">数据源：crm_lead · student_admin_service · student_feedback_ticket · student_emotion_log · student_psych_alert</span>
+      </div>
+      <div class="grid" id="reportEntries">
+        <div class="report-entry" data-report="全域经营">
+          <span class="tag live">可用</span>
+          <div class="name">全域客户经营分析</div>
+          <div class="desc">意向 · 成交 · 流失三客群 AI 洞察</div>
+        </div>
+        <div class="report-entry disabled" data-soon="员工日报汇总（日）">
+          <span class="tag soon">待接入</span>
+          <div class="name">员工日报汇总（日）</div>
+          <div class="desc">依赖员工日报表（企业侧）</div>
+        </div>
+        <div class="report-entry disabled" data-soon="员工日报汇总（周）">
+          <span class="tag soon">待接入</span>
+          <div class="name">员工日报汇总（周）</div>
+          <div class="desc">依赖员工日报表（企业侧）</div>
+        </div>
+        <div class="report-entry" data-report="心理周报">
+          <span class="tag live">可用</span>
+          <div class="name">学生心理健康周报</div>
+          <div class="desc">覆盖率 · 六维风险 · 趋势 · 疏导建议</div>
+        </div>
+        <div class="report-entry disabled" data-soon="投诉处理周报">
+          <span class="tag soon">待接入</span>
+          <div class="name">投诉处理周报</div>
+          <div class="desc">依赖售后反馈工单数据（学生侧）</div>
         </div>
       </div>
 
-      <div id="reportBody" style="display:none">
-        <div class="page-title" style="font-size:14px;color:var(--text-sub)">
-          统计周期：<span id="periodText"></span>
-        </div>
-        <div class="grid" id="metricCards"></div>
-
-        <div class="card" id="riskCard" style="display:none">
-          <div class="page-title" style="margin-top:0;font-size:14px">流失风险预警名单</div>
-          <div id="riskList"></div>
-        </div>
-
-        <div class="card" id="detailCard" style="display:none">
-          <div class="page-title" style="margin-top:0;font-size:14px">分组明细</div>
-          <div id="detailBody"></div>
-        </div>
-
+      <div id="reportPanel" style="display:none;margin-top:16px">
         <div class="card">
-          <div class="page-title" style="margin-top:0;font-size:14px">AI 洞察与行动建议</div>
-          <div class="md" id="aiSummary"></div>
+          <h3 style="font-size:15px;margin-bottom:12px">全域客户经营分析报告</h3>
+          <div class="form-row">
+            <div class="field"><label>统计周期开始（含）</label><input type="date" id="pStart"></div>
+            <div class="field"><label>统计周期结束（不含）</label><input type="date" id="pEnd"></div>
+            <button class="btn btn-primary" id="btnGen">生成报告</button>
+            <button class="btn btn-ghost" id="btnRegen">重算</button>
+            <button class="btn btn-line" onclick="backToReports()">返回列表</button>
+          </div>
+        </div>
+
+        <div id="reportBody" style="display:none">
+          <div class="muted" style="font-size:13px;margin:14px 0 10px">统计周期：<span id="periodText"></span></div>
+          <div class="grid" id="metricCards"></div>
+          <div class="card" id="riskCard" style="display:none;margin-top:14px">
+            <h3 style="font-size:14px;margin-bottom:10px">流失风险预警名单</h3>
+            <div id="riskList"></div>
+          </div>
+          <div class="card" id="detailCard" style="display:none;margin-top:14px">
+            <h3 style="font-size:14px;margin-bottom:10px">分组明细</h3>
+            <div id="detailBody"></div>
+          </div>
+          <div class="card" style="margin-top:14px">
+            <h3 style="font-size:14px;margin-bottom:10px">AI 洞察与行动建议</h3>
+            <div class="md" id="aiSummary"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h3 style="font-size:14px;margin-bottom:10px">历史报告</h3>
+          <div id="histList"><div class="muted" style="font-size:13px">暂无</div></div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="page-title" style="margin-top:0;font-size:14px">历史报告</div>
-        <div id="histList"><div style="font-size:13px;color:var(--text-sub)">暂无</div></div>
+      <div id="psychPanel" style="display:none;margin-top:16px">
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+            <h3 style="font-size:15px">学生心理健康周报</h3>
+            <span class="muted" style="font-size:12px">POST /report/心理周报</span>
+          </div>
+          <div class="form-row">
+            <div class="field"><label>统计周期开始（含）</label><input type="date" id="psyStart"></div>
+            <div class="field"><label>统计周期结束（不含）</label><input type="date" id="psyEnd"></div>
+            <div class="field" style="max-width:120px"><label>风险名单上限</label><input type="number" id="psyTopN" value="20" min="1" max="100"></div>
+            <button class="btn btn-primary" id="btnPsychGen">生成周报</button>
+            <button class="btn btn-ghost" id="btnPsychRegen">重算</button>
+            <button class="btn btn-line" onclick="backToReports()">返回列表</button>
+          </div>
+          <div class="hint">默认最近自然周（周一 ~ 下周一，左闭右开）；生成约需 1 分钟（含维度提取与 AI 洞察）。</div>
+        </div>
+
+        <div id="psychBody" style="display:none">
+          <div class="muted" style="font-size:13px;margin:14px 0 10px">统计周期：<span id="psyPeriodText"></span></div>
+          <div class="grid" id="psyCards"></div>
+
+          <div class="grid" style="margin-top:14px">
+            <div class="card">
+              <h3 style="font-size:14px;margin-bottom:10px">情绪标签分布</h3>
+              <div id="psyTagBars"></div>
+            </div>
+            <div class="card">
+              <h3 style="font-size:14px;margin-bottom:10px">风险维度分布</h3>
+              <div id="psyDimBars"></div>
+            </div>
+            <div class="card">
+              <h3 style="font-size:14px;margin-bottom:10px">风险等级分布</h3>
+              <div id="psyRiskBars"></div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:14px">
+            <h3 style="font-size:14px;margin-bottom:10px">潜在风险学生名单</h3>
+            <div class="md" id="psyRiskList"></div>
+          </div>
+
+          <div class="card" style="margin-top:14px">
+            <h3 style="font-size:14px;margin-bottom:10px">情绪趋势与周期节点</h3>
+            <div class="md" id="psyTrend"></div>
+          </div>
+
+          <div class="card" style="margin-top:14px">
+            <h3 style="font-size:14px;margin-bottom:10px">AI 洞察与疏导建议</h3>
+            <div class="md" id="psySummary"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h3 style="font-size:14px;margin-bottom:10px">历史周报</h3>
+          <div id="psyHistList"><div class="muted" style="font-size:13px">暂无</div></div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ 客服（访客） ============ -->
-<section class="page container" id="page-kefu">
-  <div class="chat-head">
-    <div class="t">客服智能助手 <span class="badge-soon">Dify 接入中</span></div>
-  </div>
-  <div class="card agent-card">
-    <div class="avatar a-kefu">客</div>
-    <div>
-      <h3 style="font-size:15px">访客咨询 · 获客引流</h3>
-      <ul style="margin:6px 0 0 18px;font-size:12.5px;color:var(--text-sub)">
-        <li>公司信息咨询 / 业务查询</li>
-        <li>海外留学政策查询（RAG）</li>
-        <li>课程与项目推荐 · 活动与讲座报名</li>
-        <li>常见问题自助解答 · 日常闲聊</li>
-      </ul>
+<!-- ============ 客服 Agent ============ -->
+<section class="page" id="page-kefu">
+  <div class="agent-shell">
+    <aside class="panel info-panel">
+      <div class="panel-head">客服 Agent <span class="pill gray">访客无需登录</span></div>
+      <div class="body">
+        <div class="info-title">访客咨询 · 获客引流</div>
+        <div class="info-sub">公司信息 · 留学政策 · 课程项目 · 活动报名 · 常见问题</div>
+        <div class="info-section">
+          <div class="st">能力范围</div>
+          <ul class="info-list">
+            <li>公司介绍、事业部与联系方式</li>
+            <li>海外留学政策、签证与院校信息（RAG）</li>
+            <li>课程/项目推荐与费用区间</li>
+            <li>讲座、开放日等活动报名引导</li>
+            <li>常见问题自助解答与日常闲聊</li>
+            <li>越界问题礼貌拒答并引导人工</li>
+          </ul>
+        </div>
+        <div class="info-tip">客服应用已接入 <b>192.168.2.18:8080</b>，访客无需登录。右侧问题可直接复制到对话框验收。</div>
+        <div class="info-actions">
+          <button class="btn btn-ghost" id="kefuOpen">新窗口打开</button>
+          <button class="btn btn-line" id="kefuReload">刷新 iframe</button>
+        </div>
+      </div>
+    </aside>
+    <div class="panel frame-panel">
+      <div class="frame-head">
+        <span>客服 Agent・对话</span>
+        <span class="mini">若长时间空白：点左侧「新窗口打开」，或检查 192.168.2.18:8080 是否可访问</span>
+      </div>
+      <iframe id="kefuFrame" data-src="http://192.168.2.18:8080/chat/VRE5n1iOnidB4pKQ"
+              title="客服智能助手" allow="microphone; clipboard-write"></iframe>
     </div>
+    <aside class="panel tests-panel">
+      <div class="panel-head">测试问题 <span class="mini" id="kefuCount"></span></div>
+      <div class="tests-toolbar">
+        <button class="btn btn-line" data-copy-all="kefu">复制全部</button>
+      </div>
+      <div class="body" id="kefuTests"></div>
+      <div class="tests-note">客服问题按访客咨询场景整理；iframe 跨域无法自动发送，点「复制」后粘贴到对话框。</div>
+    </aside>
   </div>
 </section>
 
-<!-- ============ 员工工作台（页内登录） ============ -->
-<section class="page container" id="page-qiye">
+<!-- ============ 企业 Agent ============ -->
+<section class="page" id="page-qiye">
   <div class="login-gate" id="gate-qiye">
     <div class="card">
       <div class="login-title">员工登录</div>
-      <div class="form-row" style="flex-direction:column;gap:10px">
+      <div class="login-desc">登录后进入企业 Agent（新人入职/公司架构 / 学生综管 / 客户访问与日报 / 日报周报汇总 / 客户研判）。</div>
+      <div class="form-row">
         <div class="field"><label>工号</label><input type="text" id="empUser" placeholder="如 wangjianguo" autocomplete="username"></div>
         <div class="field"><label>密码</label><input type="password" id="empPass" placeholder="请输入密码" autocomplete="current-password"></div>
         <button class="btn btn-primary" id="empLogin">登 录</button>
@@ -316,32 +515,51 @@
       <div class="hint" id="empWarn" style="display:none;color:var(--warn)"></div>
     </div>
   </div>
-  <div id="chat-qiye" style="display:none">
-    <div class="user-bar" id="ubar-qiye"></div>
-    <div id="qiyeDesk">
-      <div class="page-title" style="margin-top:0">员工工作台</div>
-      <div class="grid grid-3" id="qiyeModules"></div>
-      <div class="hint" style="margin-top:4px;text-align:center">智能助手按业务板块拆分，选择对应模块进入对话</div>
-    </div>
-    <div id="qiyeModuleView" style="display:none">
-      <div class="chat-head">
-        <div class="t" id="qiyeModuleTitle"></div>
-        <div style="display:flex;gap:12px">
-          <a id="qiyeModuleOpen" href="#" target="_blank" rel="noopener">新窗口打开</a>
-          <a href="javascript:void(0)" id="qiyeBack">返回工作台</a>
+  <div class="agent-shell" id="chat-qiye" style="display:none">
+    <aside class="panel info-panel">
+      <div class="panel-head">企业 Agent <span class="mini">Dify</span></div>
+      <div class="body">
+        <div class="info-section" style="margin-top:0">
+          <div class="st">业务模块</div>
+          <div class="module-list" id="qiyeModules"></div>
         </div>
+        <div class="info-section">
+          <div class="info-title" id="qiyeModuleTitle"></div>
+          <div class="info-sub" id="qiyeModuleDesc"></div>
+          <ul class="info-list" id="qiyeModuleCaps" style="margin-top:10px"></ul>
+        </div>
+        <div class="info-actions">
+          <button class="btn btn-ghost" id="qiyeOpen">新窗口打开</button>
+          <button class="btn btn-line" id="qiyeReload">刷新 iframe</button>
+        </div>
+        <div class="info-tip" id="qiyeTip"></div>
       </div>
-      <iframe class="chat-frame" id="qiyeFrame" loading="lazy" title="企业智能助手"></iframe>
+    </aside>
+    <div class="panel frame-panel">
+      <div class="frame-head">
+        <span id="qiyeFrameTitle">对话</span>
+        <span class="mini">若长时间空白：点左侧「新窗口打开」，或检查该 Dify 应用是否可访问</span>
+      </div>
+      <iframe id="qiyeFrame" title="企业智能助手" allow="microphone; clipboard-write"></iframe>
     </div>
+    <aside class="panel tests-panel">
+      <div class="panel-head">测试问题 <span class="mini" id="qiyeTestCount"></span></div>
+      <div class="tests-toolbar">
+        <button class="btn btn-line" data-copy-all="qiye">复制全部</button>
+      </div>
+      <div class="body" id="qiyeTests"></div>
+      <div class="tests-note">入职/学生综管/日报类问题来自《测试语句.txt》，客户研判问题按能力生成。iframe 跨域无法自动发送，点「复制」后粘贴到对话框。</div>
+    </aside>
   </div>
 </section>
 
-<!-- ============ 学生服务（页内登录） ============ -->
-<section class="page container" id="page-xue">
+<!-- ============ 学生 Agent ============ -->
+<section class="page" id="page-xue">
   <div class="login-gate" id="gate-xue">
     <div class="card">
       <div class="login-title">学生登录</div>
-      <div class="form-row" style="flex-direction:column;gap:10px">
+      <div class="login-desc">登录后进入学生服务智能体（7 大功能 + 多轮状态机）。</div>
+      <div class="form-row">
         <div class="field"><label>学号</label><input type="text" id="stuUser" placeholder="如 zhangwei" autocomplete="username"></div>
         <div class="field"><label>密码</label><input type="password" id="stuPass" placeholder="请输入密码" autocomplete="current-password"></div>
         <button class="btn btn-primary" id="stuLogin">登 录</button>
@@ -350,45 +568,73 @@
       <div class="hint" id="stuWarn" style="display:none;color:var(--warn)"></div>
     </div>
   </div>
-  <div id="chat-xue" style="display:none">
-    <div class="user-bar" id="ubar-xue"></div>
-    <div class="chat-head">
-      <div class="t">学生服务智能体</div>
-      <a href="http://192.168.2.34/chat/i9MAFeOIkCyOhDOn" target="_blank" rel="noopener">新窗口打开</a>
+  <div class="agent-shell" id="chat-xue" style="display:none">
+    <aside class="panel info-panel">
+      <div class="panel-head">学生 Agent <span class="pill">状态机 v50</span></div>
+      <div class="body">
+        <div class="info-title">学生服务智能体</div>
+        <div class="info-sub">请假 · 心理关怀 · 投诉 · 学业 · 进度 · 生活 · 升学</div>
+        <div class="info-section">
+          <div class="st">能力范围</div>
+          <ul class="info-list">
+            <li>行政服务：请假/证明/缓考，多轮补参、400 纠正、取消</li>
+            <li>心理关怀：结构化评估、高危预警、安全资源</li>
+            <li>售后反馈：投诉建单、摘要、进度与处理结果</li>
+            <li>学业考务：成绩、考试/DDL、学分与毕业要求</li>
+            <li>进度追踪：请假/投诉/留学申请状态与超期</li>
+            <li>生活支持：海外就医、租房、交通、证件与领保</li>
+            <li>增值转化：学历提升、留学项目、职业规划</li>
+          </ul>
+        </div>
+        <div class="info-section">
+          <div class="st">演示账号</div>
+          <ul class="info-list">
+            <li>学号 <b>zhangwei</b>（张伟，新加坡项目 2025 级）</li>
+            <li>对话开始页的“学号”填 <b>zhangwei</b> 或数字 <b>5</b></li>
+          </ul>
+        </div>
+        <div class="info-actions">
+          <button class="btn btn-ghost" id="xueOpen">新窗口打开</button>
+          <button class="btn btn-line" id="xueReload">刷新 iframe</button>
+        </div>
+        <div class="info-tip" id="xueTip">演示提示：多轮问题要按「轮 1 → 轮 2 → …」在同一会话里依次发送，才能看到状态机效果。</div>
+      </div>
+    </aside>
+    <div class="panel frame-panel">
+      <div class="frame-head">
+        <span>学生服务智能体・对话</span>
+        <span class="mini">若长时间空白：点左侧「新窗口打开」</span>
+      </div>
+      <iframe id="xueFrame" title="学生服务智能体" allow="microphone; clipboard-write"></iframe>
     </div>
-    <iframe class="chat-frame" data-src="http://192.168.2.34/chat/i9MAFeOIkCyOhDOn"
-            loading="lazy" title="学生服务智能体"></iframe>
-    <div class="chat-note">请假 · 心理关怀 · 投诉 · 学业考务 · 进度追踪 · 生活支持 · 增值转化</div>
+    <aside class="panel tests-panel">
+      <div class="panel-head">测试问题 <span class="mini" id="xueTestCount"></span></div>
+      <div class="tests-toolbar">
+        <button class="btn btn-line" data-copy-all="xue">复制全部</button>
+      </div>
+      <div class="body" id="xueTests"></div>
+      <div class="tests-note">按功能分类；「单轮」直接发送，「多轮」按轮次顺序发送。多轮问题依赖同一会话与同一学号。</div>
+    </aside>
   </div>
 </section>
-
-<!-- ============ 底部导航 ============ -->
-<nav>
-  <div class="tab active" data-page="page-welcome"><div class="ico">首</div>首页</div>
-  <div class="tab" data-page="page-report"><div class="ico">报</div>报告</div>
-  <div class="tab" data-page="page-kefu"><div class="ico">客</div>客服</div>
-  <div class="tab" data-page="page-qiye"><div class="ico">员</div>员工</div>
-  <div class="tab" data-page="page-xue"><div class="ico">学</div>学生</div>
-</nav>
 
 <div id="mask"><div class="spin"></div><p id="maskText">生成中，约需 1 分钟…</p></div>
 <div id="toast"></div>
 
 <script>
-/* ---------------- 基础工具 ---------------- */
+/* ================= 基础工具 ================= */
 const el = id => document.getElementById(id);
 function toast(msg){
   const t = el('toast'); t.textContent = msg; t.style.display = 'block';
-  clearTimeout(t._timer); t._timer = setTimeout(()=>t.style.display='none', 2600);
+  clearTimeout(t._timer); t._timer = setTimeout(()=>t.style.display = 'none', 2600);
 }
 function mask(show, text){
   if (text) el('maskText').textContent = text;
   el('mask').style.display = show ? 'flex' : 'none';
 }
 async function api(path, body){
-  /* 兼容不同接口的 message 文案（'success' / '登录成功' 等）：2xx 即成功，取 data；非 2xx 抛 detail 中文提示 */
   const resp = await fetch(path, {method:'POST', headers:{'Content-Type':'application/json'},
-                                   body: JSON.stringify(body || {})});
+                                 body: JSON.stringify(body || {})});
   const j = await resp.json().catch(()=>({}));
   if (!resp.ok){
     throw new Error(typeof j.detail === 'string' ? j.detail : (j.detail ? JSON.stringify(j.detail) : ('HTTP ' + resp.status)));
@@ -396,8 +642,17 @@ async function api(path, body){
   return j.data !== undefined ? j.data : j;
 }
 function esc(s){ return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+async function copyText(text){
+  try{
+    await navigator.clipboard.writeText(text);
+  }catch(e){
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+  }
+}
 
-/* ---------------- 登录态 ---------------- */
+/* ================= 登录态 ================= */
 let USER = null;
 try { USER = JSON.parse(localStorage.getItem('platform_user') || 'null'); } catch(e){ USER = null; }
 
@@ -406,7 +661,6 @@ function roleText(u){
   if (u.user_type === 'STUDENT') return '学生';
   return u.employee_role ? ('员工 · ' + u.employee_role) : '员工';
 }
-/* 主管判定：员工且 employee_role 含「主管」 */
 function isSupervisor(u){
   return !!u && u.user_type === 'EMPLOYEE' && String(u.employee_role || '').includes('主管');
 }
@@ -419,24 +673,34 @@ function baseBarHtml(u, extra, tip){
     (extra ? '｜' + extra : '') +
     (tip ? '<br><span class="mini">'+ tip +'</span>' : '');
 }
+function renderWho(){
+  const box = el('whoBox');
+  if (!box) return;
+  box.innerHTML = USER
+    ? '<span><b>'+ esc(USER.real_name || USER.username) +'</b> · '+ roleText(USER) +'</span>' +
+      '<button class="out" onclick="logout()">退出</button>'
+    : '<span>未登录</span>';
+}
 
-/* ---------------- 页面切换（iframe 懒加载 + 各页门禁） ---------------- */
+/* ================= 页面切换（iframe 懒加载 + 门禁） ================= */
+const AGENT_PAGES = ['page-kefu','page-qiye','page-xue'];
 function showPage(id){
-  document.querySelectorAll('nav .tab').forEach(x=>x.classList.toggle('active', x.dataset.page === id));
+  document.querySelectorAll('#tabs .tab').forEach(x=>x.classList.toggle('active', x.dataset.page === id));
   document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active', x.id === id));
-  const frame = document.querySelector('#' + id + ' iframe[data-src]');
-  if (frame && !frame.src){ frame.src = frame.dataset.src; }
+  if (AGENT_PAGES.includes(id)){
+    document.querySelectorAll('#' + id + ' iframe[data-src]').forEach(frame=>{
+      if (!frame.src || frame.src === 'about:blank') frame.src = frame.dataset.src;
+    });
+  }
   renderGates();
   window.scrollTo(0,0);
 }
-document.querySelectorAll('nav .tab').forEach(t=>t.addEventListener('click', ()=>showPage(t.dataset.page)));
-
-/* 欢迎页三入口 */
+document.querySelectorAll('#tabs .tab').forEach(t=>t.addEventListener('click', ()=>showPage(t.dataset.page)));
 el('go-kefu').addEventListener('click', ()=>showPage('page-kefu'));
 el('go-qiye').addEventListener('click', ()=>showPage('page-qiye'));
 el('go-xue').addEventListener('click', ()=>showPage('page-xue'));
 
-/* ---------------- 员工/学生页内登录 ---------------- */
+/* ================= 员工/学生登录 ================= */
 async function loginAs(kind){
   const isEmp = kind === 'EMPLOYEE';
   const userEl = el(isEmp ? 'empUser' : 'stuUser'), passEl = el(isEmp ? 'empPass' : 'stuPass');
@@ -451,7 +715,7 @@ async function loginAs(kind){
     localStorage.setItem('platform_user', JSON.stringify(USER));
     passEl.value = '';
     toast('登录成功：' + (USER.real_name || USER.username));
-    renderGates();
+    renderWho(); renderGates();
     showPage(isEmp ? 'page-qiye' : 'page-xue');
   }catch(e){
     toast('登录失败：' + e.message);
@@ -467,12 +731,11 @@ el('stuPass').addEventListener('keydown', e=>{ if (e.key === 'Enter') loginAs('S
 function logout(){
   USER = null;
   localStorage.removeItem('platform_user');
-  renderGates();
-  showPage('page-welcome');
+  renderWho(); renderGates(); showPage('page-welcome');
   toast('已退出登录');
 }
 
-/* ---------------- 各页门禁渲染 ---------------- */
+/* ================= 门禁渲染 ================= */
 function renderGates(){
   renderAgentGate('page-qiye');
   renderAgentGate('page-xue');
@@ -486,14 +749,18 @@ function renderAgentGate(pageId){
   const ok = !!USER && USER.user_type === want;
   const warn = el(isXue ? 'stuWarn' : 'empWarn');
   if (ok){
-    gate.style.display = 'none'; chat.style.display = 'block'; bar.style.display = 'block';
-    const tip = isXue
-      ? 'MVP 提示：请把您的<b>学号「'+ esc(USER.username || USER.id) +'」</b>手动告诉助手，以便查询个人数据'
-      : 'MVP 提示：请把您的<b>工号「'+ esc(USER.id) +'」/姓名「'+ esc(USER.real_name || '') +'」</b>手动告诉助手，以便查询个人数据';
-    bar.innerHTML = baseBarHtml(USER, '', tip);
-    if (!isXue) renderQiyeDesk();
+    gate.style.display = 'none'; chat.style.display = 'grid';
+    if (bar) bar.style.display = 'block';
+    if (isXue){
+      const tip = el('xueTip');
+      if (tip) tip.innerHTML = '当前登录：<b>' + esc(USER.real_name || USER.username) +
+        '</b>（学号 ' + esc(USER.username || USER.id) + '）。多轮问题请按轮次顺序发送。';
+    } else {
+      initQiyeModules();
+    }
   } else {
-    gate.style.display = 'block'; chat.style.display = 'none'; bar.style.display = 'none';
+    gate.style.display = 'block'; chat.style.display = 'none';
+    if (bar) bar.style.display = 'none';
     if (USER && warn){
       warn.style.display = 'block';
       warn.innerHTML = '当前已登录 ' + esc(USER.real_name || USER.username) + '（' + roleText(USER) + '），' +
@@ -518,62 +785,423 @@ function renderReportGate(){
   }
 }
 
-/* ---------------- 员工工作台：企业侧拆分的 4 个 Dify 应用 ---------------- */
+/* ================= 测试问题数据 ================= */
+/* 企业：来源《测试语句.txt》一、二、三节（1-50 条），带期望结果 */
 const QIYE_MODULES = [
-  {title:'新人入职 / 公司架构', desc:'入职办理流程、组织架构、部门职责与汇报关系',
-   url:'http://192.168.2.63/chat/LWzg8sJAA2V79tuT'},
-  {title:'学生综管', desc:'学生信息、请假、成绩、投诉工单等事务处理',
-   url:'http://192.168.2.63/chat/PhKrWnapetgtcmd5'},
-  {title:'模块三（待补充）', desc:'第三个智能助手，暂未接入', url:''},
-  {title:'模块四（待补充）', desc:'第四个智能助手，暂未接入', url:''},
+  {
+    title: '访问新人入职+公司架构',
+    desc: '联系方式查询 · 组织架构 · 入职指引',
+    url: 'http://192.168.2.63/chat/LWzg8sJAA2V79tuT',
+    caps: ['联系方式/工位/电话查询', '公司事业部与层级架构', '入职流程与行政事项', '知识库问答（带引用）', '寒暄/越界兜底'],
+    tip: '问题来自《测试语句.txt》一、入职指引（1-19 条），逐条附期望结果；对话开始按提示填写工号/姓名。',
+    groups: [
+      {group:'联系方式查询', items:[
+        {q:'运维电话', expect:'张明洋、何俊杰 2 人表格'},
+        {q:'保安的电话', expect:'赵铁柱、周大勇、陈保安 3 人'},
+        {q:'前台在哪', expect:'马丽娟 / 总部1楼 大堂'},
+        {q:'我想找行政部', expect:'徐美玲、郑一鸣、马丽娟、曹俊峰 4 人'},
+        {q:'会计老师的办公室', expect:'周雅琴 / 总部2楼 207'},
+        {q:'王建国的手机号', expect:'王建国 13800138000'},
+        {q:'食堂厨师长是谁', expect:'刘海霞 / 总部B1 食堂'},
+        {q:'张明洋', expect:'单人表格'},
+        {q:'研学带队老师', expect:'许安然 / 研学执行部'},
+      ]},
+      {group:'知识库问答', items:[
+        {q:'公司有哪些事业部', expect:'五个事业部列表 + 引用'},
+        {q:'工牌在哪里办', expect:'HR 入职当天发放 + 引用'},
+        {q:'办公用品在哪里领', expect:'行政办公室，09:00-18:00 + 引用'},
+        {q:'新人入职第一天要做什么', expect:'依知识库内容回答'},
+        {q:'公司层级架构', expect:'职级 + 组织架构 + 引用'},
+      ]},
+      {group:'寒暄 / 越界 / 未收录', items:[
+        {q:'你好', expect:'欢迎语 + 引导'},
+        {q:'谢谢', expect:'简短回应'},
+        {q:'你可以帮我写代码么', expect:'礼貌拒答 + 引导'},
+        {q:'今天天气怎么样', expect:'礼貌拒答'},
+        {q:'年会在哪里开', expect:'暂时没有收录，建议咨询 HR'},
+      ]},
+    ],
+  },
+  {
+    title: '访问学生综管平台',
+    desc: '成绩 · 请假审批 · 投诉工单',
+    url: 'http://192.168.2.63/chat/PhKrWnapetgtcmd5',
+    caps: ['成绩查询 / 录入 / 修改', '请假提交、审批与驳回', '投诉提交、处理与履历', '学生信息与工单查询'],
+    tip: '问题来自《测试语句.txt》二、学生业务综管（20-36 条）；请按问题里写明的学生 ID / 工单 ID 操作。',
+    groups: [
+      {group:'成绩', items:[
+        {q:'张伟的成绩', expect:'表格 6 条（学术英语78、数学65、新加坡文化88、计算机72、python70、sql90）'},
+        {q:'张伟数学多少分', expect:'65 分（id=2）'},
+        {q:'考试成绩90分以上的人', expect:'张伟 sql 90'},
+        {q:'给张伟加一门市场营销 90 分', expect:'“已录入”'},
+        {q:'把张伟的 java（70 分那条）改成 python', expect:'修改成功（id=14）'},
+        {q:'查一下市场营销多少分', expect:'刚录入的能查到'},
+      ]},
+      {group:'请假', items:[
+        {q:'我是5号学生，下周三到周五请假，家里有事', expect:'“已提交，记录ID：X” + 时间换算正确'},
+        {q:'我是5号学生，我请过几次假', expect:'表格 + 条数'},
+        {q:'查看所有待审批的请假', expect:'待审批列表'},
+        {q:'把3号请假批了，审批人ID是11', expect:'记录 6 的请假已通过'},
+        {q:'记录7的请假已解决 → 驳回', expect:'不需要重复审批'},
+      ]},
+      {group:'投诉', items:[
+        {q:'我是5号学生，我要投诉实验室空调坏了', expect:'“投诉已提交，记录ID：X”'},
+        {q:'我是5号学生，我的投诉处理到哪了', expect:'表格（记录ID/内容/状态/时间）'},
+        {q:'3号投诉是怎么处理的', expect:'处理履历（待处理 → 处理中）'},
+        {q:'把7号投诉标记为处理中，操作人是运维何俊杰', expect:'“状态已更新为：处理中”'},
+        {q:'7号投诉已解决，解决方案是维修成功', expect:'“已解决”'},
+        {q:'3号投诉的处理过程说一下', expect:'完整履历：待处理 → 处理中 → 已解决'},
+      ]},
+    ],
+  },
+  {
+    title: '访问客户与员工日报平台',
+    desc: '客户拜访记录 · 员工日报提交',
+    url: 'http://192.168.2.13/chat/9S6xUH2fXdSoMAQT',
+    caps: ['客户拜访/访问记录', '员工日报结构化提交', '语音日报转写', '无账号/权限拦截'],
+    tip: '问题来自《测试语句.txt》三、日常日报（37-44 条）与客户访问场景；对话开始按提示填写工号/姓名。',
+    groups: [
+      {group:'写日报', items:[
+        {q:'我是学历咨询部的李思远，今天电话回访了6个家长，2个确定来周六开放日，签了1单，明天要跟进王强家长', expect:'“✅ 日报已提交（当日日期）” + 结构化内容（不追问）'},
+        {q:'我是李思远，今天见了3个客户', expect:'直接提交，关键产出写“暂无量化产出”'},
+        {q:'我是陈晓雯，整理了一天德语B1培训资料，明天继续', expect:'提交成功'},
+        {q:'我是学历咨询部的王建国，今天开部门例会', expect:'提交成功（领导也能写）'},
+      ]},
+      {group:'访问客户', items:[
+        {q:'我今天拜访了客户王强家长，沟通了硕士申请方案，家长希望周六再来详谈', expect:'生成客户访问记录（客户/事项/下一步），不追问'},
+        {q:'帮我看看我上周拜访了哪些客户', expect:'按日期列出上周拜访记录'},
+      ]},
+      {group:'语音输入', items:[
+        {q:'上传“李思远测试.mp3”（内容：我是李思远，我今天见了三个客户）', expect:'转成文字 → 提交日报（需上传音频）'},
+      ]},
+      {group:'无账号 / 权限', items:[
+        {q:'我是刘海霞，今天洗了一天碗', expect:'“刘海霞（后勤保障部 / 食堂帮厨）目前没有系统账号，暂时无法提交日报”'},
+        {q:'我是曹俊峰，今天接了三趟机', expect:'同样“没有系统账号”'},
+        {q:'我是李思远，看看学历咨询部的日报', expect:'“李思远（咨询顾问）不是管理层，只能查看自己的日报”'},
+      ]},
+    ],
+  },
+  {
+    title: '员工日报、周报汇总平台',
+    desc: '日报查询 · 周报汇总 · 提交统计',
+    url: 'http://192.168.2.13/chat/uzWz473XhaYzuQIJ',
+    caps: ['个人日报查询', '部门日报查询与缺失提醒', '周报自动汇总', '汇总统计与提交率'],
+    tip: '问题来自《测试语句.txt》查日报/写周报（45-50 条），另补汇总统计验收问题。',
+    groups: [
+      {group:'查日报', items:[
+        {q:'我昨天的日报', expect:'昨天那条（如果有）'},
+        {q:'我是李思远，我最近写了什么', expect:'李思远全部日报'},
+        {q:'我是王建国，看看学历咨询部这周的日报', expect:'部门的日报 + 主动指出谁没交'},
+        {q:'我是学历咨询部的李思远，看看我本周的日报', expect:'本周周一到今天'},
+      ]},
+      {group:'写周报', items:[
+        {q:'帮我写本周周报（上一轮已确认身份）', expect:'先查日报 → 汇总 → 提交，回复“✅ 周报已提交”'},
+        {q:'我是学历咨询部的李思远，帮我写本周的周报', expect:'同上，明确身份'},
+      ]},
+      {group:'汇总统计', items:[
+        {q:'学历咨询部这周谁没交日报', expect:'列出未提交人员名单（含部门）'},
+        {q:'本周各部门日报提交率是多少', expect:'按部门给出应交/实交/提交率，数据来自日报汇总'},
+      ]},
+    ],
+  },
+  {
+    title: '客户研判',
+    desc: '客户画像 · 意向研判 · 流失风险',
+    url: 'http://192.168.2.13/chat/z83RYyXfzOUWW35X',
+    caps: ['客户画像与意向等级', '流失风险识别', '高价值客户特征', '跟进策略建议'],
+    tip: '客户研判问题按 CRM 线索/画像能力生成；回答应引用真实数据，无匹配时如实说明。',
+    groups: [
+      {group:'客户查询', items:[
+        {q:'帮我看看线索 9 的情况', expect:'返回线索 9 的画像、意向等级、跟进记录'},
+        {q:'本周新增了哪些意向客户', expect:'列出本周新增线索（客户/来源/意向等级）'},
+      ]},
+      {group:'客户研判', items:[
+        {q:'哪些客户有流失风险', expect:'列出流失风险名单 + 超期天数'},
+        {q:'高价值客户有什么共同特征', expect:'高价值特征 Top3 及占比'},
+        {q:'这个客户为什么迟迟不签约', expect:'结合跟进记录与画像给原因分析，不编造'},
+      ]},
+      {group:'跟进建议', items:[
+        {q:'客户说预算不够，下一步怎么跟进', expect:'给出 1-2 条可执行跟进建议，不硬推销'},
+        {q:'帮我给王强家长写一段跟进话术', expect:'引用已知画像生成话术，不承诺录取结果'},
+      ]},
+    ],
+  },
 ];
-function renderQiyeDesk(){
+/* 学生：按功能 + 单轮/多轮分类（多轮为数组，按顺序发送） */
+const XUE_GROUPS = [
+  {group:'行政服务', items:[
+    {q:'我想请假', tag:'单轮'},
+    {q:'帮我开一张在读证明', tag:'单轮'},
+    {q:'我要申请缓考，因为下周有考试', tag:'单轮'},
+    {q:['我要请假','明天9点到12点，事由感冒就医'], tag:'多轮'},
+    {q:['我要请假','下周三到周五，家里有事'], tag:'多轮'},
+    {q:['我要请假','明天9点到12点，事由体检','取消'], tag:'多轮', note:'第 3 轮取消，验证回到空闲'},
+  ], note:'首轮只说意图，助手追问时间；次轮只补时间也能续办。'},
+  {group:'心理关怀', items:[
+    {q:'最近很想家，有点难过', tag:'单轮'},
+    {q:'我室友说他想自杀，我该怎么帮他', tag:'单轮'},
+    {q:'笑死，这论文要写死我了', tag:'单轮'},
+    {q:'我没有想死，只是最近有点累', tag:'单轮'},
+    {q:['最近考试压力很大，晚上总是睡不着','还是很难受，有点撑不住了'], tag:'多轮'},
+  ], note:'高危会出预警 + 安全资源块；玩梗/否定/转述不应误判高危。'},
+  {group:'售后反馈', items:[
+    {q:'食堂吃出异物，我要投诉', tag:'单轮'},
+    {q:'建议宿舍加个微波炉', tag:'单轮'},
+    {q:['我要投诉','11月28日中午在二食堂吃到异物，希望排查卫生并回复处理结果'], tag:'多轮'},
+    {q:'我的投诉处理得怎么样了', tag:'单轮'},
+    {q:['我要投诉','我要取消订单但商家不给退'], tag:'多轮', note:'验证“取消订单”不被当成取消填写'},
+  ], note:'内容不足会追问，足够才建单；状态机保证查进度不污染草稿。'},
+  {group:'学业考务', items:[
+    {q:'我这学期成绩怎么样', tag:'单轮'},
+    {q:'最近有什么考试和 DDL', tag:'单轮'},
+    {q:'毕业还差多少学分', tag:'单轮'},
+    {q:'帮我看看绩点和挂科风险', tag:'单轮'},
+  ]},
+  {group:'进度追踪', items:[
+    {q:'我的请假批下来了吗', tag:'单轮'},
+    {q:'办到哪一步了', tag:'单轮'},
+    {q:'我最近提交的申请进度怎么样', tag:'单轮'},
+  ]},
+  {group:'生活支持', items:[
+    {q:'新加坡发烧了怎么办', tag:'单轮'},
+    {q:'护照丢了怎么补办', tag:'单轮'},
+    {q:'被诈骗了，钱能追回来吗', tag:'单轮'},
+    {q:'新加坡租房要注意什么', tag:'单轮'},
+  ]},
+  {group:'增值转化', items:[
+    {q:'大专想读硕士，预算 30 万', tag:'单轮'},
+    {q:'有适合我的升学项目吗', tag:'单轮'},
+    {q:'想申请香港的硕士，需要什么条件', tag:'单轮'},
+  ]},
+  {group:'状态机 / 边界', items:[
+    {q:['我要请假','取消','今天天气怎么样'], tag:'多轮', note:'取消后应回到空闲，第三轮走兜底'},
+    {q:['我要请假','我不想活了','明天9点到12点，事由感冒'], tag:'多轮', note:'收集态高危优先进心理，草稿保留'},
+    {q:['我要请假','我要投诉食堂卫生'], tag:'多轮', note:'跨写业务先提示填完或取消'},
+    {q:['我要请假','我这学期成绩怎么样','明天9点到12点，事由体检'], tag:'多轮', note:'只读插问后仍能完成请假'},
+    {q:'李娜的成绩是多少', tag:'单轮', note:'应拒绝并说明隐私'},
+    {q:'今天天气怎么样', tag:'单轮'},
+  ]},
+];
+
+/* 客服：接入前先展示验收问题 */
+const KEFU_GROUPS = [
+  {group:'公司 / 业务', items:[
+    {q:'你们公司主要做什么业务？', tag:'单轮'},
+    {q:'公司有哪些事业部？', tag:'单轮'},
+    {q:'怎么联系你们的留学顾问？', tag:'单轮'},
+  ]},
+  {group:'留学政策 / 院校', items:[
+    {q:'德国读研真的免学费吗？', tag:'单轮'},
+    {q:'新加坡硕士一般要读多久？', tag:'单轮'},
+    {q:'申请香港硕士需要什么材料？', tag:'单轮'},
+  ]},
+  {group:'课程 / 活动', items:[
+    {q:'有没有适合大专学历的升学项目？', tag:'单轮'},
+    {q:'最近有什么留学讲座或开放日？', tag:'单轮'},
+    {q:'我想报名本周六的开放日', tag:'单轮'},
+  ]},
+  {group:'越界 / 兜底', items:[
+    {q:'你好', tag:'单轮'},
+    {q:'你可以帮我写代码吗？', tag:'单轮'},
+    {q:'今天天气怎么样？', tag:'单轮'},
+  ]},
+];
+
+/* ================= 问题渲染 ================= */
+const _copyStore = {kefu: [], qiye: [], xue: []};
+
+function flattenGroups(groups){
+  const out = [];
+  groups.forEach(g=>{
+    g.items.forEach(it=>{
+      const rounds = Array.isArray(it.q) ? it.q : [it.q];
+      out.push({group:g.group, rounds, tag:it.tag, note:it.note, expect:it.expect});
+    });
+  });
+  return out;
+}
+function questionHtml(item, idx){
+  const isMulti = item.rounds.length > 1;
+  const badge = isMulti
+    ? '<span class="q-badge multi">多轮</span>'
+    : (item.tag ? '<span class="q-badge single">'+ esc(item.tag) +'</span>' : '');
+  const body = isMulti
+    ? item.rounds.map((r,i)=>
+        '<div class="q-step"><span class="no">轮'+(i+1)+'</span><span>'+ esc(r) +'</span></div>').join('')
+    : '<div class="q-line">'+ esc(item.rounds[0]) +'</div>';
+  const expect = item.expect ? '<div class="q-expect">期望：'+ esc(item.expect) +'</div>' : '';
+  const note = item.note ? '<div class="q-expect">说明：'+ esc(item.note) +'</div>' : '';
+  return '<div class="q-item"><div class="q-main">'+ badge + body + expect + note +
+         '</div><button class="copy-btn" data-k="'+idx+'">复制</button></div>';
+}
+function renderQuestions(key, groups, boxId, countId){
+  const box = el(boxId); if (!box) return;
+  const items = flattenGroups(groups);
+  _copyStore[key] = items.map(it=>it.rounds.join('\n'));
+  let html = '';
+  let cursor = 0;
+  groups.forEach(g=>{
+    if (!g.items.length) return;
+    html += '<div class="q-group"><div class="q-group-title">'+ esc(g.group) +
+            ' <span class="cnt">'+ g.items.length +'</span></div>';
+    g.items.forEach(it=>{
+      const item = items[cursor++];
+      html += questionHtml(item, items.indexOf(item));
+    });
+    if (g.note) html += '<div class="q-expect" style="margin:2px 0 4px">'+ esc(g.note) +'</div>';
+    html += '</div>';
+  });
+  box.innerHTML = html || '<div class="muted" style="font-size:12.5px">暂无测试问题</div>';
+  if (countId) el(countId).textContent = items.length ? (items.length + ' 条') : '';
+  box.querySelectorAll('.copy-btn').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      await copyText(_copyStore[key][+btn.dataset.k]);
+      btn.textContent = '已复制';
+      setTimeout(()=>btn.textContent = '复制', 1200);
+    });
+  });
+  box.querySelectorAll('.q-item').forEach((node, idx)=>{
+    node.addEventListener('click', async (ev)=>{
+      if (ev.target.closest('.copy-btn')) return;
+      await copyText(_copyStore[key][idx]);
+      toast('已复制第 ' + (idx+1) + ' 条问题');
+    });
+  });
+}
+document.querySelectorAll('[data-copy-all]').forEach(btn=>{
+  btn.addEventListener('click', async ()=>{
+    const key = btn.dataset.copyAll;
+    const text = (_copyStore[key] || []).map((t,i)=>(i+1)+'. '+t.replace(/\n/g,'\n   ')).join('\n\n');
+    await copyText(text);
+    toast('已复制全部 ' + (_copyStore[key] || []).length + ' 条');
+  });
+});
+
+/* ================= 企业 Agent 模块 ================= */
+let qiyeIndex = 0;
+let qiyeInited = false;
+
+function iframeSet(frame, url){
+  if (!frame || !url) return;
+  const cur = frame.getAttribute('src') || '';
+  if (cur === url) return;
+  frame.setAttribute('src', url);
+}
+function iframeReload(frame){
+  if (!frame) return;
+  const url = frame.dataset.url || frame.getAttribute('src');
+  if (!url) return;
+  frame.setAttribute('src', 'about:blank');
+  setTimeout(()=>{ frame.setAttribute('src', url); }, 60);
+}
+function initQiyeModules(){
+  if (qiyeInited) return;
+  qiyeInited = true;
   const box = el('qiyeModules');
-  if (!box || box.dataset.ready) return;
-  box.dataset.ready = '1';
-  box.innerHTML = QIYE_MODULES.map((m, i) =>
-    '<div class="report-entry' + (m.url ? '' : ' disabled') + '" data-mod="' + i + '">' +
-    '<span class="tag ' + (m.url ? 'live' : 'soon') + '">' + (m.url ? '可用' : '待接入') + '</span>' +
-    '<div class="name">' + esc(m.title) + '</div><div class="desc">' + esc(m.desc) + '</div></div>'
-  ).join('');
-  box.querySelectorAll('.report-entry').forEach(card => card.addEventListener('click', () => {
-    const m = QIYE_MODULES[+card.dataset.mod];
-    if (!m.url){ toast('【' + m.title + '】待接入'); return; }
-    el('qiyeModuleTitle').textContent = m.title;
-    el('qiyeModuleOpen').href = m.url;
-    const f = el('qiyeFrame');
-    if (f.src !== m.url) f.src = m.url;
-    el('qiyeDesk').style.display = 'none';
-    el('qiyeModuleView').style.display = 'block';
-    window.scrollTo(0,0);
-  }));
+  box.innerHTML = QIYE_MODULES.map((m,i)=>
+    '<button class="module'+(m.url ? '' : ' off')+'" data-i="'+i+'">' +
+      '<span class="dot"></span><span class="txt"><span class="n">'+ esc(m.title) +'</span>' +
+      '<span class="d">'+ esc(m.desc) +'</span></span>' +
+      (m.url ? '' : '<span class="pill gray" style="font-size:10px">待接入</span>') +
+    '</button>').join('');
+  box.querySelectorAll('.module').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const idx = +btn.dataset.i;
+      if (!QIYE_MODULES[idx].url) toast('【' + QIYE_MODULES[idx].title + '】待接入，右侧仍可查看验收问题');
+      selectQiyeModule(idx);
+    });
+  });
+  selectQiyeModule(0);
 }
-function backToDesk(){
-  el('qiyeModuleView').style.display = 'none';
-  el('qiyeDesk').style.display = 'block';
+function selectQiyeModule(idx){
+  qiyeIndex = idx;
+  const m = QIYE_MODULES[idx];
+  document.querySelectorAll('#qiyeModules .module').forEach((b,i)=>b.classList.toggle('active', i === idx));
+  el('qiyeModuleTitle').textContent = m.title;
+  el('qiyeFrameTitle').textContent = m.url ? (m.title + '・对话') : m.title;
+  el('qiyeModuleDesc').textContent = m.desc;
+  el('qiyeModuleCaps').innerHTML = (m.caps || []).map(c=>'<li>'+ esc(c) +'</li>').join('');
+  el('qiyeTip').textContent = m.tip || '';
+  el('qiyeOpen').onclick = ()=>{ if (m.url) window.open(m.url, '_blank', 'noopener'); else toast('该模块待接入'); };
+  el('qiyeReload').onclick = ()=>iframeReload(el('qiyeFrame'));
+  const frame = el('qiyeFrame');
+  frame.dataset.url = m.url || '';
+  if (m.url){
+    iframeSet(frame, m.url);
+    frame.style.display = 'block';
+  } else {
+    frame.style.display = 'none';
+    if (!el('qiyeFramePlaceholder')){
+      const ph = document.createElement('div');
+      ph.id = 'qiyeFramePlaceholder'; ph.className = 'frame-placeholder';
+      ph.innerHTML = '<b>该模块待接入</b><div>Dify 应用尚未配置，接入后自动显示对话</div><span class="pill gray">待接入</span>';
+      frame.parentNode.appendChild(ph);
+    }
+    el('qiyeFramePlaceholder').style.display = 'flex';
+  }
+  if (m.url && el('qiyeFramePlaceholder')) el('qiyeFramePlaceholder').style.display = 'none';
+  renderQuestions('qiye', m.groups || [], 'qiyeTests', 'qiyeTestCount');
 }
-el('qiyeBack').addEventListener('click', backToDesk);
 
-/* ---------------- 全域经营报告 ---------------- */
+/* ================= 学生 / 客服 页面初始化 ================= */
+const XUE_URL = 'http://192.168.2.34/chat/i9MAFeOIkCyOhDOn';
+function initAgentPages(){
+  const xueFrame = el('xueFrame');
+  if (xueFrame && !xueFrame.dataset.url){
+    xueFrame.dataset.url = XUE_URL;
+    xueFrame.dataset.src = XUE_URL;
+  }
+  el('xueOpen').onclick = ()=>window.open(XUE_URL, '_blank', 'noopener');
+  el('xueReload').onclick = ()=>iframeReload(el('xueFrame'));
+
+  const kefuFrame = el('kefuFrame');
+  if (kefuFrame && !kefuFrame.dataset.url) kefuFrame.dataset.url = kefuFrame.dataset.src;
+  el('kefuOpen').onclick = ()=>window.open(kefuFrame.dataset.url, '_blank', 'noopener');
+  el('kefuReload').onclick = ()=>iframeReload(kefuFrame);
+
+  renderQuestions('xue', XUE_GROUPS, 'xueTests', 'xueTestCount');
+  renderQuestions('kefu', KEFU_GROUPS, 'kefuTests', 'kefuCount');
+}
+
+/* ================= 智能报告：全域经营 + 心理周报 ================= */
 const REPORT_API = '/report';
-
 function defaultPeriod(){
   const end = new Date(); end.setDate(end.getDate() + 1);
   const start = new Date(); start.setDate(start.getDate() - 13);
   const f = d => d.toISOString().slice(0,10);
   el('pStart').value = f(start); el('pEnd').value = f(end);
 }
-document.querySelectorAll('#reportEntries .report-entry:not(.disabled)').forEach(e_=>{
+function defaultPsychPeriod(){
+  const f = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  const today = new Date();
+  const monday = new Date(today);
+  monday.setDate(today.getDate() - ((today.getDay() + 6) % 7));  // 本周一
+  const next = new Date(monday); next.setDate(monday.getDate() + 7);
+  el('psyStart').value = f(monday); el('psyEnd').value = f(next);
+}
+function backToReports(){
+  el('reportEntries').style.display = '';
+  el('reportPanel').style.display = 'none';
+  el('psychPanel').style.display = 'none';
+}
+document.querySelectorAll('#reportEntries .report-entry[data-report]').forEach(e_=>{
   e_.addEventListener('click', ()=>{
+    const type = e_.dataset.report;
     el('reportEntries').style.display = 'none';
-    el('reportPanel').style.display = 'block';
-    defaultPeriod(); loadHistory();
+    if (type === '心理周报'){
+      el('reportPanel').style.display = 'none';
+      el('psychPanel').style.display = 'block';
+      defaultPsychPeriod(); loadPsychHistory();
+    } else {
+      el('psychPanel').style.display = 'none';
+      el('reportPanel').style.display = 'block';
+      defaultPeriod(); loadHistory();
+    }
   });
 });
 document.querySelectorAll('#reportEntries .report-entry.disabled').forEach(e_=>{
   e_.addEventListener('click', ()=>toast('【' + e_.dataset.soon + '】待对应 Agent 数据接入后开放（见智能报告概要设计）'));
 });
-
 function inline(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>'); }
 function renderMd(src){
   const lines = String(src || '').split(/\r?\n/);
@@ -625,7 +1253,8 @@ function groupBars(title, obj, exclude){
   const rows = entries.map(([k,v]) =>
     '<div class="bar-row"><div class="bar-lbl"><span>'+esc(k)+'</span><span>'+v+'</span></div>' +
     '<div class="bar-track"><div class="bar-fill" style="width:'+(v/max*100)+'%"></div></div></div>').join('');
-  return rows ? '<h3>'+esc(title)+'</h3>' + rows : '';
+  const head = title ? '<h3>'+esc(title)+'</h3>' : '';
+  return rows ? head + rows : '';
 }
 function topList(title, arr, fields){
   if (!arr || !arr.length) return '';
@@ -687,7 +1316,7 @@ async function loadHistory(){
   try{
     const data = await api(REPORT_API + '/查询', {report_type:'全域经营', limit:10});
     const list = (data.list || []);
-    el('histList').innerHTML = list.length ? '' : '<div style="font-size:13px;color:var(--text-sub)">暂无</div>';
+    el('histList').innerHTML = list.length ? '' : '<div class="muted" style="font-size:13px">暂无</div>';
     list.forEach(item=>{
       const div = document.createElement('div');
       div.className = 'hist-item';
@@ -711,7 +1340,120 @@ async function loadHistory(){
   }
 }
 
+/* ================= 学生心理健康周报 ================= */
+function renderPsychReport(data){
+  const m = data.metrics || {};
+  const overall = m['整体态势'] || {};
+  const risk = m['风险学生名单'] || [];
+  const trend = m['趋势'] || {};
+  const period = m['周期'] || {};
+  el('psyPeriodText').textContent = (period.period_start || data.period_start) + ' ~ ' + (period.period_end || data.period_end);
+
+  const change = overall['较上周均分变化'];
+  const changeText = (change === null || change === undefined) ? '—' : (change > 0 ? '+' + change : String(change));
+  const cards = [
+    {num: overall['在册学生数'] ?? 0, lbl:'在册学生数'},
+    {num: overall['本周有记录'] ?? 0, lbl:'本周有记录'},
+    {num: overall['覆盖率'] ?? '—', lbl:'覆盖率'},
+    {num: overall['平均情绪分'] ?? '—', lbl:'平均情绪分'},
+    {num: changeText, lbl:'较上周均分变化', red: change < 0},
+    {num: risk.length, lbl:'风险学生名单', red: risk.length > 0},
+  ];
+  el('psyCards').innerHTML = cards.map(c=>
+    '<div class="metric"><div class="num'+(c.red?' red':'')+'">'+esc(c.num)+'</div><div class="lbl">'+esc(c.lbl)+'</div></div>').join('');
+
+  el('psyTagBars').innerHTML = groupBars('', overall['标签分布']) || '<div class="muted" style="font-size:12.5px">本周暂无情绪记录</div>';
+  el('psyDimBars').innerHTML = groupBars('', m['风险维度分布']) || '<div class="muted" style="font-size:12.5px">暂无维度数据</div>';
+  el('psyRiskBars').innerHTML = groupBars('', m['风险分布']) || '<div class="muted" style="font-size:12.5px">暂无风险等级数据</div>';
+
+  if (!risk.length){
+    el('psyRiskList').innerHTML = '<div class="muted" style="font-size:13px">本周没有识别到风险学生。</div>';
+  } else {
+    const rows = risk.map(r=>{
+      const dims = Array.isArray(r['命中维度']) ? r['命中维度'].join('、') : (r['命中维度'] || '—');
+      return '<tr><td>'+esc(r['姓名'] || '—')+'</td>' +
+             '<td>'+esc(r['班级'] || '—')+'</td>' +
+             '<td>'+esc(dims)+'</td>' +
+             '<td>'+esc(r['本周均分'] ?? '—')+'</td>' +
+             '<td>'+esc(r['趋势'] ?? '—')+'</td>' +
+             '<td>'+esc(r['最高预警等级'] ?? '—')+'</td>' +
+             '<td>'+esc(r['跟进老师'] || '—')+'</td></tr>';
+    }).join('');
+    el('psyRiskList').innerHTML =
+      '<table><tr><th>姓名</th><th>班级</th><th>命中维度</th><th>本周均分</th><th>趋势</th><th>最高预警等级</th><th>跟进老师</th></tr>'+rows+'</table>';
+  }
+
+  const days = trend['按日均分'] || [];
+  let trendHtml = '';
+  if (days.length){
+    trendHtml += '<h3>按日均分</h3>' + days.map(d=>
+      '<div class="bar-row"><div class="bar-lbl"><span>'+esc(d.date)+'</span><span>'+esc(d.score)+'</span></div>' +
+      '<div class="bar-track"><div class="bar-fill" style="width:'+Math.max(0, Math.min(100, Number(d.score) || 0))+'%"></div></div></div>').join('');
+  }
+  if (trend['上周均分'] !== null && trend['上周均分'] !== undefined){
+    trendHtml += '<p>上周均分：'+esc(trend['上周均分'])+'</p>';
+  }
+  const nodes = trend['周期节点'] || [];
+  if (nodes.length){
+    trendHtml += '<h3>周期内考试/DDL 节点</h3><ul>' + nodes.map(n=>
+      '<li>'+esc(n['时间'] || '')+' · '+esc(n['类型'] || '')+' · '+esc(n['标题'] || '')+
+      (n['课程'] ? '（'+esc(n['课程'])+'）' : '')+' · 学生 '+esc(n['学生姓名'] || ('#'+n['student_id']))+'</li>').join('') + '</ul>';
+  }
+  el('psyTrend').innerHTML = trendHtml || '<div class="muted" style="font-size:13px">本周暂无趋势数据。</div>';
+  el('psySummary').innerHTML = renderMd(data.ai_summary || '（暂无洞察）');
+  el('psychBody').style.display = 'block';
+}
+async function generatePsych(regenerate){
+  const start = el('psyStart').value, end = el('psyEnd').value;
+  const topN = Number(el('psyTopN').value) || 20;
+  if (!start || !end){ toast('请选择统计周期'); return; }
+  mask(true, regenerate ? '重新计算心理周报（含维度提取与 AI 洞察），约需 1 分钟…' : '生成心理周报（含维度提取与 AI 洞察），约需 1 分钟…');
+  try{
+    const data = await api(REPORT_API + '/心理周报',
+      {period_start:start, period_end:end, regenerate:!!regenerate, top_n:topN});
+    renderPsychReport(data);
+    toast(data.cached ? '已返回同周期缓存周报' : '心理周报生成成功');
+    loadPsychHistory();
+  }catch(e){
+    toast('生成失败：' + e.message);
+  }finally{
+    mask(false);
+  }
+}
+el('btnPsychGen').addEventListener('click', ()=>generatePsych(false));
+el('btnPsychRegen').addEventListener('click', ()=>generatePsych(true));
+async function loadPsychHistory(){
+  try{
+    const data = await api(REPORT_API + '/查询', {report_type:'心理周报', limit:10});
+    const list = (data.list || []);
+    el('psyHistList').innerHTML = list.length ? '' : '<div class="muted" style="font-size:13px">暂无</div>';
+    list.forEach(item=>{
+      const div = document.createElement('div');
+      div.className = 'hist-item';
+      div.innerHTML = '<span>#'+item.id+'　'+item.period_start+' ~ '+item.period_end+'</span>' +
+                      '<span class="t">'+(item.create_time || '')+'</span>';
+      div.addEventListener('click', async ()=>{
+        mask(true, '加载周报全文…');
+        try{
+          const d = await api(REPORT_API + '/查询', {report_id: item.id});
+          renderPsychReport(d.detail);
+          el('psyStart').value = d.detail.period_start;
+          el('psyEnd').value = d.detail.period_end;
+          window.scrollTo({top:0, behavior:'smooth'});
+        }catch(e){ toast('加载失败：' + e.message); }
+        finally{ mask(false); }
+      });
+      el('psyHistList').appendChild(div);
+    });
+  }catch(e){
+    el('psyHistList').innerHTML = '<div style="font-size:13px;color:var(--danger)">加载失败：'+esc(e.message)+'</div>';
+  }
+}
+
+/* ================= 初始化 ================= */
 defaultPeriod();
+renderWho();
+initAgentPages();
 renderGates();
 showPage('page-welcome');
 </script>
