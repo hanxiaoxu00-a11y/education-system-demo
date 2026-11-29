@@ -9,6 +9,7 @@ from api.student_agent_api import student_agent_router
 from api.crm_lead_api import crm_lead_router
 from api.employee_daily_report_api import employee_daily_report_router
 from api.customer_service_api import customer_service_router
+from api.report_api import report_router
 
 # ============ 你的模块 ============
 from api import api_contact_hxx
@@ -36,6 +37,7 @@ app.add_middleware(
 # ============ 注册路由 ============
 app.include_router(student_agent_router, prefix='/student_agent', tags=["学生智能助手  |  丘桦东"])
 app.include_router(sys_user_router, prefix='/sys/user', tags=["用户管理"])
+app.include_router(report_router, prefix='/report', tags=["智能报告  |  全域经营分析"])
 app.include_router(crm_lead_router, prefix='/crm_lead', tags=["意向客户管理模块  |  企业智能助手"])
 app.include_router(employee_daily_report_router, prefix='/employee_daily_report', tags=["员工日报管理模块  |  企业智能助手"])
 app.include_router(customer_service_router, prefix='/customer_service', tags=["客服Agent  |  留学课程活动"])
