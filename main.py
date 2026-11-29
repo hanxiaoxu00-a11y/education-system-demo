@@ -4,6 +4,8 @@ from fastapi.openapi.utils import get_openapi
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.student_agent_api import student_agent_router
+from api.crm_lead_api import crm_lead_router
+from api.employee_daily_report_api import employee_daily_report_router
 from api.sys_user_api import sys_user_router
 
 from api import api_contact_hxx
@@ -55,9 +57,14 @@ async def dify_openapi():
     )
     return schema
 
+app.include_router(crm_lead_router, prefix='/crm_lead', tags=["意向客户管理模块  |  企业智能助手"])
+# 员工日报管理模块
+app.include_router(employee_daily_report_router, prefix='/employee_daily_report', tags=["员工日报管理模块  |  企业智能助手"])
+
 # 启动时检查库/表/测试数据, 缺失则自动创建, 已存在则不做任何操作
 init_database()
 
 if __name__ == '__main__':
 
     uvicorn.run(app, host='0.0.0.0', port=8000)
+
