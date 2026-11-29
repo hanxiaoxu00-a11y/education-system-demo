@@ -1,4 +1,5 @@
-from sqlalchemy import Column, DateTime, Integer, SmallInteger, String, Text
+from sqlalchemy import Column, DateTime, Integer, String, Text
+from sqlalchemy.dialects.mysql import TINYINT
 
 from db_manager import Base
 
@@ -15,6 +16,6 @@ class StudentFeedbackTicket(Base):
     status = Column(String(20), nullable=False, default='待处理', comment='处理进度：待处理/处理中/已解决')
     solution = Column(Text, comment='最终解决方案')
     process_history = Column(Text, comment='处理过程记录（JSON/文本）')
-    is_notified = Column(SmallInteger, nullable=False, default=0, comment='是否已通知学生：0 否/1 是')
+    is_notified = Column(TINYINT, nullable=False, default=0, comment='是否已通知学生：0 否/1 是')
     create_time = Column(DateTime, comment='创建时间')
     update_time = Column(DateTime, comment='更新时间')

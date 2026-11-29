@@ -8,6 +8,7 @@
       这样即使客户信息不在 crm_lead 里也能正常报名。
 """
 from sqlalchemy import Column, DateTime, Integer, String, func
+from sqlalchemy.dialects.mysql import TINYINT
 
 from db_manager import Base
 
@@ -19,7 +20,7 @@ class EventRegistration(Base):
     # 主键，自增
     id = Column(Integer, primary_key=True, autoincrement=True, comment='主键')
     # 逻辑删除标记：0=正常，1=已删除（查询时要过滤 is_deleted=0）
-    is_deleted = Column(Integer, nullable=False, default=0, comment='是否删除：0否 1是')
+    is_deleted = Column(TINYINT, nullable=False, default=0, comment='是否删除：0否 1是')
     # 关联活动ID（event_lecture.id），必填
     event_id = Column(Integer, nullable=False, comment='关联活动ID')
     # 报名客户身份证号，必填
