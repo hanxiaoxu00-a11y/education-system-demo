@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, Query, HTTPException
 from sqlalchemy.orm import Session
 
 from api_body.stu_org import LeaveCreate, LeaveApprove, LeaveOut, LeavePageOut, LeaveResultOut
-from dao.dao_sstudent_leave_hxx import create_leave, query_leaves, get_leave_by_id, approve_leave
+from dao.dao_student_leave_hxx import create_leave, query_leaves, get_leave_by_id, approve_leave
 from db_manager import get_db
 
 router = APIRouter(prefix="/student", tags=["学生综管-请假模块-韩晓旭"])
