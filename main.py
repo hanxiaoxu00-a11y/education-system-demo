@@ -74,25 +74,28 @@ if __name__ == "__main__":
     import os
     from datetime import date, timedelta
 
-    # 演示用：设置 SEND_REPORT_ON_START=1 可在启动时发日报/周报/投诉周报
-    # 默认关闭，避免开发环境反复重启就往外发邮件
-    if os.getenv("SEND_REPORT_ON_START", "0") == "1":
-        from report.weekly_feedback import send_weekly_report
-        from report.daily_summary import send_summary
+    from report.weekly_feedback import send_weekly_report
+    from report.daily_summary import send_summary
 
-        today = date.today()
+    # ======================================================================
+    # 新增：运行 main.py 就直接发这三份邮件（不需要任何环境变量）
+    # ======================================================================
+    today = date.today()
 
-        # ① 昨天的日报汇总
-        yesterday = today - timedelta(days=1)
-        send_summary(yesterday, yesterday, "day")
+    # ① 昨天的日报汇总
+    yesterday = today - timedelta(days=1)
+    send_summary(yesterday, yesterday, "day")
 
-        # ② 上周的周报汇总（上周一到上周日）
-        last_sunday = today - timedelta(days=1)
-        last_monday = last_sunday - timedelta(days=6)
-        send_summary(last_monday, last_sunday, "week")
+    # ② 上周的周报汇总（上周一到上周日）
+    last_sunday = today - timedelta(days=1)
+    last_monday = last_sunday - timedelta(days=6)
+    send_summary(last_monday, last_sunday, "week")
 
-        # ③ 投诉周报
-        send_weekly_report()
+    # ③ 投诉周报
+    send_weekly_report()
+    # ======================================================================
+    # 新增结束
+    # ======================================================================
 
     import uvicorn
     # host 用 0.0.0.0，这样 Dify 容器才能通过 host.docker.internal 访问到
