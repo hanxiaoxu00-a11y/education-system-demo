@@ -1,5 +1,5 @@
 import json
-from datetime import datetime, timedelta
+from datetime import date, datetime, time, timedelta
 
 from sqlalchemy.orm import Session
 
@@ -161,6 +161,120 @@ def _pending_all(db: Session, limit=30):
         )
     html.append("</table>")
     return "".join(html)
+
+
+def build_weekly_metrics(db: Session, start: date, end: date,
+                         now: datetime = None, pending_days: int = 7) -> dict:
+    """投诉周报基础统计；新增与解决分口径，周期均为 [start, end)。"""
+    now = now or datetime.now()
+    start_dt = datetime.combine(start, time.min)
+    end_dt = datetime.combine(end, time.min)
+
+    new_tickets = (
+        db.query(StudentFeedbackTicket)
+        .filter(StudentFeedbackTicket.create_time >= start_dt,
+                StudentFeedbackTicket.create_time < end_dt)
+        .order_by(StudentFeedbackTicket.id.desc())
+        .all()
+    )
+    status_counts = {status: 0 for status in ('待处理', '处理中', '已解决')}
+    for ticket in new_tickets:
+        if ticket.status in status_counts:
+            status_counts[ticket.status] += 1
+
+    resolved_during = (
+        db.query(StudentFeedbackTicket)
+        .filter(StudentFeedbackTicket.status == '已解决',
+                StudentFeedbackTicket.update_time >= start_dt,
+                StudentFeedbackTicket.update_time < end_dt)
+        .count()
+    )
+    all_pending = _count(db, status='待处理')
+
+    employees = (
+        db.query(EmployeeInfo.real_name, EmployeeInfo.dept_name)
+        .filter(EmployeeInfo.is_deleted == 0)
+        .all()
+    )
+    employees = sorted(employees, key=lambda item: len(item[0] or ''), reverse=True)
+    dept_counter = {}
+    unknown_handlings = 0
+    history_tickets = (
+        db.query(StudentFeedbackTicket)
+        .filter(StudentFeedbackTicket.process_history.isnot(None))
+        .all()
+    )
+    for ticket in history_tickets:
+        try:
+            history = json.loads(ticket.process_history or '[]')
+        except (TypeError, ValueError):
+            continue
+        if not isinstance(history, list):
+            continue
+        for item in history:
+            if not isinstance(item, dict) or item.get('status') == '待处理':
+                continue
+            try:
+                handled_at = datetime.strptime(item.get('time') or '', '%Y-%m-%d %H:%M:%S')
+            except ValueError:
+                continue
+            if not (start_dt <= handled_at < end_dt):
+                continue
+            operator = (item.get('operator') or '').strip()
+            if not operator:
+                continue
+            found = next(((name, dept) for name, dept in employees
+                          if name and name in operator), None)
+            if found:
+                dept_counter[found[1]] = dept_counter.get(found[1], 0) + 1
+            else:
+                unknown_handlings += 1
+
+    threshold = now - timedelta(days=pending_days)
+    long_pending = (
+        db.query(StudentFeedbackTicket)
+        .filter(StudentFeedbackTicket.status != '已解决',
+                StudentFeedbackTicket.create_time < threshold)
+        .order_by(StudentFeedbackTicket.create_time.asc())
+        .limit(50)
+        .all()
+    )
+
+    def ticket_item(ticket):
+        return {
+            'id': ticket.id,
+            '学生ID': ticket.student_id,
+            '内容': ticket.content,
+            '状态': ticket.status,
+            '提交时间': ticket.create_time.strftime('%Y-%m-%d %H:%M:%S') if ticket.create_time else None,
+        }
+
+    new_count = len(new_tickets)
+    resolved_in_new = status_counts['已解决']
+    return {
+        '概览': {
+            '新增投诉': new_count,
+            **status_counts,
+            '新增工单解决率': f'{resolved_in_new / new_count * 100:.1f}%' if new_count else None,
+            '期间解决工单数': resolved_during,
+            '全库待处理': all_pending,
+        },
+        '部门处理统计': [{'部门': dept, '处理次数': count}
+                       for dept, count in sorted(dept_counter.items(), key=lambda item: -item[1])],
+        '未识别处理记录数': unknown_handlings,
+        '新增投诉清单': [ticket_item(ticket) for ticket in new_tickets[:100]],
+        '长期未决清单': [{**ticket_item(ticket),
+                       '未决天数': max(0, (now - ticket.create_time).days) if ticket.create_time else None}
+                      for ticket in long_pending],
+        '口径说明': {
+            '统计范围': '新增投诉按 create_time ∈ [start, end)；状态为生成报告时的当前状态',
+            '新增工单解决率': '本期新增且当前已解决 / 本期新增，不含处理中，不混入往期工单',
+            '期间解决工单数': '当前已解决且 update_time 落在本期的工单数，可能包含往期新增',
+            '部门处理统计': '处理履历 time 落在本期的非待处理记录，按操作人匹配员工部门',
+            '长期未决清单': f'截至生成时间仍未解决且已提交超过 {pending_days} 天，最多展示 50 条',
+            '新增投诉清单': '按 ID 倒序，最多展示 100 条',
+        },
+    }
 
 
 # ==================== 生成 + 发送 ====================

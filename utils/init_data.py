@@ -26,6 +26,7 @@ SQL_DIR = Path(__file__).resolve().parent.parent / 'sqls'
 
 SQL_FILES = [
     '建库+建表+插入模拟数据.sql',
+    '客服Agent测试数据_三张表各50条.sql',
     '员工信息表+部门表.sql',
     '售后反馈工单表新增字段+插数.sql',
     '班级班主任映射表.sql',

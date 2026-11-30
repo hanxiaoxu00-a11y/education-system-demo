@@ -14,11 +14,14 @@ from datetime import date, datetime, timedelta
 from sqlalchemy.orm import Session
 
 from dao import report_dao
+from report.daily_summary import build_summary_metrics
+from report.weekly_feedback import build_weekly_metrics
 from utils.llm import ask_deepseek, ask_deepseek_json
 from utils.sendmail import send_mail_163
 
 REPORT_TYPE = '全域经营'
-REPORT_TYPE_CHOICES = ('全域经营', '心理周报')
+REPORT_TYPE_CHOICES = ('全域经营', '心理周报', '日报汇总_日', '日报汇总_周', '投诉周报')
+BASIC_REPORT_TYPES = {'日报汇总_日': '日', '日报汇总_周': '周', '投诉周报': '周'}
 
 # 提取维度枚举白名单（概要设计 6.2）；不在白名单一律落 unknown，聚合时计入"未填写"
 COUNTRY_ENUM = ('美国', '英国', '澳洲', '加拿大', '德国', '香港', '日本', '新加坡', '欧洲其他')
@@ -212,6 +215,30 @@ def _ai_insight(metrics: dict) -> str:
 
 
 # ---------------------------------------------------------------- 主流程
+
+def generate_basic_report(db: Session, body, report_type: str) -> dict:
+    """生成员工日/周汇总或投诉周报；只写报告表，不改业务表。"""
+    if report_type not in BASIC_REPORT_TYPES:
+        raise ValueError(f'不支持的基础报告类型：{report_type}')
+    start, end = body.period_start, body.period_end
+    _validate_period(start, end)
+
+    if not body.regenerate:
+        cached = report_dao.get_report(db, report_type, start, end)
+        if cached is not None:
+            return {'message': 'success', 'data': _report_response(cached, cached=True)}
+
+    if report_type in ('日报汇总_日', '日报汇总_周'):
+        metrics = build_summary_metrics(db, start, end)
+    else:
+        metrics = build_weekly_metrics(db, start, end)
+    row = report_dao.upsert_report(
+        db, report_type, BASIC_REPORT_TYPES[report_type], start, end,
+        json.dumps(metrics, ensure_ascii=False), '', body.creator_id, datetime.now(),
+    )
+    db.commit()
+    return {'message': 'success', 'data': _report_response(row, cached=False)}
+
 
 def generate_full_report(db: Session, body) -> dict:
     """生成（或返回缓存的）全域客户经营分析报告"""

@@ -23,6 +23,15 @@ class ReportGenReq(BaseModel):
         return value
 
 
+class BasicReportGenReq(BaseModel):
+    """员工日/周汇总与投诉周报生成请求（周期左闭右开）"""
+
+    period_start: date = Field(..., description='统计周期开始（含）')
+    period_end: date = Field(..., description='统计周期结束（不含）')
+    regenerate: bool = Field(False, description='同周期报告已存在时是否强制重算')
+    creator_id: Optional[int] = Field(None, description='触发人 ID（sys_user.id，系统触发展为空）')
+
+
 class ReportQueryReq(BaseModel):
     """历史报告查询请求"""
 

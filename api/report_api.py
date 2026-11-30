@@ -27,6 +27,30 @@ def 全域经营(body: bd.ReportGenReq, db=Depends(get_db)):
         _handle_error(db, exc)
 
 
+@report_router.post('/日报汇总_日', response_model=bd.ReportResp, summary='生成员工日报汇总（基础统计版）')
+def 日报汇总_日(body: bd.BasicReportGenReq, db=Depends(get_db)):
+    try:
+        return serv.generate_basic_report(db, body, '日报汇总_日')
+    except (ValueError, SQLAlchemyError) as exc:
+        _handle_error(db, exc)
+
+
+@report_router.post('/日报汇总_周', response_model=bd.ReportResp, summary='生成员工周报汇总（基础统计版）')
+def 日报汇总_周(body: bd.BasicReportGenReq, db=Depends(get_db)):
+    try:
+        return serv.generate_basic_report(db, body, '日报汇总_周')
+    except (ValueError, SQLAlchemyError) as exc:
+        _handle_error(db, exc)
+
+
+@report_router.post('/投诉周报', response_model=bd.ReportResp, summary='生成投诉处理周报（基础统计版）')
+def 投诉周报(body: bd.BasicReportGenReq, db=Depends(get_db)):
+    try:
+        return serv.generate_basic_report(db, body, '投诉周报')
+    except (ValueError, SQLAlchemyError) as exc:
+        _handle_error(db, exc)
+
+
 @report_router.post('/查询', response_model=bd.ReportResp, summary='查询历史报告（列表或按 id 取全文）')
 def 查询(body: bd.ReportQueryReq, db=Depends(get_db)):
     try:
