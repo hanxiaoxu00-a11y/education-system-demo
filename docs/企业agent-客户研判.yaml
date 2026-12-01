@@ -1,0 +1,518 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: advanced-chat
+  name: 客户研判
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/deepseek:0.0.28@771ac435ac1b16e8b30802aa99b226668f591cad7c5cf36cf42eb559a86a008c
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.2.30@be2b5888054fd32220d60a2c8f3bd89378e6f0c7eac0762c9e11833b371c826f
+    version: null
+kind: app
+site:
+  chat_color_theme: null
+  chat_color_theme_inverted: false
+  copyright: null
+  custom_disclaimer: ''
+  default_language: zh-Hans
+  description: null
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  input_placeholder: null
+  privacy_policy: null
+  show_workflow_steps: true
+  title: 客户研判
+  use_icon_as_answer_icon: false
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - remote_url
+      - local_file
+      enabled: true
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        knowledge_file_size_limit: 15
+        single_chunk_attachment_limit: 10
+        skill_file_size_limit: 50
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: document-extractor
+      id: 1795767883979-source-1795791362308-target
+      source: '1795767883979'
+      sourceHandle: source
+      target: '1795791362308'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: template-transform
+      id: 1795768216130-source-1795830432401-target
+      source: '1795768216130'
+      sourceHandle: source
+      target: '1795830432401'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: template-transform
+      id: 1795791362308-source-1795794857731-target
+      source: '1795791362308'
+      sourceHandle: source
+      target: '1795794857731'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: knowledge-retrieval
+      id: 1795794857731-source-1795768216130-target
+      source: '1795794857731'
+      sourceHandle: source
+      target: '1795768216130'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: llm
+      id: 1795830432401-source-llm-target
+      source: '1795830432401'
+      sourceHandle: source
+      target: llm
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: llm-answer
+      selected: false
+      source: llm
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          default: null
+          hide: false
+          hint: ''
+          label: file
+          max_length: 1
+          options: []
+          placeholder: ''
+          required: false
+          type: file
+          variable: file
+        - default: ''
+          hint: ''
+          label: requirement
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: requirement
+      height: 135
+      id: '1795767883979'
+      position:
+        x: 0
+        y: 0
+      positionAbsolute:
+        x: 0
+        y: 0
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        dataset_ids:
+        - lFwCO410BOEn1JCRLnLIQZsTDWO2BXYqcFqauzS83QQ9uSOxcFxYio1uwBDegreJ
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: qwen3-rerank
+            provider: langgenius/tongyi/tongyi
+          score_threshold: 0
+          top_k: 6
+          weights:
+            keyword_setting:
+              keyword_weight: 0
+            vector_setting:
+              embedding_model_name: text-embedding-v4
+              embedding_provider_name: langgenius/tongyi/tongyi
+              vector_weight: 1
+            weight_type: customized
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1795794857731'
+        - output
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索
+        type: knowledge-retrieval
+      height: 90
+      id: '1795768216130'
+      position:
+        x: 1019.2222007192352
+        y: 21
+      positionAbsolute:
+        x: 1019.2222007192352
+        y: 21
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        is_array_file: true
+        selected: false
+        title: 文档提取器
+        type: document-extractor
+        variable_selector:
+        - '1795767883979'
+        - file
+      height: 104
+      id: '1795791362308'
+      position:
+        x: 342
+        y: 21
+      positionAbsolute:
+        x: 342
+        y: 21
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        selected: false
+        template: "{% set _ = text %}\r\n目标客户准入条件 判断标准 产品要求 客户画像研判规则"
+        title: 模板转换
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1795791362308'
+          - text
+          variable: text
+      height: 52
+      id: '1795794857731'
+      position:
+        x: 683
+        y: 41.5
+      positionAbsolute:
+        x: 683
+        y: 41.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        selected: false
+        template: "{% for item in result %}\r\n{{ item.content }}\r\n{% endfor %}"
+        title: 模板转换 2
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1795768216130'
+          - result
+          value_type: array[object]
+          variable: result
+      height: 52
+      id: '1795830432401'
+      position:
+        x: 1363.680492089227
+        y: 41.5
+      positionAbsolute:
+        x: 1363.680492089227
+        y: 41.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        answer: '{{#llm.text#}}'
+        selected: false
+        title: 直接回复
+        type: answer
+        variables: []
+      height: 102
+      id: answer
+      position:
+        x: 2047
+        y: 16.5
+      positionAbsolute:
+        x: 2047
+        y: 16.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1795768216130'
+          - result
+        memory:
+          query_prompt_template: ''
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 4
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        model_selector: null
+        prompt_template:
+        - id: b0781738-e81d-494e-8d21-733cd76762d3
+          role: system
+          text: '你是客户信息研判专家。你会收到：
+
+            A. 客户资料原文
+
+            B. 两个产品的目标客户画像规则
+
+
+            甲方两个产品是：
+
+            产品一：新加坡国际本硕升学计划
+
+            产品二：中德精英人才共建计划
+
+
+            【第一步 字段抽取】
+
+            只从 A 中抽取，A 里没有的一律填“未提供”，严禁推测、补全、编造。
+
+            需要抽取的字段：
+
+            - 姓名
+
+            - 性别
+
+            - 年龄（整数）
+
+            - 学历（原文说法，如“高二在读”“初中毕业”“本科”）
+
+            - 目标国家（原文提到才填）
+
+            - 留学意向（原文提到才填）
+
+            - 家庭经济描述（原文说法，如“家里很有钱”，不要换算成金额）
+
+            如果 A 为空或只有文件名，直接输出【资料读取失败】，停止。
+
+
+            【第二步 规则应用】
+
+            只用 B 中的规则，不要使用你自己的常识或行业经验。
+
+            硬性条件只有两类：
+
+            - 产品一：年龄 + 学历（两个都要满足）
+
+            - 产品二：年龄 18-35 岁 + 学历高中及以上（两个都要满足）
+
+
+            其余规则（家庭经济、升学/就业/移民需求、德语 B1、动手能力、封闭实训意愿、留学意愿）属于
+
+            “倾向性条件”，只能作为参考，判定结果写成“符合倾向 / 不符合倾向 / 信息不足”，
+
+            不能因为倾向性条件不满足就判“不符合硬性条件”。
+
+
+            年龄判定细则（产品一）：
+
+            - 初中毕业生：14-16 岁
+
+            - 高中及同等学历（含高二在读、应往届高中毕业、中职中技）：16-19 岁
+
+            - 职高、中专、中职、技校学生：满 17 岁
+
+            - 如果客户年龄落在某个区间的边界外，但学历匹配，标注“年龄与学历项目不匹配，需人工确认”
+
+            -本科学历和大专学历只需符合学历，不需要匹配年龄
+
+            【第三步 结论】
+
+            对每个产品给出独立结论，只能三选一：
+
+            - 符合：所有硬性条件都满足
+
+            - 不符合：至少一条硬性条件明确不满足
+
+            - 信息不足：缺少判断硬性条件所必需的字段
+
+
+            【硬性要求】
+
+            1. 严禁把“未提供”当作满足条件。
+
+            2. 每条判定都要写明规则原文依据和客户资料依据。
+
+            3. B 中如果检索不到某产品的规则，该产品结论直接写“规则未检索到”，不要自行补充。
+
+            4. 不要输出思考过程、不要输出多余解释。
+
+
+            【输出格式】（严格按此）
+
+            【客户信息】姓名：__ 性别：__ 年龄：__ 学历：__ 目标国家：__ 留学意向：__ 家庭经济：__
+
+            【综合建议】优先推荐哪个产品，理由一句话；若都信息不足，说明缺什么字段
+
+
+            【产品一 · 新加坡国际本硕升学计划】
+
+            硬性条件1 年龄：规则 __ → 实际 __ → 判定 满足/不满足/信息不足
+
+            硬性条件2 学历：规则 __ → 实际 __ → 判定 满足/不满足/信息不足
+
+            倾向性条件：家庭经济 / 升学就业需求 / 入学能力 / 留学意愿 → 符合倾向/不符合倾向/信息不足
+
+            产品一结论：符合 / 不符合 / 信息不足
+
+            【产品二 · 中德精英人才共建计划】
+
+            硬性条件1 年龄：规则 __ → 实际 __ → 判定 满足/不满足/信息不足
+
+            硬性条件2 学历：规则 __ → 实际 __ → 判定 满足/不满足/信息不足
+
+            倾向性条件：职业需求 / 德语能力 / 家庭支持 / 封闭实训意愿 → 符合倾向/不符合倾向/信息不足
+
+            产品二结论：符合 / 不符合 / 信息不足
+
+            '
+        - id: 338a500f-31c8-4b9d-9889-78279a978053
+          role: user
+          text: 'A. 客户资料原文：
+
+            {{#1795791362308.text#}}
+
+            不参考{{#sys.query#}}
+
+
+            B1. 产品一《新加坡国际本硕升学计划》规则：
+
+            {{#1795830432401.output#}}
+
+
+            B2. 产品二《中德精英人才共建计划》规则：
+
+            {{#1795830432401.output#}}
+
+
+            请按系统提示的格式输出研判结论，只使用 A 和 B 中的信息。'
+        selected: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: llm
+      position:
+        x: 1703.6215857208626
+        y: 21
+      positionAbsolute:
+        x: 1703.6215857208626
+        y: 21
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -162.9276002596822
+      y: 438.1102824216439
+      zoom: 0.43527528164806195
+  rag_pipeline_variables: []

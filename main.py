@@ -1,5 +1,10 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pathlib import Path
+
+STATIC_DIR = Path(__file__).resolve().parent / 'static'
 from fastapi.openapi.utils import get_openapi          # 新增（Dify 端点用）
 
 # ============ 同事的模块 ============
@@ -49,9 +54,13 @@ app.include_router(api_student_feedback_hxx.router)
 app.include_router(api_daily_report_hxx.router)
 
 
-@app.get("/")
+@app.get("/", include_in_schema=False)
 def root():
-    return {"message": "服务已启动", "docs": "/docs"}
+    """平台首页：移动端优先的轻量前端（智能报告中心 + 三大助手预留入口）"""
+    return FileResponse(STATIC_DIR / 'index.html')
+
+
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
 # ============ 专门给 Dify 用的 Schema 端点（同事的） ============
@@ -65,8 +74,7 @@ async def dify_openapi():
         openapi_version="3.0.2",
     )
 
-
-# 启动时检查库/表/测试数据（同事的）
+# 启动时检查库/表/测试数据, 缺失则自动创建, 已存在则不做任何操作
 init_database()
 
 

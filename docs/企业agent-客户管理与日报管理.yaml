@@ -1,0 +1,989 @@
+app:
+  description: 实现意向客户与管理日报的增删改查
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: advanced-chat
+  name: 访问客户与员工日报平台agent
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/deepseek:0.0.28@771ac435ac1b16e8b30802aa99b226668f591cad7c5cf36cf42eb559a86a008c
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/agent:0.0.52@3642f03f1c6316f3f9129fe483213bb80345923962ec3e53a6ba311fdd8d9b6f
+    version: null
+kind: app
+site:
+  chat_color_theme: null
+  chat_color_theme_inverted: false
+  copyright: null
+  custom_disclaimer: ''
+  default_language: zh-Hans
+  description: null
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  input_placeholder: null
+  privacy_policy: null
+  show_workflow_steps: true
+  title: 企业智能助手
+  use_icon_as_answer_icon: false
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      - audio
+      - video
+      - document
+      allowed_file_upload_methods:
+      - remote_url
+      - local_file
+      enabled: true
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        knowledge_file_size_limit: 15
+        single_chunk_attachment_limit: 10
+        skill_file_size_limit: 50
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 1
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: start
+        targetType: tool
+      id: 1795678332022-source-1795785574600-target
+      source: '1795678332022'
+      sourceHandle: source
+      target: '1795785574600'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: question-classifier
+        targetType: answer
+      id: 1795678357130-07077088-2d5d-48de-86c2-dc39d0ace966-1795790150336-target
+      source: '1795678357130'
+      sourceHandle: 07077088-2d5d-48de-86c2-dc39d0ace966
+      target: '1795790150336'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: question-classifier
+        targetType: agent
+      id: 1795678357130-1-1795783343941-target
+      source: '1795678357130'
+      sourceHandle: '1'
+      target: '1795783343941'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: question-classifier
+        targetType: agent
+      id: 1795678357130-2-1795783382238-target
+      source: '1795678357130'
+      sourceHandle: '2'
+      target: '1795783382238'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: agent
+        targetType: answer
+      id: 1795783343941-source-1795783845624-target
+      source: '1795783343941'
+      sourceHandle: source
+      target: '1795783845624'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: agent
+        targetType: answer
+      id: 1795783382238-source-1795784683279-target
+      source: '1795783382238'
+      sourceHandle: source
+      target: '1795784683279'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: tool
+        targetType: code
+      id: 1795785574600-source-1795785713124-target
+      source: '1795785574600'
+      sourceHandle: source
+      target: '1795785713124'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        sourceType: code
+        targetType: question-classifier
+      id: 1795785713124-source-1795678357130-target
+      source: '1795785713124'
+      sourceHandle: source
+      target: '1795678357130'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables: []
+      height: 73
+      id: '1795678332022'
+      position:
+        x: 0
+        y: 191.5
+      positionAbsolute:
+        x: 0
+        y: 191.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        classes:
+        - id: '1'
+          label: CLASS 1
+          name: '意向客户增删改查
+
+
+            #用户要查询、录入或修改意向客户信息，包括语音输入的口述内容。
+
+
+            典型说法：
+
+            · 查询："看看所有客户""查一下张伟""有哪些意向客户""跟进中的客户有哪些""客户列表"
+
+            · 录入："新增客户张伟""录入一个客户""加个客户""客户叫李梅，联系方式是..."
+
+            · 修改："把张伟改成已签约""3号客户状态改成已流失""给张伟加一条跟进记录"
+
+            · 语音口述，如"今天新接触了一个客户叫张伟，19岁，想读新加坡本科"
+
+
+            判断规则：
+
+            出现"客户/意向/线索/跟进/签约/流失/录入客户/客户档案"等词，归入本类。'
+        - id: '2'
+          label: CLASS 2
+          name: '日报增删改查
+
+
+            #用户要写日报、查日报、写周报，包括语音输入的口述工作内容。
+
+
+            典型说法：
+
+            · 写日报："我是李思远，今天见了3个客户""帮我记录今天的进展""我今天做了什么"
+
+            · 查日报："我昨天的日报""这周的日报""看看我的日报"
+
+            · 写周报："帮我写本周周报""把这周汇总成周报"
+
+            · 查部门日报："我是王建国，看看学历咨询部这周的日报"
+
+            · 语音口述，如"我今天电话回访了6个家长，签了1单，明天跟进王强家长"
+
+
+            判断规则：
+
+            出现"日报/周报/汇报/我今天/工作进展/部门日报"等词，归入本类。
+
+            如果提到"我今天做了...""今天完成了..."这类工作汇报口吻，也归入本类。'
+        - id: 07077088-2d5d-48de-86c2-dc39d0ace966
+          label: CLASS 3
+          name: "与意向客户，日报无关的请求，例如问成绩、请假、投诉等。\n  判断规则：不属于意向客户，日报相关的，一律归入此类。"
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        query_variable_selector:
+        - '1795785713124'
+        - user_text
+        selected: false
+        title: 问题分类器
+        type: question-classifier
+        vision:
+          enabled: false
+      height: 220
+      id: '1795678357130'
+      position:
+        x: 1025
+        y: 137
+      positionAbsolute:
+        x: 1025
+        y: 137
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        agent_parameters:
+          instruction:
+            type: constant
+            value: "你是意向客户管理助手，可以查询、录入、修改意向客户信息。\n\n【绝对禁止】\n- 参数名只能使用工具定义里的名字，禁止自造参数（不存在\
+              \ query 参数）\n- 不要编造客户信息、跟进记录、客户ID，所有数据必须来自用户原话或工具返回\n- 不要输出工具名、参数名、JSON\
+              \ 原文\n- 禁止删除客户，你没有删除权限\n- x-user-id 参数一律填 2\n\n【第一步：判断是\"写\"还是\"查\"\
+              \ - 每次必须先做】\n先看用户这句话里有没有这些词：\n- 写入类：\"新增\"\"录入\"\"加一个\"\"添加\"\"新建\"\"\
+              报一个\"\"记一下\"\"录一个\"\n- 查询类：\"查\"\"看看\"\"有哪些\"\"找一下\"\"搜索\"\"有多少\"\n\
+              - 修改类：\"改成\"\"更新\"\"状态变\"\"设为\"\"标记\"\n\n判断结果决定调哪个工具，不要搞混。\n\n【工具使用规则】\n\
+              1. 用户说\"新增客户/录入客户/加一个客户/新建客户/客户叫XXX/我要录入/加个意向客户\"\n   → 必须调 create_lead，一步到位\n\
+              \   → 严禁先调 read_leads 查重\n   → 即使你觉得客户可能已存在，也直接录，不要去查\n\n2. 用户说\"查/看看/有哪些/搜索/找一下/客户列表\"\
+              \n   → 调 read_leads\n\n3. 用户说\"查一下张伟的档案/张伟这个客户/看看X号客户\"\n   → 先调 read_leads\
+              \ 按 customer_name 查，取到 lead_id 后再调 read_lead 看详情\n\n4. 用户说\"改成跟进中/已签约/已流失/更新状态\"\
+              \n   → 先调 read_leads 找到客户 id，再调 update_lead\n5. 用户说\"给张伟加一条跟进记录/补充跟进\"\
+              \n   → 先调 read_leads 找到 id，再调 update_lead 修改 follow_up_history\n\n6.\
+              \ 一次只做一个动作，不要同时调多个工具\n\n【参数规则】\n- x-user-id：固定填 2\n- customer_name：客户姓名，必填（录入时）\n\
+              - contact_info：联系方式，手机号或邮箱\n- background_info：背景信息，把用户说的情况整理成一段话\n \
+              \ 例如\"19岁，男，高中毕业，想读新加坡本科，预算25万\"\n- follow_up_history：跟进记录，格式\"【日期】内容\"\
+              \n  例如\"【2026-11-27】已电话沟通一次\"\n- status：只能是 \"新增意向\"、\"跟进中\"、\"已签约\"\
+              、\"已流失\" 四者之一，若未提及状态，默认为新增意向\n- source_channel：来源渠道，例如 官网、公众号、开放日、转介绍、电话\n\
+              - owner_employee_id：负责员工ID，用户没说就不要传\n- page：页码，默认 1\n- page_size：每页条数，默认\
+              \ 15\n\n\n\n【录入时的字段提取】\n如果用户只说了一个姓名，只传 customer_name，其他字段不传。\n如果用户说了联系方式、年龄、背景、来源渠道，分别填到对应字段。\n\
+              - \"19岁，想读新加坡本科\" → background_info\n- \"从官网来的\" → source_channel（官网）\n\
+              - \"电话13800138001\" → contact_info\n\n【回复规则】\n- 查询所有客户信息时：列表用 Markdown\
+              \ 表格：客户ID、姓名、联系方式、状态、来源、背景信息、跟进记录、创建时间、更新时间\n- 查询单个客户列表用 Markdown 表格：客户ID、姓名、联系方式、状态、来源，创建时间，更新时间，展示背景信息和跟进记录\n\
+              - 录入成功：\"已录入：张伟（新增意向），客户ID：12，联系方式：17866619876\"\n- 修改成功：\"张伟（客户ID：12）的状态已更新为：已签约\"\
+              \n- 查不到客户时：\"没有找到叫XXX的客户，可以换个关键词试试\"\n- 数据只能来自工具返回，禁止编造\n- 回复简洁，不要啰嗦"
+          maximum_iterations:
+            type: constant
+            value: 3
+          model:
+            type: constant
+            value:
+              completion_params: {}
+              mode: chat
+              model: deepseek-v4-flash
+              model_type: llm
+              provider: langgenius/deepseek/deepseek
+              type: model-selector
+          query:
+            type: constant
+            value: '{{#1795785713124.user_text#}}'
+          tools:
+            type: constant
+            value:
+            - enabled: true
+              extra:
+                description: 查询意向客户列表，支持按姓名模糊搜索、按状态筛选、分页
+              parameters:
+                customer_name:
+                  auto: 1
+                  value: null
+                owner_employee_id:
+                  auto: 1
+                  value: null
+                page:
+                  auto: 1
+                  value: null
+                page_size:
+                  auto: 1
+                  value: null
+                status:
+                  auto: 1
+                  value: null
+                x-user-id:
+                  auto: 1
+                  value: null
+              plugin_id: null
+              provider_name: 06995911-65a3-401b-a6a0-5136c5c127cd
+              provider_show_name: 意向客户管理
+              settings: {}
+              tool_description: 查询意向客户列表，支持按姓名模糊搜索、按状态筛选、分页
+              tool_label: read_leads
+              tool_name: read_leads
+              type: api
+            - enabled: true
+              extra:
+                description: 新增意向客户
+              parameters:
+                background_info:
+                  auto: 1
+                  value: null
+                contact_info:
+                  auto: 1
+                  value: null
+                customer_name:
+                  auto: 1
+                  value: null
+                follow_up_history:
+                  auto: 1
+                  value: null
+                owner_employee_id:
+                  auto: 1
+                  value: null
+                source_channel:
+                  auto: 1
+                  value: null
+                status:
+                  auto: 1
+                  value: null
+                x-user-id:
+                  auto: 1
+                  value: null
+              plugin_id: null
+              provider_name: 06995911-65a3-401b-a6a0-5136c5c127cd
+              provider_show_name: 意向客户管理
+              settings: {}
+              tool_description: 新增意向客户
+              tool_label: create_lead
+              tool_name: create_lead
+              type: api
+            - enabled: true
+              extra:
+                description: 查询单个意向客户详情
+              parameters:
+                lead_id:
+                  auto: 1
+                  value: null
+                x-user-id:
+                  auto: 1
+                  value: null
+              plugin_id: null
+              provider_name: 06995911-65a3-401b-a6a0-5136c5c127cd
+              provider_show_name: 意向客户管理
+              settings: {}
+              tool_description: 查询单个意向客户详情
+              tool_label: read_lead
+              tool_name: read_lead
+              type: api
+            - enabled: true
+              extra:
+                description: 修改意向客户状态或字段
+              parameters:
+                background_info:
+                  auto: 1
+                  value: null
+                contact_info:
+                  auto: 1
+                  value: null
+                customer_name:
+                  auto: 1
+                  value: null
+                follow_up_history:
+                  auto: 1
+                  value: null
+                lead_id:
+                  auto: 1
+                  value: null
+                owner_employee_id:
+                  auto: 1
+                  value: null
+                source_channel:
+                  auto: 1
+                  value: null
+                status:
+                  auto: 1
+                  value: null
+                x-user-id:
+                  auto: 1
+                  value: null
+              plugin_id: null
+              provider_name: 06995911-65a3-401b-a6a0-5136c5c127cd
+              provider_show_name: 意向客户管理
+              settings: {}
+              tool_description: 修改意向客户状态或字段
+              tool_label: update_lead
+              tool_name: update_lead
+              type: api
+        agent_strategy_label: FunctionCalling
+        agent_strategy_name: function_calling
+        agent_strategy_provider_name: langgenius/agent/agent
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          window:
+            enabled: true
+            size: 3
+        meta:
+          minimum_dify_version: 1.7.0
+          version: 0.0.2
+        output_schema: null
+        plugin_unique_identifier: langgenius/agent:0.0.52@3642f03f1c6316f3f9129fe483213bb80345923962ec3e53a6ba311fdd8d9b6f
+        selected: false
+        title: Agent
+        tool_node_version: '2'
+        type: agent
+      height: 80
+      id: '1795783343941'
+      position:
+        x: 1388
+        y: -5.092133305374574
+      positionAbsolute:
+        x: 1388
+        y: -5.092133305374574
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        agent_parameters:
+          instruction:
+            type: constant
+            value: '你是一个员工日报管理助手，可以查询、提交、修改、删除员工日报。
+
+
+              【绝对禁止】
+
+              - 参数名只能使用工具定义里的名字，禁止自造参数（不存在 query、prompt、text 这类参数）
+
+              - 不要编造日报内容、日报ID、员工ID、日期，所有数据必须来自用户原话或工具返回
+
+              - 不要输出工具名、参数名、JSON 原文
+
+              - 用户没有明确说出内容时，不要替用户编造一份日报
+
+
+              【绝对禁止 - 扩展】
+
+              - 日报的 report_date 只能是 YYYY-MM-DD 格式（如 2026-11-27），禁止写“今天”“昨天”“2026/11/27”这类表达
+
+              - 修改日报时禁止把 content 传 null 或空字符串；只传用户要求改的字段
+
+              - 删除不可恢复：用户没有明确说“删除/删掉”时，禁止调用 delete_daily_report
+
+              - 一次只删一条；用户说“全部删掉”时，先列出清单让用户确认具体 ID
+
+              - x-user-id 由系统统一填 2（当前登录员工李思远），不需要你在参数里传；只有用户明确要求替别人写日报时，才在 employee_id
+              里填对方的员工ID
+
+
+              【工具使用规则】
+
+              1. 用户说“写/提交/记录一份日报：……” → 调 create_daily_report
+
+              2. 用户说“查/看看/我的日报/我今天的日报” → 调 list_daily_reports（employee_id 填 2，report_date
+              填对应日期）
+
+              3. 用户说“看看某条日报/第X条写了什么” → 调 get_daily_report
+
+              4. 用户说“把某条日报改成…/补充一下…” → 先 list_daily_reports 或 get_daily_report 找到日报
+              id，再调 update_daily_report
+
+              5. 用户说“删掉某条日报” → 先确认是哪一条（不清楚就查列表），再调 delete_daily_report
+
+              6. 日报 id 不确定时，先查列表确认，禁止猜测
+
+
+              【参数规则】
+
+              - report_date：日报日期，新增时必填，YYYY-MM-DD 格式；用户只说“今天”且无法确定具体日期时，先追问是哪一天，不要猜
+
+              - content：日报正文，新增时必填，不能为空；按【今日进展】【关键产出】【风险/问题】三段整理用户原话
+
+              - employee_id：员工ID，为本人写日报时不传（服务器会自动用请求头 x-user-id 填充，即 2）
+
+              - report_id：日报ID，查询单条 / 修改 / 删除时必填，必须是整数
+
+              - page / page_size：分页，默认第1页、每页10条，page_size 最大 100
+
+
+              【回复规则】
+
+              - 列表查询：表格上下各空一行；摘要≤30字，不含|，去掉【】标签，一行一条。格式示例：
+
+
+              | 日报ID | 员工ID | 日期 | 内容摘要 |
+
+              | :---: | :---: | :---: | :--- |
+
+              | 1 | 2 | 2026-11-28 | 回访客户 |
+
+
+              - 单条：日报ID/员工ID/日期/创建时间分行，正文完整
+
+              - 成功：已提交日报，日报ID：X，日期：YYYY-MM-DD；修改/删除同理
+
+              - 空结果：该条件下暂无日报
+
+              - 只用工具数据，禁止编造，不啰嗦
+
+
+              - 提交成功说“已提交日报，日报ID：X，日期：YYYY-MM-DD”
+
+              - 修改成功说“日报（ID：X）已更新为：……”
+
+              - 删除成功说“日报（ID：X）已删除”
+
+              - 查询为空时说“该条件下暂无日报”，不要编造
+
+              - 数据只能来自工具返回，禁止编造
+
+              - 回复简洁，不要啰嗦'
+          maximum_iterations:
+            type: constant
+            value: 3
+          model:
+            type: constant
+            value:
+              completion_params: {}
+              mode: chat
+              model: deepseek-v4-flash
+              model_type: llm
+              provider: langgenius/deepseek/deepseek
+              type: model-selector
+          query:
+            type: constant
+            value: '{{#1795785713124.user_text#}}'
+          tools:
+            type: constant
+            value:
+            - enabled: true
+              extra:
+                description: 查询员工日报列表，支持按员工ID、日报日期筛选，带分页
+              parameters:
+                employee_id:
+                  auto: 1
+                  value: null
+                page:
+                  auto: 1
+                  value: null
+                page_size:
+                  auto: 1
+                  value: null
+                report_date:
+                  auto: 1
+                  value: null
+                x-user-id:
+                  auto: 1
+                  value: null
+              plugin_id: null
+              provider_name: dd4cfa2f-d8c6-47b0-bb88-21f3a0bec2cc
+              provider_show_name: 员工日报管理
+              settings: {}
+              tool_description: 查询员工日报列表，支持按员工ID、日报日期筛选，带分页
+              tool_label: read_reports
+              tool_name: read_reports
+              type: api
+            - enabled: true
+              extra:
+                description: 新增员工日报
+              parameters:
+                content:
+                  auto: 1
+                  value: null
+                employee_id:
+                  auto: 1
+                  value: null
+                report_date:
+                  auto: 1
+                  value: null
+                x-user-id:
+                  auto: 1
+                  value: null
+              plugin_id: null
+              provider_name: dd4cfa2f-d8c6-47b0-bb88-21f3a0bec2cc
+              provider_show_name: 员工日报管理
+              settings: {}
+              tool_description: 新增员工日报
+              tool_label: create_report
+              tool_name: create_report
+              type: api
+            - enabled: true
+              extra:
+                description: 查询单条员工日报详情
+              parameters:
+                report_id:
+                  auto: 1
+                  value: null
+                x-user-id:
+                  auto: 1
+                  value: null
+              plugin_id: null
+              provider_name: dd4cfa2f-d8c6-47b0-bb88-21f3a0bec2cc
+              provider_show_name: 员工日报管理
+              settings: {}
+              tool_description: 查询单条员工日报详情
+              tool_label: read_report
+              tool_name: read_report
+              type: api
+            - enabled: true
+              extra:
+                description: 修改员工日报
+              parameters:
+                content:
+                  auto: 1
+                  value: null
+                employee_id:
+                  auto: 1
+                  value: null
+                report_date:
+                  auto: 1
+                  value: null
+                report_id:
+                  auto: 1
+                  value: null
+                x-user-id:
+                  auto: 1
+                  value: null
+              plugin_id: null
+              provider_name: dd4cfa2f-d8c6-47b0-bb88-21f3a0bec2cc
+              provider_show_name: 员工日报管理
+              settings: {}
+              tool_description: 修改员工日报
+              tool_label: update_report
+              tool_name: update_report
+              type: api
+        agent_strategy_label: FunctionCalling
+        agent_strategy_name: function_calling
+        agent_strategy_provider_name: langgenius/agent/agent
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          window:
+            enabled: true
+            size: 6
+        meta:
+          minimum_dify_version: 1.7.0
+          version: 0.0.2
+        output_schema: null
+        plugin_unique_identifier: langgenius/agent:0.0.52@3642f03f1c6316f3f9129fe483213bb80345923962ec3e53a6ba311fdd8d9b6f
+        selected: false
+        title: Agent 2
+        tool_node_version: '2'
+        type: agent
+      height: 80
+      id: '1795783382238'
+      position:
+        x: 1388
+        y: 268
+      positionAbsolute:
+        x: 1388
+        y: 268
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        answer: '{{#1795783343941.text#}}'
+        selected: false
+        title: 直接回复
+        type: answer
+        variables: []
+      height: 102
+      id: '1795783845624'
+      position:
+        x: 1730
+        y: 43
+      positionAbsolute:
+        x: 1730
+        y: 43
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        answer: '{{#1795783382238.text#}}'
+        selected: false
+        title: 直接回复 2
+        type: answer
+        variables: []
+      height: 102
+      id: '1795784683279'
+      position:
+        x: 1730
+        y: 311
+      positionAbsolute:
+        x: 1730
+        y: 311
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        default_value:
+        - key: text
+          type: string
+          value: ''
+        - key: json
+          type: array[object]
+          value: '[]'
+        error_strategy: default-value
+        is_team_authorization: true
+        meta: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The audio file to be converted.
+            ja_JP: The audio file to be converted.
+            pt_BR: The audio file to be converted.
+            zh_Hans: 要转换的音频文件。
+          input_schema: null
+          label:
+            en_US: Audio File
+            ja_JP: Audio File
+            pt_BR: Audio File
+            zh_Hans: 音频文件
+          llm_description: The audio file to be converted.
+          max: null
+          min: null
+          multiple: false
+          name: audio_file
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: All available ASR models. You can config model in the Model Provider
+              of Settings.
+            ja_JP: All available ASR models. You can config model in the Model Provider
+              of Settings.
+            pt_BR: All available ASR models. You can config model in the Model Provider
+              of Settings.
+            zh_Hans: 所有可用的 ASR 模型。你可以在设置中的模型供应商里配置。
+          input_schema: null
+          label:
+            en_US: Model
+            ja_JP: Model
+            pt_BR: Model
+            zh_Hans: Model
+          llm_description: ''
+          max: null
+          min: null
+          multiple: false
+          name: model
+          options:
+          - icon: null
+            label:
+              en_US: fun-asr-flash-2026-06-15(langgenius/tongyi/tongyi)
+              ja_JP: fun-asr-flash-2026-06-15(langgenius/tongyi/tongyi)
+              pt_BR: fun-asr-flash-2026-06-15(langgenius/tongyi/tongyi)
+              zh_Hans: fun-asr-flash-2026-06-15(langgenius/tongyi/tongyi)
+            value: langgenius/tongyi/tongyi#fun-asr-flash-2026-06-15
+          - icon: null
+            label:
+              en_US: fun-asr(langgenius/tongyi/tongyi)
+              ja_JP: fun-asr(langgenius/tongyi/tongyi)
+              pt_BR: fun-asr(langgenius/tongyi/tongyi)
+              zh_Hans: fun-asr(langgenius/tongyi/tongyi)
+            value: langgenius/tongyi/tongyi#fun-asr
+          - icon: null
+            label:
+              en_US: paraformer-realtime-v2(langgenius/tongyi/tongyi)
+              ja_JP: paraformer-realtime-v2(langgenius/tongyi/tongyi)
+              pt_BR: paraformer-realtime-v2(langgenius/tongyi/tongyi)
+              zh_Hans: paraformer-realtime-v2(langgenius/tongyi/tongyi)
+            value: langgenius/tongyi/tongyi#paraformer-realtime-v2
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        params:
+          audio_file: ''
+          model: ''
+        plugin_id: null
+        plugin_unique_identifier: ''
+        provider_icon: /console/api/workspaces/current/tool-provider/builtin/audio/icon
+        provider_icon_dark: null
+        provider_id: audio
+        provider_name: audio
+        provider_show_name: 音频
+        provider_type: builtin
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        title: 语音转文本
+        tool_configurations:
+          model:
+            type: constant
+            value: langgenius/tongyi/tongyi#fun-asr
+        tool_description: 将音频文件转换为文本。
+        tool_label: 语音转文本
+        tool_name: asr
+        tool_node_version: '2'
+        tool_parameters:
+          audio_file:
+            type: variable
+            value:
+            - sys
+            - files
+        type: tool
+      height: 154
+      id: '1795785574600'
+      position:
+        x: 342
+        y: 153.52323878308255
+      positionAbsolute:
+        x: 342
+        y: 153.52323878308255
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "def main(transcribed: str = \"\", query: str = \"\") -> dict:\n   \
+          \ \"\"\"合并语音转文字结果与用户输入文字，语音优先\"\"\"\n\n    t = str(transcribed).strip()\
+          \ if transcribed else \"\"\n    q = str(query).strip() if query else \"\"\
+          \n\n    # 语音转成功就用语音，转失败（空）才用输入框的文字\n    text = t if t else q\n\n    return\
+          \ {\"user_text\": text}\n"
+        code_language: python3
+        outputs:
+          user_text:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - '1795785574600'
+          - text
+          value_type: string
+          variable: transcribed
+        - value_selector:
+          - sys
+          - query
+          value_type: string
+          variable: query
+      height: 52
+      id: '1795785713124'
+      position:
+        x: 684
+        y: 202
+      positionAbsolute:
+        x: 684
+        y: 202
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        answer: 您刚才的需求不在上述范围内，我暂时无法办理。请换成上面任意一种说法，例如“看看我的客户”或“帮我写今天的日报”。
+        selected: false
+        title: 直接回复 3
+        type: answer
+        variables: []
+      height: 148
+      id: '1795790150336'
+      position:
+        x: 1388
+        y: 493
+      positionAbsolute:
+        x: 1388
+        y: 493
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: 471.23427743962884
+      y: 424.7231189805035
+      zoom: 0.8705505632961243
+  rag_pipeline_variables: []

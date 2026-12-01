@@ -14,15 +14,17 @@ WEEKDAY_CN = ["一", "二", "三", "四", "五", "六", "日"]
 
 # ==================== 数据获取 ====================
 
-def _get_reports(db: Session, start: date, end: date):
-    """取日期范围内的日报，附带员工姓名/部门/岗位"""
+def _get_reports(db: Session, start: date, end: date, end_inclusive: bool = True):
+    """取日期范围内的日报；邮件旧流程默认闭区间，页面报告使用左闭右开"""
+    end_condition = (EmployeeDailyReport.report_date <= end if end_inclusive
+                     else EmployeeDailyReport.report_date < end)
     return (
         db.query(EmployeeDailyReport, EmployeeInfo)
         .select_from(EmployeeDailyReport)
         .join(EmployeeInfo, EmployeeInfo.user_id == EmployeeDailyReport.employee_id)
         .filter(
             EmployeeDailyReport.report_date >= start,
-            EmployeeDailyReport.report_date <= end,
+            end_condition,
             EmployeeInfo.is_deleted == 0,
         )
         .order_by(EmployeeDailyReport.report_date.desc(), EmployeeInfo.dept_name)
@@ -50,6 +52,64 @@ def _get_leaders(db: Session):
         .all()
     )
     return [e for e in rows if any(k in (e.job_title or "") for k in LEADER_KEYWORDS)]
+
+
+def build_summary_metrics(db: Session, start: date, end: date) -> dict:
+    """员工日/周汇总结构化指标，周期为 [start, end)。"""
+    rows = _get_reports(db, start, end, end_inclusive=False)
+    teams = _get_all_teams(db)
+    report_map = {}
+    for report, _ in rows:
+        report_map.setdefault(report.employee_id, []).append(report)
+
+    department_stats = []
+    missing = []
+    total_expected = total_submitted = 0
+    for dept, members in sorted(teams.items()):
+        submitted_members = [m for m in members if m.user_id in report_map]
+        report_count = sum(len(report_map[m.user_id]) for m in submitted_members)
+        expected = len(members)
+        submitted = len(submitted_members)
+        total_expected += expected
+        total_submitted += submitted
+        department_stats.append({
+            '部门': dept,
+            '应提交人数': expected,
+            '提交人数': submitted,
+            '覆盖率': f'{submitted / expected * 100:.1f}%' if expected else None,
+            '日报条数': report_count,
+        })
+        for member in members:
+            if member.user_id not in report_map:
+                missing.append({'员工ID': member.user_id, '姓名': member.real_name,
+                                '部门': dept, '岗位': member.job_title})
+
+    details = [{
+        'id': report.id,
+        '员工ID': report.employee_id,
+        '姓名': employee.real_name,
+        '部门': employee.dept_name,
+        '岗位': employee.job_title,
+        '日期': str(report.report_date),
+        '内容': report.content or '',
+    } for report, employee in rows]
+
+    return {
+        '汇总': {
+            '应提交人数': total_expected,
+            '提交人数': total_submitted,
+            '覆盖率': f'{total_submitted / total_expected * 100:.1f}%' if total_expected else None,
+            '日报条数': len(rows),
+        },
+        '部门统计': department_stats,
+        '未提交名单': missing,
+        '日报明细': details,
+        '口径说明': {
+            '统计范围': '仅统计未删除且有系统账号的员工，日报日期 ∈ [start, end)',
+            '提交人数/覆盖率': '周期内至少提交一篇日报的人数及其占应提交人数的比例；周报不是每日提交率',
+            '未提交名单': '整个统计周期内没有任何日报的员工',
+        },
+    }
 
 
 # ==================== 渲染 ====================

@@ -10,7 +10,8 @@ from db_manager import Base
 
 
 class CourseProject(Base):
-    # 表名
+    """课程与项目表（客服推荐留学方案与课程）"""
+
     __tablename__ = 'course_project'
 
     # 主键，自增

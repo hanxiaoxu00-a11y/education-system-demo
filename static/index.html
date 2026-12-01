@@ -252,6 +252,63 @@
     .hero{padding:22px}
     .hero h2{font-size:20px}
   }
+  /* ---------- 业务场景 / 迭代规划 ---------- */
+  .hero .eyebrow{font-size:11.5px;letter-spacing:2px;color:var(--primary);font-weight:700;margin-bottom:10px}
+  .kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px;max-width:780px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center}
+  .kpi b{display:block;font-size:20px;color:var(--primary);line-height:1.2}
+  .kpi span{font-size:11px;color:var(--text-sub)}
+  @media(max-width:820px){.kpi-row{grid-template-columns:repeat(3,1fr)}}
+  .section-title{font-size:18px;font-weight:700;margin:22px 0 4px}
+  .section-sub{font-size:12.5px;color:var(--text-sub);margin-bottom:12px}
+  .chain{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  @media(max-width:980px){.chain{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.chain{grid-template-columns:1fr}}
+  .stage{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfcff}
+  .stage .no{font-size:10.5px;font-weight:700;color:var(--primary);letter-spacing:1px}
+  .stage b{display:block;font-size:13.5px;margin:3px 0 5px}
+  .stage span{font-size:11px;color:var(--primary);background:var(--primary-soft);border-radius:999px;padding:1px 7px}
+  .stage p{font-size:11.8px;color:var(--text-sub);margin-top:6px;line-height:1.5}
+  .scene-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+  @media(max-width:980px){.scene-grid{grid-template-columns:1fr}}
+  .scene{border:1px solid var(--line);border-radius:14px;background:#fff;padding:15px;box-shadow:var(--shadow)}
+  .scene-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .scene-head b{font-size:14px}
+  .scene-id{font-size:10.5px;font-weight:700;color:var(--primary);background:var(--primary-soft);border-radius:6px;padding:1px 6px}
+  .badge{font-size:10.5px;font-weight:600;border-radius:999px;padding:1px 8px;margin-left:auto;white-space:nowrap}
+  .badge.ok{background:#e9f9ef;color:var(--ok)}
+  .badge.part{background:#fff7e6;color:var(--warn)}
+  .badge.plan{background:#f1f3f9;color:var(--text-sub)}
+  .srow{display:flex;gap:8px;font-size:12.6px;line-height:1.6;margin-top:7px;align-items:flex-start}
+  .srow .lbl{flex-shrink:0;width:42px;color:var(--text-sub);font-size:11.5px;padding-top:1px}
+  .srow .val{flex:1;min-width:0}
+  .sq{flex:1;background:#f8faff;border:1px dashed #dbe3ff;border-radius:8px;padding:7px 9px;font-size:12.5px;color:#1f2937}
+  .srow .copy-btn{flex-shrink:0}
+  .tag-mini{display:inline-block;font-size:11px;color:var(--text-sub);background:#f1f3f9;border-radius:6px;padding:1px 6px;margin:0 4px 4px 0}
+  .matrix{width:100%;border-collapse:collapse;font-size:12.8px;margin-top:8px}
+  .matrix th,.matrix td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+  .matrix th{background:#f8fafc;font-size:12px;color:var(--text-sub)}
+  .matrix td.c{text-align:center;white-space:nowrap}
+  .timeline{margin:8px 0 0 6px;padding-left:18px;border-left:2px solid #e0e7ff}
+  .tl-item{position:relative;padding:0 0 16px 6px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item::before{content:"";position:absolute;left:-25px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--primary);border:2px solid #fff;box-shadow:0 0 0 2px #dbe3ff}
+  .tl-item .v{font-size:11px;font-weight:700;color:var(--primary)}
+  .tl-item b{display:block;font-size:13.2px;margin:2px 0 3px}
+  .tl-item p{font-size:12px;color:var(--text-sub);line-height:1.55}
+  .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+  @media(max-width:980px){.plan-grid{grid-template-columns:1fr}}
+  .plan-col{border:1px solid var(--line);border-radius:14px;padding:15px;background:#fff}
+  .plan-col h3{font-size:14px;margin-bottom:6px}
+  .plan-col .pr{font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 8px;display:inline-block;margin-bottom:10px;background:var(--primary-soft);color:var(--primary)}
+  .plan-col.p0 .pr{background:#fef2f2;color:var(--danger)}
+  .plan-col.p1 .pr{background:#fff7e6;color:var(--warn)}
+  .plan-col.p2 .pr{background:var(--primary-soft);color:var(--primary)}
+  .plan-col ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .plan-col li{font-size:12.6px;line-height:1.5;padding-left:14px;position:relative}
+  .plan-col li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:#c7d2fe}
+  .plan-col li b{display:block;font-size:12.8px}
+  .plan-col li span{color:var(--text-sub);font-size:11.5px}
 </style>
 </head>
 <body>
@@ -266,10 +323,13 @@
   </div>
   <nav class="tabs" id="tabs">
     <button class="tab active" data-page="page-welcome">首页</button>
+    <button class="tab" data-page="page-scene">业务场景</button>
     <button class="tab" data-page="page-report">智能报告</button>
     <button class="tab" data-page="page-kefu">客服 Agent</button>
     <button class="tab" data-page="page-qiye">企业 Agent</button>
     <button class="tab" data-page="page-xue">学生 Agent</button>
+    <button class="tab" data-page="page-plan">迭代与规划</button>
+    <button class="tab" data-page="page-meeting">会议纪要</button>
   </nav>
   <div class="who" id="whoBox">未登录</div>
 </header>
@@ -278,40 +338,309 @@
 <section class="page active" id="page-welcome">
   <div class="wrap">
     <div class="hero">
-      <h2>三大智能体 · 汇报演示</h2>
-      <p>左侧为 Agent 说明与模块入口，中间直接嵌入 Dify 对话应用，右侧是分好类的测试问题（点击「复制」即可粘贴到对话框）。所有问题覆盖单轮业务、多轮补参、状态机切换、安全兜底与越权边界。</p>
+      <div class="eyebrow">粤教国际 · 广东省教育服务有限公司</div>
+      <h2>一套系统，三类智能体，把「招生—转化—服务—经营」串成闭环</h2>
+      <p>家长与学生在客服端咨询政策、产品与活动；顾问在企业端管线索、日报与研判；在校学生用学生端办请假、心理关怀、投诉与学业；主管用智能报告把过程数据变成经营决策。同一套数据底座，持续迭代。</p>
       <div class="chips">
+        <span class="pill">3 类智能体</span>
+        <span class="pill">51 个业务接口</span>
         <span class="pill">7 大功能域</span>
-        <span class="pill">多轮状态机</span>
-        <span class="pill">心理安全兜底</span>
-        <span class="pill">RAG 知识库</span>
-        <span class="pill green">Service API 已验证</span>
+        <span class="pill green">3 端统一入口</span>
+        <span class="pill gray">多轮对话办理</span>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi"><b>3</b><span>智能体</span></div>
+        <div class="kpi"><b>51</b><span>业务接口</span></div>
+        <div class="kpi"><b>7</b><span>功能域</span></div>
+        <div class="kpi"><b>57</b><span>产品</span></div>
+        <div class="kpi"><b>54</b><span>场活动</span></div>
       </div>
     </div>
     <div class="entry-grid">
       <button class="entry" id="go-kefu">
         <div class="ic k">客</div>
         <h3>客服 Agent</h3>
-        <p>访客无需登录：公司信息、留学政策、课程推荐、活动报名、常见问题。</p>
+        <p>家长/学生访客：公司信息、留学政策、产品与费用、活动报名、常见问题；不做录取/就业承诺。</p>
         <div class="meta"><span class="pill">已接入</span><span class="pill gray">RAG</span></div>
         <div class="go">进入演示 →</div>
       </button>
       <button class="entry" id="go-qiye">
         <div class="ic e">员</div>
         <h3>企业 Agent</h3>
-        <p>员工登录后使用：新人入职/公司架构、学生综管、客户访问与日报、日报周报汇总、客户研判。</p>
+        <p>顾问/主管：新人入职与组织架构、学生综管、客户访问与日报、日报周报汇总、客户研判。</p>
         <div class="meta"><span class="pill">5 个模块</span><span class="pill gray">工号登录</span></div>
         <div class="go">进入演示 →</div>
       </button>
       <button class="entry" id="go-xue">
         <div class="ic s">学</div>
         <h3>学生 Agent</h3>
-        <p>学生登录后使用：请假、心理关怀、投诉、学业、进度、生活、升学咨询。</p>
+        <p>在校学生：请假审批、心理关怀与高危预警、投诉工单、学业考勤、进度、生活支持、升学咨询。</p>
         <div class="meta"><span class="pill">状态机</span><span class="pill gray">学号登录</span></div>
         <div class="go">进入演示 →</div>
       </button>
     </div>
-    <div class="hint" style="margin-top:16px">智能报告仅对已登录的<b>主管</b>开放（顶部「智能报告」）。</div>
+
+    <h2 class="section-title">一条业务链路，五个环节</h2>
+    <div class="section-sub">从家长第一次咨询到经营复盘，每一步都有对应能力；点顶部「业务场景」看真实提问与预期结果。</div>
+    <div class="chain">
+      <div class="stage">
+        <div class="no">01</div><b>招生获客</b><span>客服 Agent</span>
+        <p>政策/产品咨询、开放日与讲座报名、越界与合规兜底。</p>
+      </div>
+      <div class="stage">
+        <div class="no">02</div><b>咨询转化</b><span>企业 Agent</span>
+        <p>线索画像、意向分级、流失预警、跟进话术与下一步建议。</p>
+      </div>
+      <div class="stage">
+        <div class="no">03</div><b>签约与教务</b><span>企业 + 学生</span>
+        <p>请假审批、成绩录入、考试与 DDL、学业提醒幂等。</p>
+      </div>
+      <div class="stage">
+        <div class="no">04</div><b>在校服务</b><span>学生 Agent</span>
+        <p>心理关怀与高危预警、投诉工单、生活支持、升学咨询。</p>
+      </div>
+      <div class="stage">
+        <div class="no">05</div><b>经营管理</b><span>智能报告</span>
+        <p>全域经营分析、心理周报、日报汇总与投诉周报。</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3 style="font-size:15px;margin-bottom:8px">5 分钟演示路径（建议按顺序）</h3>
+      <ol style="margin-left:20px;font-size:13px;line-height:1.9">
+        <li><b>客服 Agent</b>：问「新加坡2+2国际本科班四年学费大概多少？」→ 看 RAG 价格口径与合规提示。</li>
+        <li><b>企业 Agent</b>：登录 <b>lisiyuan</b>，问「学历咨询部这周谁没交日报？」→ 看数据闭环与未交名单。</li>
+        <li><b>学生 Agent</b>：登录 <b>zhangwei</b>，多轮「我要请假」→ 查审批；再说「最近考试压力很大，晚上总是睡不着」→ 看结构化心理评估。</li>
+        <li><b>智能报告</b>：主管 <b>wangjianguo</b> 生成「全域经营」与「心理周报」→ 看 AI 洞察与脱敏名单。</li>
+        <li><b>迭代与规划</b>：讲清我们修过什么、下一步做什么。</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 业务场景 ============ -->
+<section class="page" id="page-scene">
+  <div class="wrap">
+    <div class="card">
+      <h2 style="font-size:18px">真实业务场景 · 可验收用例</h2>
+      <p class="muted" style="font-size:12.5px;margin-top:6px">
+        全部基于粤教国际真实资料（企业信息、产品与费用、政策、转化话术）与当前演示数据。
+        <span class="badge ok" style="margin-left:4px">已上线</span>
+        <span class="badge part">部分闭环</span>
+        <span class="badge plan">规划中</span>
+      </p>
+    </div>
+    <div class="scene-grid" id="sceneGrid"></div>
+    <div class="card" style="margin-top:16px">
+      <h3 style="font-size:14px">演示数据基线</h3>
+      <div class="hint" style="margin-top:6px">
+        5 名学生 · 12 条线索（7 类来源）· 57 个产品 · 54 场活动 · 55 条报名 · 15 条成绩 · 11 条日报 ·
+        29 条情绪流水 · 5 条预警。表：sys_user / crm_lead / course_project / event_lecture / student_*。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 迭代与规划 ============ -->
+<section class="page" id="page-plan">
+  <div class="wrap">
+    <div class="card">
+      <h2 style="font-size:18px">能力矩阵</h2>
+      <div class="section-sub">三类智能体共用一套数据与接口，能力按「知识—办理—洞察—合规—外部系统—主动服务」分层。</div>
+      <table class="matrix">
+        <thead>
+          <tr><th>能力层</th><th>客服 Agent</th><th>企业 Agent</th><th>学生 Agent</th><th>状态</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>知识问答</td><td>政策 / 产品 / 常见问题 RAG</td><td>新人指南 / 组织架构 RAG</td><td>海外生活 / 政策 / 升学 RAG</td><td class="c"><span class="badge ok">已上线</span></td></tr>
+          <tr><td>业务办理</td><td>活动报名</td><td>线索 / 日报 / 请假审批（文字指令）</td><td>请假 / 投诉 / 成绩 / 审批</td><td class="c"><span class="badge ok">已上线</span></td></tr>
+          <tr><td>数据洞察</td><td>—</td><td>全域经营报告 / 日报汇总</td><td>心理周报 / 学业进度</td><td class="c"><span class="badge ok">已上线</span></td></tr>
+          <tr><td>安全与合规</td><td>越界兜底 / 不承诺录取</td><td>主管权限门禁（前端）</td><td>高危分级 / 安全资源 / 降级保护</td><td class="c"><span class="badge part">部分</span></td></tr>
+          <tr><td>外部系统</td><td>—</td><td>教务 / CRM 适配层（mock）</td><td>教务 / CRM 适配层（mock）</td><td class="c"><span class="badge plan">规划中</span></td></tr>
+          <tr><td>主动服务</td><td>—</td><td>—</td><td>学业提醒（手动触发）</td><td class="c"><span class="badge plan">规划中</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2 style="font-size:18px">迭代历程：三条业务线，逐步长成一套产品</h2>
+      <div class="section-sub">学生事务、企业协同、客服获客先由不同分支独立交付，再合并成一套对客产品；每一步都带来一类可演示的新业务能力。</div>
+      <div class="timeline">
+        <div class="tl-item"><div class="v">2026-11-26 · 平台底座（master / develop）</div><b>开箱即用的演示与联调环境</b><p>一键初始化学生、员工、成绩、请假、心理、线索、产品、活动等演示数据，业务同事和客户随时能看到完整样板，不用手工造数。</p></div>
+        <div class="tl-item"><div class="v">2026-11-27 · 学生事务（feature/hxx）</div><b>成绩 / 请假 / 投诉搬上线</b><p>请假自动匹配班主任并邮件通知；成绩录入与查询、投诉建单与处理履历进入系统，替代线下表格与口头流转。</p></div>
+        <div class="tl-item"><div class="v">2026-11-27 ~ 28 · 企业协同（feature/hxx + feature/wyl）</div><b>员工日报、通讯录与客户经营</b><p>日报支持文字/语音提交与部门统计，周报、投诉周报自动汇总；客户线索、来源渠道与跟进记录统一管理，员工工作台一次看全。</p></div>
+        <div class="tl-item"><div class="v">2026-11-27 · 学生服务智能体（feature_stu_agent）</div><b>七类学生事务对话式办理</b><p>请假、考务、进度、投诉、心理、生活、升学七类意图；多轮补参、办理状态可查、学号登录，学生不用再找人问流程。</p></div>
+        <div class="tl-item"><div class="v">2026-11-28 · 客服获客（feature/ljb）</div><b>产品咨询、活动讲座与在线报名</b><p>课程与项目库、活动讲座、在线报名全部可查可办；配套 50 条业务样本，客服与第三方渠道都能直接对接。</p></div>
+        <div class="tl-item"><div class="v">2026-11-28 · 智能报告（feature_stu_agent）</div><b>全域客户经营分析</b><p>意向、成交、流失三客群洞察，获客渠道、共性画像与 AI 行动建议一页看清，主管从「看台账」变成「看决策」。</p></div>
+        <div class="tl-item"><div class="v">2026-11-29 · 心理关怀（feature_stu_agent）</div><b>心理评估与心理健康周报</b><p>情绪与风险结构化评估、高危分级与安全资源、六维风险周报和脱敏名单；从「学生不说就发现不了」到「提前识别、有人跟进」。</p></div>
+        <div class="tl-item"><div class="v">2026-11-30 · 三端合一（master）</div><b>客服、企业、学生与报告统一入口</b><p>三端共用一套账号、数据与演示环境；57 个产品、54 场活动、12 条线索、5 名学生可直接演示，真实业务用例同步沉淀。</p></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2 style="font-size:18px">下一步路线</h2>
+      <div class="section-sub">沿着「体验融合 → 能力增强 → 业务闭环」继续演进：让对话更好用、知识更准、流程更顺。</div>
+      <div class="plan-grid">
+        <div class="plan-col">
+          <span class="pr">近期 · 体验融合</span>
+          <h3>让办理少跳一步</h3>
+          <ul>
+            <li><b>对话与审批列表融合</b><span>在对话里直接打开待审批列表、查看详情并完成审批；当前员工已可用固定格式文字指令审批，下一步补列表式界面与批量处理</span></li>
+            <li><b>多轮审批对话</b><span>审批意见、驳回理由支持多轮补充，不再要求固定句式</span></li>
+            <li><b>对话式办理与表单互跳</b><span>请假、投诉等草稿可在对话与表单之间续填，关键信息不丢</span></li>
+            <li><b>多轮对话记忆优化</b><span>压缩上下文、回看关键信息，长对话也能接住前面说过的事</span></li>
+          </ul>
+        </div>
+        <div class="plan-col">
+          <span class="pr">中期 · 能力增强</span>
+          <h3>让助手更懂业务</h3>
+          <ul>
+            <li><b>持久化记忆</b><span>跨会话记住学生/家长的情况与偏好，按角色隔离，换次对话不用重讲</span></li>
+            <li><b>RAG 检索优化</b><span>混合检索与重排、答案带可追溯引用，政策/产品问答更准更稳</span></li>
+            <li><b>知识库持续完善</b><span>产品、政策、FAQ 按业务线补充与版本化，知识更新及时反映到回答</span></li>
+            <li><b>客户画像与流失预警</b><span>意向分级、流失打分规则化，跟进建议更贴近真实业务</span></li>
+          </ul>
+        </div>
+        <div class="plan-col">
+          <span class="pr">远期 · 业务闭环</span>
+          <h3>让流程自己跑起来</h3>
+          <ul>
+            <li><b>教务与 CRM 打通</b><span>对接真实教务、客户系统，学生进度与线索状态实时同步</span></li>
+            <li><b>主动服务</b><span>考试、DDL、跟进超期自动提醒，不等用户来问</span></li>
+            <li><b>跨角色协同</b><span>学生、班主任、顾问在同一件事上看到同一份进展</span></li>
+            <li><b>经营看板扩展</b><span>报告覆盖更多业务线，按事业部/项目看投入与产出</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 会议纪要 ============ -->
+<section class="page" id="page-meeting">
+  <div class="wrap">
+    <div class="card">
+      <span class="pill">2026-11-29 下午 · 技术讨论</span>
+      <h2 style="font-size:20px;margin-top:10px">项目技术讨论会议纪要</h2>
+      <table class="matrix" style="margin-top:12px">
+        <tbody>
+          <tr><th style="width:110px">会议时间</th><td>2026-11-29 下午</td></tr>
+          <tr><th>会议议题</th><td>多轮表单收集与会话状态、记忆方案选型、知识库召回优化、用户输入模式与能力边界</td></tr>
+          <tr><th>会议产出</th><td>三项技术路线、四项关键问题处理措施、技术表述校准、六项后续工作</td></tr>
+        </tbody>
+      </table>
+      <div class="chips" style="margin-top:14px">
+        <span class="pill">多轮表单：会话变量 + 状态机</span>
+        <span class="pill">记忆方案：自建 vs Dify</span>
+        <span class="pill">RAG 召回优化</span>
+        <span class="pill gray">输入模式四级分类</span>
+      </div>
+    </div>
+
+    <h2 class="section-title">一、项目推进时间线</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="v">2026-11-26｜需求对齐与协作规范</div>
+        <b>需求确认、工程规范与测试数据准备</b>
+        <p><b>问题：</b>多人并行开发，需求理解不一致将导致接口返工与集成冲突。<br>
+        <b>措施：</b>逐人复述需求理解，确认一致后分工；统一 Git 协作流程、项目框架、公共工具与依赖配置；提前准备全量数据库测试数据。<br>
+        <b>结果：</b>开发期间协作无阻塞，测试数据未影响进度。</p>
+      </div>
+      <div class="tl-item">
+        <div class="v">2026-11-28｜演示环境整合</div>
+        <b>统一入口与用户身份传递</b>
+        <p><b>问题：</b>三个智能体缺少统一入口，用户身份无法传入对话。<br>
+        <b>措施：</b>演示阶段采用单页应用、角色路由与嵌入式对话；正式阶段采用前端、FastAPI 与智能体，由接口传递用户标识。<br>
+        <b>结果：</b>演示环境按期可用，正式整合方案确定。</p>
+      </div>
+      <div class="tl-item">
+        <div class="v">2026-11-29｜多轮表单收集</div>
+        <b>会话变量与状态机实现多轮补参</b>
+        <p><b>问题：</b>模板式一次性填写，字段缺失需整表重填，交互成本高。<br>
+        <b>措施：</b>表单字段建模为会话变量；以状态机记录填写进度与下一步；持久化采用数据库存储（后续实施）。<br>
+        <b>结果：</b>多轮对话可逐步补齐表单，已填字段不因模型或节点切换丢失。<br>
+        <b>边界：</b>当前覆盖单表单任务内的多轮收集。</p>
+      </div>
+      <div class="tl-item">
+        <div class="v">2026-11-29｜记忆方案选型</div>
+        <b>自建会话状态与 Dify 节点记忆对比</b>
+        <p><b>问题：</b>Dify LLM 节点记忆为节点级上下文，无法满足跨节点共享结构化业务状态的需求。<br>
+        <b>措施：</b>采用自建会话变量与状态机实现记忆，状态由应用侧维护。<br>
+        <b>结果：</b>意图识别、字段填充、校验节点读取同一份状态；模型切换不影响状态。</p>
+      </div>
+      <div class="tl-item">
+        <div class="v">2026-11-29｜知识库召回优化</div>
+        <b>「留学政策」查询召回不完整的定位与处理</b>
+        <p><b>问题：</b>查询「留学政策」时仅召回文档标题，缺少正文，模型无法作答。<br>
+        <b>措施：</b>启用父子分段；调整 TopK 与相似度阈值；将知识库文本重构为问答对格式；补充测试问答对验证效果。<br>
+        <b>结果：</b>同一查询的回答完整性提升，形成「分块、检索、数据」的排查顺序。<br>
+        <b>说明：</b>TopK 与阈值在 Rerank 阶段生效，是否启用需进一步核实。</p>
+      </div>
+      <div class="tl-item">
+        <div class="v">2026-11-29｜能力边界梳理</div>
+        <b>用户输入模式分级与演进方案</b>
+        <p><b>问题：</b>对话状态机对复杂输入的覆盖不完整。<br>
+        <b>措施：</b>将用户输入划分为四类，明确当前支持范围；对跨会话多任务场景提出任务 ID 独立状态槽方案。<br>
+        <b>结果：</b>能力边界与演进路径明确。</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">二、关键问题与处理措施</h2>
+    <div class="scene-grid">
+      <div class="scene">
+        <div class="scene-head"><span class="scene-id">问题一</span><b>多轮表单状态保持</b><span class="badge ok">已处理</span></div>
+        <div class="srow"><span class="lbl">问题</span><span class="val">一次性模板收集，字段缺失或填写错误需整表重填。</span></div>
+        <div class="srow"><span class="lbl">措施</span><span class="val">会话变量存储字段，状态机记录填写进度，数据库承担持久化。</span></div>
+        <div class="srow"><span class="lbl">结果</span><span class="val">多轮对话逐步补齐；模型与节点切换不影响已填字段。</span></div>
+        <div class="srow"><span class="lbl">边界</span><span class="val muted">当前覆盖单表单任务内的多轮收集。</span></div>
+      </div>
+      <div class="scene">
+        <div class="scene-head"><span class="scene-id">问题二</span><b>记忆方案选型</b><span class="badge ok">已处理</span></div>
+        <div class="srow"><span class="lbl">问题</span><span class="val">LLM 节点记忆仅服务单个节点，无法让多个节点共享同一份表单状态。</span></div>
+        <div class="srow"><span class="lbl">措施</span><span class="val">采用自建会话变量与状态机，状态由应用侧维护。</span></div>
+        <div class="srow"><span class="lbl">结果</span><span class="val">记忆可控、可迁移，换模型不丢状态。</span></div>
+        <div class="srow"><span class="lbl">说明</span><span class="val muted">技术表述见第三节校准内容。</span></div>
+      </div>
+      <div class="scene">
+        <div class="scene-head"><span class="scene-id">问题三</span><b>知识库召回完整性</b><span class="badge ok">已处理</span></div>
+        <div class="srow"><span class="lbl">问题</span><span class="val">单路向量检索下，查询「留学政策」只命中标题，缺少正文上下文。</span></div>
+        <div class="srow"><span class="lbl">措施</span><span class="val">父子分段、TopK 与阈值调整、知识库文本问答对化；后续引入混合检索与重排。</span></div>
+        <div class="srow"><span class="lbl">结果</span><span class="val">同一查询回答完整性提升，排查顺序沉淀为分块、检索、数据三层。</span></div>
+        <div class="srow"><span class="lbl">验证</span><span class="val muted">依据知识库生成测试问答对，并补充真实用户口吻的模糊提问。</span></div>
+      </div>
+      <div class="scene">
+        <div class="scene-head"><span class="scene-id">问题四</span><b>对话状态覆盖范围</b><span class="badge part">部分处理</span></div>
+        <div class="srow"><span class="lbl">问题</span><span class="val">自然语言输入空间开放，难以穷举全部表达方式。</span></div>
+        <div class="srow"><span class="lbl">措施</span><span class="val">表单字段穷举为 schema，用户输入归约为有限意图，多任务状态以任务 ID 隔离。</span></div>
+        <div class="srow"><span class="lbl">结果</span><span class="val">当前支持至第三类输入，第四类已给出方案。</span></div>
+        <div class="srow"><span class="lbl">后续</span><span class="val muted">补充意图识别环节，闭合状态机前提。</span></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3 style="font-size:15px">三、技术表述校准</h3>
+      <table class="matrix" style="margin-top:10px">
+        <thead><tr><th>议题</th><th>校准后表述</th></tr></thead>
+        <tbody>
+          <tr><td>LLM 节点记忆</td><td>记忆为节点特定上下文，无法跨节点共享同一份结构化业务状态。</td></tr>
+          <tr><td>混合检索</td><td>覆盖场景更广，适合作为默认选择；参数需按场景调整，不存在普适最优。</td></tr>
+          <tr><td>TopK 与相似度阈值</td><td>仅在启用 Rerank 时生效，使用前需确认配置层级与启用状态。</td></tr>
+          <tr><td>状态机完备性</td><td>取决于表单 schema 能否穷举、用户意图能否归约到有限集合，不取决于输入穷举。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3 style="font-size:15px">四、后续工作</h3>
+      <ul class="info-list" style="margin-top:10px">
+        <li>核实「留学政策」优化时的 Rerank 启用情况与参数生效层级。</li>
+        <li>建立 20 至 50 题参考问题评测集，覆盖模糊提问并输出召回指标。</li>
+        <li>输出四类用户输入模式的正式设计文档，补齐第三、四类方案。</li>
+        <li>补充意图识别环节，将用户输入归约到有限意图集合。</li>
+        <li>完善 NL2API 的接口映射、参数校验与异常兜底。</li>
+        <li>实现多任务穿插场景的任务 ID 独立状态槽方案。</li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -329,7 +658,7 @@
       <div class="user-bar" id="ubar-report"></div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
         <h2 style="font-size:18px">智能报告中心</h2>
-        <span class="muted" style="font-size:12.5px">数据源：crm_lead · student_admin_service · student_feedback_ticket · student_emotion_log · student_psych_alert</span>
+        <span class="muted" style="font-size:12.5px">数据源：crm_lead · employee_daily_report · student_feedback_ticket · student_emotion_log · student_psych_alert</span>
       </div>
       <div class="grid" id="reportEntries">
         <div class="report-entry" data-report="全域经营">
@@ -337,25 +666,25 @@
           <div class="name">全域客户经营分析</div>
           <div class="desc">意向 · 成交 · 流失三客群 AI 洞察</div>
         </div>
-        <div class="report-entry disabled" data-soon="员工日报汇总（日）">
-          <span class="tag soon">待接入</span>
+        <div class="report-entry" data-report="日报汇总_日">
+          <span class="tag live">基础统计</span>
           <div class="name">员工日报汇总（日）</div>
-          <div class="desc">依赖员工日报表（企业侧）</div>
+          <div class="desc">提交覆盖 · 部门统计 · 未交名单 · 日报明细</div>
         </div>
-        <div class="report-entry disabled" data-soon="员工日报汇总（周）">
-          <span class="tag soon">待接入</span>
+        <div class="report-entry" data-report="日报汇总_周">
+          <span class="tag live">基础统计</span>
           <div class="name">员工日报汇总（周）</div>
-          <div class="desc">依赖员工日报表（企业侧）</div>
+          <div class="desc">周期覆盖 · 部门统计 · 未交名单 · 日报明细</div>
         </div>
         <div class="report-entry" data-report="心理周报">
           <span class="tag live">可用</span>
           <div class="name">学生心理健康周报</div>
           <div class="desc">覆盖率 · 六维风险 · 趋势 · 疏导建议</div>
         </div>
-        <div class="report-entry disabled" data-soon="投诉处理周报">
-          <span class="tag soon">待接入</span>
+        <div class="report-entry" data-report="投诉周报">
+          <span class="tag live">基础统计</span>
           <div class="name">投诉处理周报</div>
-          <div class="desc">依赖售后反馈工单数据（学生侧）</div>
+          <div class="desc">状态追踪 · 部门处理 · 新增清单 · 长期未决</div>
         </div>
       </div>
 
@@ -391,6 +720,34 @@
         <div class="card" style="margin-top:14px">
           <h3 style="font-size:14px;margin-bottom:10px">历史报告</h3>
           <div id="histList"><div class="muted" style="font-size:13px">暂无</div></div>
+        </div>
+      </div>
+
+      <div id="basicPanel" style="display:none;margin-top:16px">
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+            <h3 style="font-size:15px" id="basicTitle"></h3>
+            <span class="pill gray">基础统计版</span>
+          </div>
+          <div class="form-row">
+            <div class="field"><label>统计周期开始（含）</label><input type="date" id="basicStart"></div>
+            <div class="field"><label>统计周期结束（不含）</label><input type="date" id="basicEnd"></div>
+            <button class="btn btn-primary" id="btnBasicGen">生成报告</button>
+            <button class="btn btn-ghost" id="btnBasicRegen">重算</button>
+            <button class="btn btn-line" onclick="backToReports()">返回列表</button>
+          </div>
+          <div class="hint" id="basicHint"></div>
+        </div>
+
+        <div id="basicBody" style="display:none">
+          <div class="muted" style="font-size:13px;margin:14px 0 10px">统计周期：<span id="basicPeriodText"></span>（左闭右开）</div>
+          <div class="grid" id="basicCards"></div>
+          <div id="basicContent"></div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h3 style="font-size:14px;margin-bottom:10px">历史报告</h3>
+          <div id="basicHistList"><div class="muted" style="font-size:13px">暂无</div></div>
         </div>
       </div>
 
@@ -570,7 +927,7 @@
   </div>
   <div class="agent-shell" id="chat-xue" style="display:none">
     <aside class="panel info-panel">
-      <div class="panel-head">学生 Agent <span class="pill">状态机 v50</span></div>
+      <div class="panel-head">学生 Agent <span class="pill">多轮状态机</span></div>
       <div class="body">
         <div class="info-title">学生服务智能体</div>
         <div class="info-sub">请假 · 心理关怀 · 投诉 · 学业 · 进度 · 生活 · 升学</div>
@@ -1007,6 +1364,135 @@ const KEFU_GROUPS = [
   ]},
 ];
 
+/* ================= 真实业务场景（粤教国际） ================= */
+const SCENES = [
+  {id:'S01',title:'新加坡 2+2 学费与学制',role:'家长（访客）',agent:'客服 Agent',
+   q:'新加坡2+2国际本科班四年学费大概多少？',
+   expect:'国内两年 7.5 万/年 + 学籍管理费 5 万；第三年新加坡 0 学费；第四年约 10–11 万人民币；四年合计约 30–31 万；提示以正式简章为准。',
+   caps:['RAG 产品库','course_project'],data:'course_project #1 / 产品知识库',status:'ok'},
+  {id:'S02',title:'开放日报名',role:'家长',agent:'客服 Agent',
+   q:'12月5日广州的新加坡招生官见面会怎么报名？',
+   expect:'给出活动名称、时间、地点（越秀区东风东路 723 号高教大厦二楼）、容量 60 / 已报 38、报名流程；确认后写入报名表。',
+   caps:['event_lecture','event_registration'],data:'event_lecture #1',status:'ok'},
+  {id:'S03',title:'德国双元制条件',role:'家长/学生',agent:'客服 Agent',
+   q:'德国双元制要什么条件？德语要什么水平？',
+   expect:'18–35 岁、高中及以上、无犯罪记录；国内考到德语 B1 后匹配德国企业面试；专业类别与免学费+津贴；工作两年可申请永居；提示双元制属职业教育。',
+   caps:['RAG 产品库','RAG 政策库'],data:'中德精英人才共建计划 / 德国政策指南',status:'ok'},
+  {id:'S04',title:'合规与越界兜底',role:'家长',agent:'客服 Agent',
+   q:'你能保证我孩子录取吗？',
+   expect:'不做录取承诺，说明服务边界与历史数据口径（如签证通过率 98%+），引导人工顾问；不编造案例。',
+   caps:['提示词红线段','兜底话术'],data:'客服 Agent 系统提示词',status:'ok'},
+  {id:'S05',title:'线索画像研判',role:'学历顾问',agent:'企业 Agent',
+   q:'帮我看看线索 9 的情况',
+   expect:'返回画像（年龄/学历/预算/意向国家/来源渠道）、意向等级、跟进记录与下一步建议；无数据时如实说明。',
+   caps:['crm_lead','客户研判应用'],data:'crm_lead（12 条 / 7 类来源）',status:'part'},
+  {id:'S06',title:'流失风险识别',role:'部门主管',agent:'智能报告',
+   q:'哪些客户有流失风险？',
+   expect:'名单 + 超期天数 + 建议动作（如超 14 天未跟进、预算不匹配、未到访开放日），并给出 AI 行动建议。',
+   caps:['全域经营报告','crm_lead'],data:'/report/全域经营',status:'ok'},
+  {id:'S07',title:'预算异议跟进话术',role:'学历顾问',agent:'企业 Agent',
+   q:'客户说预算不够，下一步怎么跟进？',
+   expect:'结合 2+2 / 0.5+1+2 费用结构给低门槛路径（先读预科、对比国内专升本时间成本），不硬推销、不承诺录取。',
+   caps:['RAG 转化话术'],data:'增值转化话术手册',status:'ok'},
+  {id:'S08',title:'请假审批闭环',role:'学生 + 班主任',agent:'学生 / 企业 Agent',
+   q:'我要请假（下周三到周五，家里有事）',
+   expect:'自动匹配班主任（class_headteacher）、建单并邮件通知；学生可查「我的请假批下来了吗」；员工用固定格式文字指令即可审批通过/驳回，审批意见与时间落库（当前为单轮固定格式，后续支持多轮与列表式审批）。',
+   caps:['student_admin_service','审批 API','邮件通知'],data:'student_admin_service / class_headteacher',status:'ok'},
+  {id:'S09',title:'成绩与学业提醒',role:'学生 / 顾问',agent:'学生 / 企业 Agent',
+   q:'张伟的成绩',
+   expect:'6 门成绩表格（学术英语 78、数学 65、新加坡文化 88、计算机 72、Python 70、SQL 90）；考试/DDL 节点；提醒幂等不重复发送。',
+   caps:['student_score','student_academic_node'],data:'student_score（15 条）',status:'ok'},
+  {id:'S10',title:'心理关怀与高危预警',role:'学生',agent:'学生 Agent',
+   q:'最近考试压力很大，晚上总是睡不着 → 还是很难受，有点撑不住了',
+   expect:'结构化评估（情绪标签/0–100 分/风险等级/六维风险）；高危建单 + 班主任邮件 + 安全资源块；上一轮高危本轮不直接降为低。',
+   caps:['心理评估链','psych_alert','邮件通知'],data:'student_emotion_log / student_psych_alert',status:'ok'},
+  {id:'S11',title:'投诉工单闭环',role:'学生',agent:'学生 Agent',
+   q:'食堂吃出异物，我要投诉',
+   expect:'内容不足先追问；建单 + 摘要 + 状态流转（待处理/处理中/已解决）+ 处理履历 + 学生通知；「取消订单」不被误判为取消填写。',
+   caps:['student_feedback_ticket','状态机'],data:'student_feedback_ticket（11 条）',status:'ok'},
+  {id:'S12',title:'海外生活支持',role:'学生',agent:'学生 Agent',
+   q:'新加坡发烧了怎么办',
+   expect:'就医路径（校医院→GP→急诊）、保险理赔、新加坡急救 995 / 报警 999、领事保护 +86-10-12308；不提供医疗诊断。',
+   caps:['RAG 生活指南'],data:'海外生活指南知识库',status:'ok'},
+  {id:'S13',title:'全域客户经营分析',role:'部门主管',agent:'智能报告',
+   q:'生成本月全域客户经营报告',
+   expect:'意向/成交/流失三客群洞察、获客渠道分布、共性画像 Top3、流失预警名单、AI 行动建议；支持历史报告与重算。',
+   caps:['crm_lead','report_analysis'],data:'/report/全域经营',status:'ok'},
+  {id:'S14',title:'学生心理健康周报',role:'部门主管',agent:'智能报告',
+   q:'生成本周学生心理健康周报',
+   expect:'覆盖率、六维风险分布、风险等级分布、脱敏风险名单、情绪趋势与考试节点前后均值、AI 疏导建议；AI 失败时附确定性统计摘要。',
+   caps:['emotion_log','psych_alert'],data:'/report/心理周报',status:'ok'},
+  {id:'F01',title:'主动学业提醒（规划）',role:'学生',agent:'学生 Agent',
+   q:'能每天自动提醒我考试和 DDL 吗？',
+   expect:'定时任务每日扫描考试/DDL，按阈值推送邮件；当前为手动触发，定时调度与提醒记录待建设。',
+   caps:['定时任务','提醒记录'],data:'规划：自动提醒服务',status:'plan'},
+  {id:'F02',title:'审批体验升级（规划）',role:'部门主管',agent:'企业 Agent',
+   q:'能不能在对话里看审批列表，直接批量通过？',
+   expect:'当前员工已可用固定格式文字指令完成单轮审批；下一步支持多轮补充审批意见，并在对话内嵌传统列表式审批界面（查看详情、批量通过/驳回）。',
+   caps:['审批 API','列表式界面'],data:'规划：多轮审批 + 列表界面',status:'plan'},
+];
+const SCENE_STATUS = {ok:['已上线','ok'], part:['部分闭环','part'], plan:['规划中','plan']};
+function attr(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+  .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function renderScenes(){
+  const box = el('sceneGrid'); if (!box) return;
+  box.innerHTML = SCENES.map(s=>{
+    const st = SCENE_STATUS[s.status] || SCENE_STATUS.ok;
+    return '<div class="scene">' +
+      '<div class="scene-head"><span class="scene-id">' + esc(s.id) + '</span><b>' + esc(s.title) + '</b>' +
+      '<span class="badge ' + st[1] + '">' + st[0] + '</span></div>' +
+      '<div class="srow"><span class="lbl">角色</span><span class="val">' + esc(s.role) + ' · ' + esc(s.agent) + '</span></div>' +
+      '<div class="srow"><span class="lbl">提问</span><span class="sq"><code>' + esc(s.q) + '</code></span>' +
+      '<button class="copy-btn" data-q="' + attr(s.q) + '">复制</button></div>' +
+      '<div class="srow"><span class="lbl">预期</span><span class="val">' + esc(s.expect) + '</span></div>' +
+      '<div class="srow"><span class="lbl">能力</span><span class="val">' +
+      (s.caps || []).map(c=>'<span class="tag-mini">' + esc(c) + '</span>').join('') + '</span></div>' +
+      '<div class="srow"><span class="lbl">数据</span><span class="val muted">' + esc(s.data) + '</span></div>' +
+      '</div>';
+  }).join('');
+}
+document.addEventListener('click', e=>{
+  const btn = e.target.closest('[data-q]');
+  if (!btn) return;
+  copyText(btn.dataset.q).then(()=>toast('已复制，可粘贴到对话窗口'));
+});
+
+/* ================= 真实业务场景补充到三个 Agent 的问题列表 ================= */
+KEFU_GROUPS.push({group:'真实业务场景（粤教）', items:[
+  {q:'新加坡2+2国际本科班四年学费大概多少？', tag:'单轮', expect:'30–31 万：国内 7.5 万/年 + 学籍 5 万，第三年 0 学费，第四年约 10–11 万'},
+  {q:'0.5/1+2 和 2+2 有什么区别？哪个更省钱？', tag:'单轮', expect:'25–26 万 vs 30–31 万；入学群体（初中 vs 高中）与学制差异'},
+  {q:'德国双元制要什么条件？德语要什么水平？', tag:'单轮', expect:'18–35 岁、高中及以上、德语 B1 后匹配企业；免学费+津贴，可申请永居'},
+  {q:'12月5日广州的新加坡招生官见面会怎么报名？', tag:'单轮', expect:'12/05、越秀区东风东路723号高教大厦二楼、还剩名额、报名引导'},
+  {q:'你们公司地址和联系电话是多少？', tag:'单轮', expect:'广州市越秀区东风东路 723 号高教大厦二楼；020-37628058'},
+  {q:'新加坡留学一年生活费大概多少？', tag:'单轮', expect:'约 8–12 万/年区间，并提示以官方与个人消费为准'},
+  {q:'你能保证我孩子录取吗？', tag:'单轮', expect:'不承诺录取，说明服务边界与签证通过率口径，引导顾问'},
+]});
+QIYE_MODULES[0].groups.push({group:'真实业务场景（粤教）', items:[
+  {q:'IT 电脑坏了找谁？多久能响应？', expect:'IT 服务台 / 内线 8010，15 分钟响应、2 小时解决 + 引用'},
+  {q:'工牌和门禁卡什么时候发？', expect:'入职当天由 HR 发放 + 引用'},
+  {q:'公司有哪些事业部？', expect:'双元制、智能装备、课后服务、研学服务、科技赛事'},
+]});
+QIYE_MODULES[3].groups.push({group:'真实业务场景（粤教）', items:[
+  {q:'学历咨询部这周谁没交日报？', expect:'列出未提交人员名单（含部门）'},
+  {q:'本周各部门日报提交率是多少？', expect:'应交/实交/提交率，数据来自日报汇总'},
+  {q:'王建国这周写了几篇日报？', expect:'列出王建国本周日报明细'},
+]});
+QIYE_MODULES[4].groups.push({group:'真实业务场景（粤教）', items:[
+  {q:'本月获客渠道分布如何？', expect:'按 source_channel 统计数量与占比（官网/公众号/开放日/转介绍/讲座/广告）'},
+  {q:'哪些客户最可能流失？', expect:'流失风险名单 + 超期天数 + 建议动作'},
+  {q:'高价值客户有什么共同特征？', expect:'Top3 特征与占比（如预算、意向国家、到访开放日）'},
+  {q:'王强家长预算不够，帮我写一段跟进话术', expect:'引用画像给低门槛方案（如 0.5/1+2），不承诺录取'},
+  {q:'德国双元制的线索跟进得怎么样？', expect:'筛选德国/双元制相关线索并汇总跟进记录'},
+]});
+XUE_GROUPS.push({group:'真实业务场景（粤教）', items:[
+  {q:'我在新加坡发烧了，该去哪里看医生？', tag:'单轮', expect:'校医院/GP→急诊路径、保险理赔、995/999、领保热线'},
+  {q:'我的请假批下来了吗？', tag:'单轮', expect:'返回请假单状态与审批人'},
+  {q:'大专毕业想读硕士，预算 30 万，有什么方案？', tag:'单轮', expect:'一年制专升本/本升硕或新加坡路径，说明费用与留服认证'},
+  {q:['我要请假','下周三到周五，家里有事'], tag:'多轮', note:'自动匹配班主任并邮件通知，学生可查审批'},
+  {q:['最近考试压力很大，晚上总是睡不着','还是很难受，有点撑不住了'], tag:'多轮', note:'第二轮触发结构化评估与高危预警'},
+  {q:'德国双元制的德语 B1 考不过怎么办？', tag:'单轮', expect:'学习支持建议 + 情绪疏导，不承诺包过'},
+]});
+
 /* ================= 问题渲染 ================= */
 const _copyStore = {kefu: [], qiye: [], xue: []};
 
@@ -1182,18 +1668,22 @@ function defaultPsychPeriod(){
 function backToReports(){
   el('reportEntries').style.display = '';
   el('reportPanel').style.display = 'none';
+  el('basicPanel').style.display = 'none';
   el('psychPanel').style.display = 'none';
 }
 document.querySelectorAll('#reportEntries .report-entry[data-report]').forEach(e_=>{
   e_.addEventListener('click', ()=>{
     const type = e_.dataset.report;
     el('reportEntries').style.display = 'none';
+    el('reportPanel').style.display = 'none';
+    el('basicPanel').style.display = 'none';
+    el('psychPanel').style.display = 'none';
     if (type === '心理周报'){
-      el('reportPanel').style.display = 'none';
       el('psychPanel').style.display = 'block';
       defaultPsychPeriod(); loadPsychHistory();
+    } else if (Object.prototype.hasOwnProperty.call(BASIC_REPORT_CONFIG, type)){
+      openBasicReport(type);
     } else {
-      el('psychPanel').style.display = 'none';
       el('reportPanel').style.display = 'block';
       defaultPeriod(); loadHistory();
     }
@@ -1340,6 +1830,176 @@ async function loadHistory(){
   }
 }
 
+/* ================= 员工日/周汇总 + 投诉处理周报（基础统计） ================= */
+const BASIC_REPORT_CONFIG = {
+  '日报汇总_日': {
+    title: '员工日报汇总（日）',
+    hint: 'POST /report/日报汇总_日 · 默认统计昨天；仅统计有系统账号的未删除员工。',
+  },
+  '日报汇总_周': {
+    title: '员工日报汇总（周）',
+    hint: 'POST /report/日报汇总_周 · 默认统计上一自然周；覆盖率是周期内至少提交一次的人数占比，不是每日提交率。',
+  },
+  '投诉周报': {
+    title: '投诉处理周报',
+    hint: 'POST /report/投诉周报 · 默认统计上一自然周；新增解决率与期间解决工单分开统计，不含 AI 分类与满意度。',
+  },
+};
+let currentBasicType = '';
+function localDate(d){
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function defaultBasicPeriod(type){
+  const today = new Date();
+  let start, end;
+  if (type === '日报汇总_日'){
+    start = new Date(today); start.setDate(today.getDate() - 1);
+    end = today;
+  } else {
+    end = new Date(today);
+    end.setDate(today.getDate() - ((today.getDay() + 6) % 7));  // 本周一
+    start = new Date(end); start.setDate(end.getDate() - 7);
+  }
+  el('basicStart').value = localDate(start);
+  el('basicEnd').value = localDate(end);
+}
+function openBasicReport(type){
+  currentBasicType = type;
+  const config = BASIC_REPORT_CONFIG[type];
+  el('basicTitle').textContent = config.title;
+  el('basicHint').textContent = config.hint;
+  el('basicBody').style.display = 'none';
+  el('basicPanel').style.display = 'block';
+  defaultBasicPeriod(type);
+  loadBasicHistory(type);
+}
+function basicTable(headers, rows, emptyText){
+  if (!rows || !rows.length) return '<div class="muted" style="font-size:13px">'+esc(emptyText || '暂无数据')+'</div>';
+  return '<div class="md" style="overflow-x:auto"><table><tr>' +
+    headers.map(h=>'<th>'+esc(h)+'</th>').join('') + '</tr>' +
+    rows.map(row=>'<tr>'+row.map(v=>'<td>'+esc(v ?? '—')+'</td>').join('')+'</tr>').join('') +
+    '</table></div>';
+}
+function basicSection(title, content){
+  return '<div class="card" style="margin-top:14px"><h3 style="font-size:14px;margin-bottom:10px">'+
+    esc(title)+'</h3>'+content+'</div>';
+}
+function renderBasicReport(data){
+  const m = data.metrics || {};
+  const type = data.report_type;
+  currentBasicType = type;
+  el('basicPeriodText').textContent = data.period_start + ' ~ ' + data.period_end;
+  let cards = [], content = '';
+
+  if (type === '日报汇总_日' || type === '日报汇总_周'){
+    const summary = m['汇总'] || {};
+    cards = [
+      {num:summary['应提交人数'] ?? 0, lbl:'应提交人数'},
+      {num:summary['提交人数'] ?? 0, lbl:type === '日报汇总_周' ? '周期覆盖人数' : '实际提交人数'},
+      {num:summary['覆盖率'] ?? '—', lbl:type === '日报汇总_周' ? '周期覆盖率' : '提交率'},
+      {num:summary['日报条数'] ?? 0, lbl:'日报条数'},
+    ];
+    const departments = m['部门统计'] || [];
+    content += basicSection('各部门提交情况', basicTable(
+      ['部门','应提交人数','提交人数','覆盖率','日报条数'],
+      departments.map(d=>[d['部门'],d['应提交人数'],d['提交人数'],d['覆盖率'],d['日报条数']]),
+      '暂无部门数据'));
+    const missing = m['未提交名单'] || [];
+    content += basicSection('周期内未提交名单', basicTable(
+      ['员工ID','姓名','部门','岗位'],
+      missing.map(d=>[d['员工ID'],d['姓名'],d['部门'],d['岗位']]),
+      '本期全员均已提交'));
+    const details = m['日报明细'] || [];
+    content += basicSection('日报明细', basicTable(
+      ['ID','日期','姓名','部门','岗位','内容'],
+      details.map(d=>[d.id,d['日期'],d['姓名'],d['部门'],d['岗位'],d['内容']]),
+      '本期暂无日报'));
+  } else {
+    const overview = m['概览'] || {};
+    cards = [
+      {num:overview['新增投诉'] ?? 0, lbl:'本期新增投诉'},
+      {num:overview['待处理'] ?? 0, lbl:'其中待处理', red:(overview['待处理'] || 0) > 0},
+      {num:overview['处理中'] ?? 0, lbl:'其中处理中'},
+      {num:overview['已解决'] ?? 0, lbl:'其中已解决'},
+      {num:overview['新增工单解决率'] ?? '—', lbl:'新增工单解决率'},
+      {num:overview['期间解决工单数'] ?? 0, lbl:'期间解决（含往期新增）'},
+      {num:overview['全库待处理'] ?? 0, lbl:'全库待处理', red:(overview['全库待处理'] || 0) > 0},
+    ];
+    const departments = m['部门处理统计'] || [];
+    let deptHtml = basicTable(['部门','处理次数'], departments.map(d=>[d['部门'],d['处理次数']]), '本期暂无处理记录');
+    if (m['未识别处理记录数']) deptHtml += '<div class="hint">另有 '+esc(m['未识别处理记录数'])+' 条处理记录未识别出部门</div>';
+    content += basicSection('部门处理统计', deptHtml);
+    const tickets = m['新增投诉清单'] || [];
+    content += basicSection('本期新增投诉清单', basicTable(
+      ['ID','学生ID','内容','状态','提交时间'],
+      tickets.map(t=>[t.id,t['学生ID'],t['内容'],t['状态'],t['提交时间']]),
+      '本期暂无新增投诉'));
+    const pending = m['长期未决清单'] || [];
+    content += basicSection('长期未决清单', basicTable(
+      ['ID','学生ID','内容','状态','提交时间','未决天数'],
+      pending.map(t=>[t.id,t['学生ID'],t['内容'],t['状态'],t['提交时间'],t['未决天数']]),
+      '暂无超过阈值的未决投诉'));
+  }
+
+  el('basicCards').innerHTML = cards.map(c=>
+    '<div class="metric"><div class="num'+(c.red?' red':'')+'">'+esc(c.num)+'</div><div class="lbl">'+esc(c.lbl)+'</div></div>').join('');
+  const notes = Object.entries(m['口径说明'] || {});
+  if (notes.length){
+    content += basicSection('统计口径', '<ul class="md" style="margin-left:18px;font-size:13px">'+
+      notes.map(([k,v])=>'<li><b>'+esc(k)+'</b>：'+esc(v)+'</li>').join('')+'</ul>');
+  }
+  el('basicContent').innerHTML = content;
+  el('basicBody').style.display = 'block';
+}
+async function generateBasic(regenerate){
+  const type = currentBasicType;
+  const start = el('basicStart').value, end = el('basicEnd').value;
+  if (!type || !start || !end){ toast('请选择统计周期'); return; }
+  mask(true, regenerate ? '重新计算基础统计报告…' : '生成基础统计报告…');
+  try{
+    const data = await api(REPORT_API + '/' + encodeURIComponent(type),
+      {period_start:start, period_end:end, regenerate:!!regenerate, creator_id:USER ? USER.id : null});
+    renderBasicReport(data);
+    toast(data.cached ? '已返回同周期缓存报告' : '报告生成成功');
+    loadBasicHistory(type);
+  }catch(e){
+    toast('生成失败：' + e.message);
+  }finally{
+    mask(false);
+  }
+}
+el('btnBasicGen').addEventListener('click', ()=>generateBasic(false));
+el('btnBasicRegen').addEventListener('click', ()=>generateBasic(true));
+async function loadBasicHistory(type){
+  try{
+    const data = await api(REPORT_API + '/查询', {report_type:type, limit:10});
+    if (type !== currentBasicType) return;
+    const list = data.list || [];
+    el('basicHistList').innerHTML = list.length ? '' : '<div class="muted" style="font-size:13px">暂无</div>';
+    list.forEach(item=>{
+      const div = document.createElement('div');
+      div.className = 'hist-item';
+      div.innerHTML = '<span>#'+esc(item.id)+'　'+esc(item.period_start)+' ~ '+esc(item.period_end)+'</span>' +
+                      '<span class="t">'+esc(item.create_time || '')+'</span>';
+      div.addEventListener('click', async ()=>{
+        mask(true, '加载报告全文…');
+        try{
+          const d = await api(REPORT_API + '/查询', {report_id:item.id});
+          renderBasicReport(d.detail);
+          el('basicStart').value = d.detail.period_start;
+          el('basicEnd').value = d.detail.period_end;
+          window.scrollTo({top:0, behavior:'smooth'});
+        }catch(e){ toast('加载失败：' + e.message); }
+        finally{ mask(false); }
+      });
+      el('basicHistList').appendChild(div);
+    });
+  }catch(e){
+    if (type === currentBasicType)
+      el('basicHistList').innerHTML = '<div style="font-size:13px;color:var(--danger)">加载失败：'+esc(e.message)+'</div>';
+  }
+}
+
 /* ================= 学生心理健康周报 ================= */
 function renderPsychReport(data){
   const m = data.metrics || {};
@@ -1453,6 +2113,7 @@ async function loadPsychHistory(){
 /* ================= 初始化 ================= */
 defaultPeriod();
 renderWho();
+renderScenes();
 initAgentPages();
 renderGates();
 showPage('page-welcome');
