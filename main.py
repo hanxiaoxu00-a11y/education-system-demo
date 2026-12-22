@@ -22,6 +22,7 @@ from api import api_student_score_hxx
 from api import api_student_leave_hxx
 from api import api_student_feedback_hxx
 from api import api_daily_report_hxx
+from api.employee_agent_api import router as employee_agent_router
 
 
 app = FastAPI(
@@ -52,6 +53,7 @@ app.include_router(api_student_score_hxx.router)
 app.include_router(api_student_leave_hxx.router)
 app.include_router(api_student_feedback_hxx.router)
 app.include_router(api_daily_report_hxx.router)
+app.include_router(employee_agent_router)
 
 
 @app.get("/", include_in_schema=False)

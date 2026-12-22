@@ -1,4 +1,5 @@
 import enum
+import os
 import json
 
 import httpx
@@ -16,7 +17,9 @@ class DS_MODEL(enum.Enum):
 def _build_openai_client(key:str, url:str, timeout:float=120.0) -> OpenAI:
     """按配置构建 OpenAI client；LLM_PROXY 非空时出站走代理（本机直连被 TLS 拦截的场景）"""
     kwargs = {'api_key': key, 'base_url': url, 'timeout': timeout}
-    if settings.LLM_PROXY:
+    if os.getenv("LLM_DIRECT") == "1":
+        kwargs['http_client'] = httpx.Client(trust_env=False, timeout=timeout)
+    elif settings.LLM_PROXY:
         kwargs['http_client'] = httpx.Client(proxy=settings.LLM_PROXY, timeout=timeout)
     return OpenAI(**kwargs)
 
