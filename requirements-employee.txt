@@ -1,2 +1,0 @@
--r requirements.txt
-pymilvus==3.0.4

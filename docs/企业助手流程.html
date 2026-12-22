@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>企业助手 · 单轮对话</title>
+<style>
+body{margin:0;background:#edf4f7;color:#17314c;font:20px/1.65 system-ui}
+header{position:sticky;top:0;background:#163750;color:white;text-align:center;padding:12px}
+button{font:inherit;border:0;border-radius:8px;padding:4px 12px;cursor:pointer}
+main{max-width:36em;margin:auto;padding:1em}
+article{background:white;padding:1em;border-radius:12px;border-left:6px solid #07867f}
+b{display:block;color:#046862;font-size:1.15em}
+i{display:block;text-align:center;color:#07867f;font-style:normal;font-size:1.35em}
+h1{font-size:1.5em}
+</style>
+<header><button onclick="scaleBy(-25)">缩小</button> <output>100%</output> <button onclick="scaleBy(25)">放大</button> <button onclick="scaleBy(0)">重置</button></header>
+<main><h1>企业助手 · 一轮对话怎么走</h1>
+<article><b>01　接收消息</b>POST /employee_agent/chat<br>JWT 确定员工身份。schemas 检查会话编号和消息长度。</article><i>↓</i>
+<article><b>02　取回上下文</b>按员工和会话读取最近 5 轮、早期意图次数与最多 8 个主题。默认使用 MySQL，加载未过期的任务、摘要和账号偏好。</article><i>↓</i>
+<article><b>03　检查输入</b>命中凭据或越权指令规则时，取消当前待办并返回提示。</article><i>↓</i>
+<article><b>04　识别意图</b>先匹配本地规则。启用模型后，复杂问题交给 DeepSeek。每次调用累加 Token。</article><i>↓</i>
+<article><b>05　按任务分流</b>入职问题 → 检索知识库<br>业务查询 → 校验角色和数据范围<br>业务写入 → 补齐字段 → 预览 → 等下一轮确认，重新核对权限和记录后执行</article><i>↓</i>
+<article><b>06　检查回复并记录</b>检查回复和引用中的凭据。确认时再次校验权限与快照。失败时不写入成功历史。</article><i>↓</i>
+<article><b>07　增量摘要</b>开启模型后，每积累 5 条窗口外历史，归纳脱敏事件。失败则保留旧版，下轮重试。</article><i>↓</i>
+<article><b>08　统一提交</b>同一 MySQL 事务提交业务、任务、历史和记忆变化。返回轮次、耗时、用量与持久化状态。</article>
+</main><script>let z=100;function scaleBy(d){z=d?Math.max(75,Math.min(300,z+d)):100;document.querySelector('main').style.fontSize=z/5+'px';document.querySelector('output').value=z+'%'}</script></html>

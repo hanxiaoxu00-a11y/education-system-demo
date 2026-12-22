@@ -1,3 +1,16 @@
+# ==================================================================
+# tests/test_service_external_source.py — 外部数据源测试
+# ==================================================================
+# 用途：验证学生服务的数据源选择及异常回退。
+# 难度：⭐⭐⭐（3 星）
+# ==================================================================
+# 核心概念：
+#   - 依赖替换、降级
+# 工作原理：
+#   1. 替换外部客户端及本地查询依赖。
+#   2. 模拟成功、未找到和服务异常，核对来源与缺件信息。
+# ==================================================================
+
 """服务层外部系统接入测试：不连数据库、不联网。
 
 用 Fake 客户端 + monkeypatch 验证：
@@ -11,9 +24,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from integration.base import ExternalNotFoundError, ExternalServiceError
-from integration.fake import FakeAcademicClient, FakeCrmClient
-from service import student_agent_service as serv
+from services.integration.base import ExternalNotFoundError, ExternalServiceError
+from services.integration.fake import FakeAcademicClient, FakeCrmClient
+from services import student_agent_service as serv
 
 STUDENT = SimpleNamespace(id=5, real_name='张伟', username='zhangwei')
 FUTURE = datetime(2027, 1, 8, 9, 0)

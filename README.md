@@ -1,6 +1,8 @@
 # 海外留学教育平台 · 三 Agent 智能服务
 
-> 用对话承接留学生服务全流程：**学生 Agent（7 大功能）+ 企业 Agent（入职 / 学生综管 / 审批 / 日报 / 客户研判）+ 客服 Agent（访客咨询）**，Dify 负责理解与编排，FastAPI 负责业务与落库。
+> 业务 API 已启用 JWT。先在 /docs 调用 POST /sys/user/login，复制 access_token 到 Authorize。原客户端需改发 Bearer 令牌。见 [企业助手登录和测试](docs/企业Agent-MVP.md)。
+
+> 用对话承接留学生服务全流程：**学生 Agent（7 大功能）+ 企业 Agent（入职 / 学生综管 / 审批 / 日报 / 客户研判）+ 客服 Agent（访客咨询）**，企业助手使用 Python 编排，原演示页保留 Dify 入口。详见 [MVC-S 迁移说明](docs/MVC-S.md)。
 
 - 📄 **可视化项目介绍（推荐先看）**：[docs/project-intro.html](docs/project-intro.html)
 - 🖥️ **汇报演示页（启动后打开）**：<http://127.0.0.1:8000/>
@@ -29,7 +31,7 @@
 | 形态 | FastAPI 单体后端 + Dify Chatflow（3 个应用）+ MySQL + 邮件 |
 | 技术栈 | Python 3.10+ / FastAPI / SQLAlchemy 2 / MySQL / Dify 1.20 / DeepSeek |
 | 学生 Agent | 7 大功能域，已发布 workflow **v50**（62 节点 / 69 边） |
-| 数据 | 18 张业务表，启动自动建库建表 + 演示数据 |
+| 数据 | 18 张业务表，独立初始化命令 |
 | 测试 | **101 条 pytest 用例**（后端接口 + Dify 对话 + 多轮状态机 + 两类报告 + 集成客户端） |
 | 当前阶段 | 功能已闭环、可演示；鉴权与部分跨组联调待后续（见「已知限制」） |
 
@@ -85,7 +87,7 @@
 ### 3.3 代码怎么跑、从哪改
 
 - **分层**：`api`（路由）→ `service`（业务）→ `dao`（入库）→ `db_model`（模型），请求/响应模型在 `api_body`。
-- **一条命令起服务**：`python main.py`，启动时自动建库、建表、灌演示数据；`/docs` 直接调试接口。
+- **一条命令起服务**：`python main.py`，仅启动 Web 服务；`/docs` 直接调试接口。
 - **对话工作流可版本化**：`docs/student_agent_workflow.yaml` + `scripts/dify_*.py`，改完先推草稿、用草稿预览/分类回归验证，再发布。
 - **不踩坑**：常见环境问题、Dify 同步命令、数据库重建方式、测试命令都在本文第 6~11 节。
 
@@ -103,7 +105,7 @@ Dify Chatflow（3 个应用）
   问题分类器 → 状态路由(flow_state) → LLM（结构化/对话） → RAG → HTTP 节点
       │
       ▼
-FastAPI（main.py，0.0.0.0:8000）
+FastAPI（main.py，127.0.0.1:8000）
   学生服务 9 个接口 / 登录与用户 2 个 / 经营与心理报告 3 个 / 企业侧学生综管与通讯录接口
       │
       ├── MySQL（18 张表，最终事实源）
@@ -132,18 +134,18 @@ FastAPI（main.py，0.0.0.0:8000）
 
 ```text
 .
-├── main.py                     # FastAPI 入口；启动时 init_database()
+├── main.py                     # FastAPI 入口；不自动初始化或发邮件
 ├── config.py                   # pydantic-settings 读取 .env
 ├── db_manager.py               # SQLAlchemy engine / session
-├── api/                        # 路由层（学生、用户、报告、企业侧 Hxx 接口）
-├── api_body/                   # 请求/响应模型（Pydantic）
-├── service/                    # 业务层（学生服务、报告、用户）
+├── controllers/                        # 路由层（学生、用户、报告、企业侧 Hxx 接口）
+├── schemas/                   # 请求/响应模型（Pydantic）
+├── services/                    # 业务层（学生服务、报告、用户）
 ├── dao/                        # 数据访问层
-├── db_model/                   # SQLAlchemy 模型（18 张表）
+├── models/                   # SQLAlchemy 模型（18 张表）
 ├── sqls/                       # 建库建表与演示数据脚本（按顺序执行）
-├── integration/                # 教务 / CRM 适配层（HTTP 客户端 + fake + 工厂）
-├── utils/                      # 数据库初始化、邮件、LLM、元数据工具
-├── static/index.html           # 汇报演示页（三 Agent 三栏布局）
+├── services/integration/                # 教务 / CRM 适配层（HTTP 客户端 + fake + 工厂）
+├── core/utils/                      # 数据库初始化、邮件、LLM、元数据工具
+├── views/index.html           # 汇报演示页（三 Agent 三栏布局）
 ├── scripts/                    # Dify 工作流 diff/push/pull、草稿预览、分类回归
 ├── tests/                      # pytest：接口、Dify 对话、多轮状态机、报告、集成
 └── docs/                       # 需求/演示介绍页
@@ -223,13 +225,9 @@ DB_NAME=wlpj02_overseas_education_platform
 
 要发邮件、接 Dify、调报告模型时再补对应配置（见第 8 节）。
 
-### 6.5 启动 MySQL，让程序自动初始化
+### 6.5 准备 MySQL
 
-不需要手动执行 SQL。确保 MySQL 已启动、账号可连接，然后直接启动后端：
-
-- 首次启动会自动 **建库 → 建表 → 灌演示数据**（执行 `sqls/` 下 5 个脚本）；
-- 已有数据时只补缺失，**不改表结构**；
-- 修改了表结构或想重置演示数据：**手动删库**，再重启后端即可全量重建。
+已有数据库直接连接。仅在确认连接的是独立演示库后，才执行 python -m core.utils.init_data 初始化。此命令可以写入演示数据。正常启动 Web 服务不会运行该命令。
 
 ### 6.6 启动后端
 
@@ -237,7 +235,7 @@ DB_NAME=wlpj02_overseas_education_platform
 python main.py
 ```
 
-看到 `Uvicorn running on http://0.0.0.0:8000` 即成功。
+看到 `Uvicorn running on http://127.0.0.1:8000` 即成功。
 
 ### 6.7 打开页面
 
@@ -319,7 +317,7 @@ Dify 应用环境变量：
 
 ### 7.3 演示页 iframe 地址
 
-演示页 `static/index.html` 里配置了三个 Agent 的 Dify 对话地址：
+演示页 `views/index.html` 里配置了三个 Agent 的 Dify 对话地址：
 
 - 客服：`kefuFrame` 的 `data-src`；
 - 学生：脚本中的 `XUE_URL`；
@@ -333,7 +331,7 @@ Dify 应用环境变量：
 
 | 变量 | 必填 | 说明 |
 | --- | --- | --- |
-| `DB_HOST` / `DB_PORT` / `DB_USER` / `DB_PASSWORD` / `DB_NAME` | 是 | MySQL 连接；`DB_NAME` 不存在时启动自动创建 |
+| `DB_HOST` / `DB_PORT` / `DB_USER` / `DB_PASSWORD` / `DB_NAME` | 是 | MySQL 连接；`DB_NAME` 需要提前准备 |
 | `DB_CHARSET` | 否 | 默认 `utf8mb4` |
 | `DEEPSEEK_KEY` / `DEEPSEEK_URL` | 报告需要 | 全域经营报告的提取/洞察；不配则报告降级为确定性指标 |
 | `LLM_PROXY` | 视网络 | 本机 python 直连模型被 TLS 重置时填代理，如 `http://127.0.0.1:7897`；留空直连 |
@@ -416,7 +414,7 @@ Dify 应用环境变量：
 | Dify 返回 400 `Conversation Not Exists.` | 多轮必须同一个 `user` + 同一个 `conversation_id` |
 | Dify 草稿/编辑页打不开 | 先看 `AGENTS.md` 的 Dify 环境与 ISSUE-039；`localhost:80` 空回包先 `docker restart docker-nginx-1` |
 | 演示页 iframe 空白 | 对应 Dify 地址不可达 / 被网络限制 / 应用未发布；点左侧「新窗口打开」排查 |
-| 改了表结构但接口 500 | 初始化只补缺失，不改结构；删库后重启自动重建 |
+| 改了表结构但接口 500 | 检查迁移脚本和模型版本，在隔离库验证 |
 | Windows 激活虚拟环境报执行策略 | `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` |
 
 ---
@@ -438,7 +436,7 @@ Dify 应用环境变量：
 ## 13. 当前状态与已知限制
 
 - 学生 Agent 已发布 workflow **v50**（62 节点 / 69 边），本机全量 pytest **101 passed**；
-- 演示页 `static/index.html` 为汇报演示用，三个 Agent 的 iframe 地址按环境配置（见 7.3）；
+- 演示页 `views/index.html` 为汇报演示用，三个 Agent 的 iframe 地址按环境配置（见 7.3）；
 - 未修复项（详见 [issues.md](docs/issues.md)）：
   - **ISSUE-001** 后端接口暂无鉴权（用户明确后置，功能完成后统一处理）；
   - **ISSUE-004** 请假审批企业侧联调未完成；
@@ -459,6 +457,6 @@ Dify 应用环境变量：
 - 先读 [AGENTS.md](AGENTS.md)：环境事实、禁止事项、Dify 同步流程、踩坑入口；
 - 问题先记 [docs/issues.md](docs/issues.md)（位置 + 现象 + 方案 + 状态），修完更新状态与验证方式；
 - 跨组功能三处同步：概要设计 + [跨 Agent 契约](docs/跨Agent契约.md) + issues；
-- 改 `db_model/` 或 `sqls/` 要逐层检查数据流，并**删库重建**验证（初始化不会 ALTER）；
+- 改 `models/` 或 `sqls/` 要逐层检查数据流，并在隔离库验证迁移；
 - 遇到新坑按模板追加 [agent_task_logs.md](agent_task_logs.md)；
 - 不要提交 `.env`、密钥、真实学生隐私数据。

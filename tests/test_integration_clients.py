@@ -1,3 +1,16 @@
+# ==================================================================
+# tests/test_integration_clients.py — 外部客户端测试
+# ==================================================================
+# 用途：离线验证教务和 CRM 响应转换与错误处理。
+# 难度：⭐⭐⭐（3 星）
+# ==================================================================
+# 核心概念：
+#   - 模拟响应、错误分支
+# 工作原理：
+#   1. 模拟 HTTP 会话及不同状态的响应。
+#   2. 检查请求头、脏数据过滤、字段转换和异常类型。
+# ==================================================================
+
 """外部系统适配层单元测试（不联网）。
 
 运行：python -m pytest tests/test_integration_clients.py -q
@@ -7,10 +20,10 @@ from datetime import datetime
 import pytest
 import requests
 
-from integration.academic_client import HttpAcademicClient
-from integration.base import ExternalNotFoundError, ExternalServiceError
-from integration.crm_client import HttpCrmClient
-from integration.fake import FakeAcademicClient, FakeCrmClient
+from services.integration.academic_client import HttpAcademicClient
+from services.integration.base import ExternalNotFoundError, ExternalServiceError
+from services.integration.crm_client import HttpCrmClient
+from services.integration.fake import FakeAcademicClient, FakeCrmClient
 
 
 class FakeResponse:

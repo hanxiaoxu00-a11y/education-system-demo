@@ -9,3 +9,9 @@ requests==2.32.3
 openai==3.37.0
 pyyaml==6.0.3
 httpx==0.29.0
+pymilvus==3.0.4
+onnxruntime==1.23.2
+tokenizers==0.23.3
+PyJWT==2.15.1
+langchain==1.4.10
+langgraph==1.2.25

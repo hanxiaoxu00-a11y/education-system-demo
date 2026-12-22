@@ -1,4 +1,17 @@
 # -*- coding: utf-8 -*-
+# ==================================================================
+# tests/test_my_modules_hxx.py — 企业接口用例
+# ==================================================================
+# 用途：验证通讯录查询和请假时间校验。
+# 难度：⭐⭐（2 星）
+# ==================================================================
+# 核心概念：
+#   - 边界输入、状态码
+# 工作原理：
+#   1. 分别发送匹配、未匹配及时间倒置的请求。
+#   2. 检查查询结果、未找到响应和日期错误。
+# ==================================================================
+
 """企业侧模块接口测试（员工通讯录 / 请假）。
 
 覆盖三类情况：
@@ -35,7 +48,7 @@ STUDENT_ID = 5
 def test_contacts_found_by_keyword():
     """输入「运维」，应返回 200，结构正确，且结果里带联系方式。
 
-    对应实现：api/api_contact_hxx.py -> dao/dao_contact_hxx.py
+    对应实现：controllers/contact.py -> services/contact.py -> dao/contact.py
     """
     resp = requests.get(
         f"{BASE_URL}/employee/contacts",
@@ -70,7 +83,7 @@ def test_contacts_found_by_keyword():
 def test_contacts_not_found_returns_404():
     """一个肯定不存在的关键词，应返回 404 并给出明确提示。
 
-    对应实现：api_contact_hxx.py 中 `if not rows: raise HTTPException(404, ...)`
+    对应实现：contact.py 中 `if not rows: raise HTTPException(404, ...)`
     这条规则的意义：让上游（如 Dify 工作流）能区分"查无此人"和"接口异常"。
     """
     resp = requests.get(
@@ -89,7 +102,7 @@ def test_contacts_not_found_returns_404():
 def test_leave_reject_start_after_end():
     """开始时间 12:00 晚于结束时间 09:00，接口应拒绝且不建单。
 
-    对应实现：api/api_student_leave_hxx.py 中
+    对应实现：api/student_leave.py 中
         `if body.start_time >= body.end_time: raise HTTPException(400, ...)`
     这条校验必须在落库之前，否则会写入一张时间倒挂的请假单。
     """

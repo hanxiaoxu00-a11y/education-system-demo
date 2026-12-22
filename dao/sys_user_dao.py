@@ -1,15 +1,23 @@
+# ==================================================================
+# dao/sys_user_dao.py — 账号查询
+# ==================================================================
+# 用途：为登录和身份验证查找用户记录。
+# 难度：⭐（1 星）
+# ==================================================================
+# 核心概念：
+#   - 用户名、主键
+# 工作原理：
+#   1. 选择用户名或用户编号作为查询条件。
+#   2. 返回对应的 SysUser 或空结果。
+# ==================================================================
+
 from sqlalchemy import select
-
-from db_model.sys_user import SysUser
-
+from models.sys_user import SysUser
 
 def get_user_by_id(db, user_id: int) -> SysUser | None:
-    """按用户 ID 查询用户"""
     return db.get(SysUser, user_id)
 
-
 def get_user_by_username(db, username: str) -> SysUser | None:
-    """按登录账号（学号/工号）查询用户"""
     key = (username or '').strip()
     if not key:
         return None

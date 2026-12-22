@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"></head>
+<body style="font-family:'Microsoft YaHei',Arial,sans-serif;color:#333;line-height:1.7;max-width:900px">
+
+<h2 style="border-bottom:2px solid #4a90d9;padding-bottom:8px">
+  学生投诉周报 · 第 {week_no} 周
+</h2>
+<p style="color:#888">
+  统计区间：{w_start:%Y-%m-%d 00:00} ~ {w_end:%Y-%m-%d 23:59}<br>
+  生成时间：{today:%Y-%m-%d %H:%M:%S}
+</p>
+
+<h3>一、本周概览</h3>
+<table border="1" cellspacing="0" cellpadding="8"
+       style="border-collapse:collapse;font-size:14px;min-width:420px">
+  <tr><td style="background:#f7f7f7">本周新增投诉</td><td><b>{week_new}</b> 条</td></tr>
+  <tr><td style="background:#f7f7f7">其中已解决</td>
+      <td style="color:#2e7d32"><b>{week_resolved}</b> 条</td></tr>
+  <tr><td style="background:#f7f7f7">其中处理中</td>
+      <td style="color:#ef6c00"><b>{week_doing}</b> 条</td></tr>
+  <tr><td style="background:#f7f7f7">其中待处理</td>
+      <td style="color:#c62828"><b>{week_pending}</b> 条</td></tr>
+  <tr><td style="background:#f7f7f7">全库累计待处理</td>
+      <td><b>{all_pending}</b> 条（全库共 {all_total} 条）</td></tr>
+</table>
+
+<h3>二、处理完成率</h3>
+<p style="color:#888;font-size:13px">口径：（已解决 + 处理中）/ 当期新增</p>
+<table border="1" cellspacing="0" cellpadding="8"
+       style="border-collapse:collapse;font-size:14px;min-width:520px">
+  <tr style="background:#f7f7f7">
+    <th>周期</th><th>新增</th><th>已解决</th><th>处理中</th><th>完成率</th>
+  </tr>
+  <tr><td>本周</td><td>{week_new}</td><td>{week_resolved}</td>
+      <td>{week_doing}</td><td><b>{week_rate}</b></td></tr>
+  <tr><td>本月</td><td>{month_new}</td><td>{month_resolved}</td>
+      <td>{month_doing}</td><td><b>{month_rate}</b></td></tr>
+  <tr><td>本年</td><td>{year_new}</td><td>{year_resolved}</td>
+      <td>{year_doing}</td><td><b>{year_rate}</b></td></tr>
+</table>
+
+<h3>三、处理部门接单量（本周）</h3>
+<table border="1" cellspacing="0" cellpadding="8"
+       style="border-collapse:collapse;font-size:14px;min-width:360px">
+  <tr style="background:#f7f7f7"><th>部门</th><th>处理次数</th></tr>
+  {dept_rows}
+</table>
+{unknown_note}
+
+<h3>四、本周新增投诉清单</h3>
+{ticket_table}
+
+<h3>五、全部待处理投诉</h3>
+{pending_table}
+
+<hr style="margin-top:24px;border:none;border-top:1px solid #eee">
+<p style="color:#aaa;font-size:12px">
+  本邮件由学生综管系统自动生成<br>
+  统计口径：本周为自然周（周一 00:00 至周日 23:59）；"已解决"按状态变更时间统计；
+  部门接单量按处理记录中的操作人反查员工表部门
+</p>
+</body></html>

@@ -1,27 +1,48 @@
+# ==================================================================
+# tests/employee_live.py — 企业助手本机联调
+# ==================================================================
+# 用途：在本机独立 MySQL 库中检查真实业务链路。
+# 难度：⭐⭐⭐⭐（4 星）
+# ==================================================================
+# 核心概念：
+#   - 临时数据库、联调
+# 工作原理：
+#   1. 搭建隔离表并替换数据库依赖。
+#   2. 发送对话和写入请求，核对返回与持久化结果。
+# ==================================================================
+
 """手动联调。仅本机 MySQL，独立随机库和临时表，绝不调用 main.py。"""
 import os
 import uuid
 from datetime import datetime
 from fastapi.testclient import TestClient
+from services.sys_user_service import _hash_password
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 from sqlalchemy.schema import CreateTable
-from api.employee_agent_api import create_demo_app
-from agent.tools import SysUser, Employee, EmployeeDailyReport, scores, leaves, tickets, crm
+from controllers.employee_agent_api import create_demo_app
+from services.employee_operations import SysUser, Employee, EmployeeDailyReport, scores, leaves, tickets, crm
 from db_manager import engine, get_db
 
 
-def run(conn):
+def seed(conn, temporary=True):
+    from pathlib import Path
+    ddl = (Path("sqls") / "employee_memory.sql").read_text(encoding="utf8")
+    conn.exec_driver_sql(ddl)
+    conn.exec_driver_sql(Path("sqls/employee_model_call_audit.sql").read_text("utf8"))
+    from models.employee_memory import MEMORY_TABLES
+    for table in MEMORY_TABLES:
+        table.create(conn)
     models = (SysUser, Employee, EmployeeDailyReport, scores.StudentScore, leaves.StudentAdminService,
               tickets.StudentFeedbackTicket, crm.CrmLead)
     for model in models:
         ddl = str(CreateTable(model.__table__).compile(dialect=conn.dialect))
-        conn.exec_driver_sql(ddl.replace("CREATE TABLE", "CREATE TEMPORARY TABLE", 1))
+        conn.exec_driver_sql(ddl.replace("CREATE TABLE", "CREATE TEMPORARY TABLE", 1) if temporary else ddl)
     conn.commit()
     with Session(conn) as session:
         for uid in (1, 2, 3, 4):
             session.add(SysUser(id=uid, username="demo"+str(uid), real_name="测试学生" if uid>2 else "测试员工",
-                                user_type="STUDENT" if uid>2 else "EMPLOYEE", password_hash="unused",
+                                user_type="STUDENT" if uid>2 else "EMPLOYEE", password_hash=_hash_password("test-only"),
                                 employee_role="管理员" if uid == 1 else "普通员工"))
             if uid <= 2:
                 session.add(Employee(user_id=uid, emp_no="demo"+str(uid), real_name="员工"+str(uid),
@@ -31,6 +52,10 @@ def run(conn):
                                               status="待审批", start_time=datetime(2026,1,1)))
         session.add(tickets.StudentFeedbackTicket(student_id=3, content="模拟工单"))
         session.commit()
+
+
+def run(conn):
+    seed(conn)
 
     def database():
         with Session(conn) as session:
@@ -42,13 +67,24 @@ def run(conn):
     os.environ["EMPLOYEE_AGENT_LLM"] = "0"
     client = TestClient(app)
     checks = []
+    tokens = {}
+    for uid in (1, 2):
+        login = client.post("/sys/user/login", json={"username": f"demo{uid}", "password": "test-only"})
+        assert login.status_code == 200
+        tokens[uid] = login.json()["access_token"]
 
     def ask(msg, expected="", state="completed", uid=1):
-        res = client.post("/employee_agent/chat", headers={"x-user-id": str(uid)},
+        res = client.post("/employee_agent/chat", headers={"Authorization": "Bearer " + tokens[uid]},
                           json={"message": msg, "session_id": "live"})
         assert res.status_code == 200, res.status_code
         data = res.json()["data"]
         assert data["status"] == state and expected in data["reply"], (msg, data["status"], data["intent"])
+        if state != "failed":
+            assert data["memory_saved"]
+        if data["usage"]["calls"]:
+            assert data["usage"]["total_tokens"] > 0
+            assert data["audit_saved"] and data["usage"]["calls"] == len(data["call_details"])
+            print("usage", data["usage"], [c["purpose"] for c in data["call_details"]])
         checks.append(data["intent"])
         return data
 
@@ -105,6 +141,11 @@ def run(conn):
         assert "项目" in preview["reply"] and "工作记录：今天整理三个项目" not in preview["reply"]
         ask("确认提交", "成功")
         ask("今天的日报", "项目")
+        from dao.employee_memory import load
+        with Session(conn) as session:
+            number, history, summary = load(session, (1, "live"))
+            assert number > 5 and len(history) == 5 and sum(summary.values()) == number-5
+            print("stored", number, "summary", sum(summary.values()))
         print("DeepSeek: routing + draft passed")
 
 

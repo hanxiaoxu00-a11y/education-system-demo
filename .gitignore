@@ -148,3 +148,8 @@ report/preview/
 
 # dify_push.py / dify_pull.py 自动生成的备份
 backups/
+# 本机备份、模型、虚拟环境和业务资料
+/out/
+/data/
+/.vscode/
+/reports/preview/
