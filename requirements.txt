@@ -1,0 +1,17 @@
+fastapi==0.162.0
+uvicorn==0.54.0
+sqlalchemy==2.0.57
+pymysql==1.2.4
+pydantic==2.14.1
+pydantic-settings==2.6.1
+python-dotenv==1.0.1
+requests==2.32.3
+openai==3.37.0
+pyyaml==6.0.3
+httpx==0.29.0
+pymilvus==3.0.4
+onnxruntime==1.23.2
+tokenizers==0.23.3
+PyJWT==2.15.1
+langchain==1.4.10
+langgraph==1.2.25

@@ -1,0 +1,55 @@
+海外留学教育平台
+|
+|-- views/                  前端展示层
+|   |-- index.html          首页与工作台
+|   |-- app.css             界面样式
+|   |-- app.js              页面交互与接口请求
+|   |-- index_company.html  旧入口跳转
+|
+v
+main.py                     FastAPI 应用入口
+|
+v
+controllers/routes.py       统一路由注册
+|
+|-- schemas/                请求参数与响应校验
+|-- core/auth.py            身份认证与权限控制
+|
+v
+controllers/                接口控制层
+|
+|-- 用户管理
+|-- 客服业务
+|-- 学生业务
+|-- 企业业务
+|-- 智能报告
+|
+v
+agents/                     智能体编排层
+|
+|-- employee/
+|   |-- workflow.py         对话流程与任务编排
+|   |-- router.py           意图识别
+|   |-- middleware.py       会话记忆与用量统计
+|
+|-- knowledge/
+|   |-- employee.py         RAG 知识库检索
+|
+v
+services/                   业务服务层
+|
+|-- integration/            外部教务及 CRM 对接
+|-- reports/                报告统计与邮件生成
+|-- 其他业务模块            业务判断与事务处理
+|
+v
+dao/                        数据访问层
+|
+v
+models/                     SQLAlchemy 数据模型
+|
+v
+db_manager.py               数据库连接与会话管理
+|
+v
+MySQL                       数据持久化

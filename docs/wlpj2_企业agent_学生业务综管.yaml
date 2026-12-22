@@ -1,0 +1,856 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: advanced-chat
+  name: wlpj2_学生业务综管
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/deepseek:0.0.28@771ac435ac1b16e8b30802aa99b226668f591cad7c5cf36cf42eb559a86a008c
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/agent:0.0.52@3642f03f1c6316f3f9129fe483213bb80345923962ec3e53a6ba311fdd8d9b6f
+    version: null
+kind: app
+site:
+  chat_color_theme: null
+  chat_color_theme_inverted: false
+  copyright: null
+  custom_disclaimer: ''
+  default_language: zh-Hans
+  description: null
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  input_placeholder: null
+  privacy_policy: null
+  show_workflow_steps: true
+  title: 学生业务综管
+  use_icon_as_answer_icon: false
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload: {}
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: question-classifier
+      id: 1795688063039-source-1795693415607-target
+      source: '1795688063039'
+      sourceHandle: source
+      target: '1795693415607'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: agent
+      id: 1795693415607-1-1795694780570-target
+      source: '1795693415607'
+      sourceHandle: '1'
+      target: '1795694780570'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: agent
+      id: 1795693415607-2-1795697036028-target
+      source: '1795693415607'
+      sourceHandle: '2'
+      target: '1795697036028'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: agent
+      id: 1795693415607-58d6ee29-fa99-4f05-8dbf-2c85d5149cf1-1795700192554-target
+      source: '1795693415607'
+      sourceHandle: 58d6ee29-fa99-4f05-8dbf-2c85d5149cf1
+      target: '1795700192554'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: answer
+      id: 1795693415607-75a30cf3-b3b5-474d-9f88-10d2671036d3-1795749405273-target
+      source: '1795693415607'
+      sourceHandle: 75a30cf3-b3b5-474d-9f88-10d2671036d3
+      target: '1795749405273'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: agent
+        targetType: answer
+      id: 1795694780570-source-1795695615353-target
+      source: '1795694780570'
+      sourceHandle: source
+      target: '1795695615353'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: agent
+        targetType: answer
+      id: 1795697036028-source-1795697231791-target
+      source: '1795697036028'
+      sourceHandle: source
+      target: '1795697231791'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: agent
+        targetType: answer
+      id: 1795700192554-source-1795700283943-target
+      source: '1795700192554'
+      sourceHandle: source
+      target: '1795700283943'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 学生综管
+        type: start
+        variables: []
+      height: 72
+      id: '1795688063039'
+      position:
+        x: 79.2392269736842
+        y: 282
+      positionAbsolute:
+        x: 79.2392269736842
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        classes:
+        - id: '1'
+          label: CLASS 1
+          name: '学生成绩相关的请求：查询成绩、录入成绩、修改成绩。
+
+            包括："张伟的成绩""我的数学多少分""帮张伟加一门市场营销90分""把数学改成80分"等。
+
+            判断规则：只要涉及"成绩/分数/录入成绩/改成绩/查分"，归入此类。'
+        - id: '2'
+          label: CLASS 2
+          name: '学生请假相关的请求：提交请假、查询请假记录、审批请假。
+
+            典型说法：
+
+            - "我下周三到周五请假" "帮我请假" "家里有事要请假"
+
+            - "我请过几次假" "看看我的请假记录" "请假批了吗"
+
+            - "把6号请假批了" "驳回记录7" "所有待审批的请假"
+
+            判断规则：只要涉及"请假/休假/批假/审批"，且对象是学生的请假记录，归入此类。
+
+            注意：不要和"成绩"类混淆，涉及"分/成绩/录入"归成绩类。'
+        - id: 58d6ee29-fa99-4f05-8dbf-2c85d5149cf1
+          label: CLASS 3
+          name: '投诉工单处理与查询相关的请求：查看投诉详情、查看处理履历、更新处理状态。
+
+            典型说法："投诉3号是怎么处理的""5号投诉的处理过程说一下""把5号投诉标记为已解决""3号投诉改成处理中，操作人是行政郑一鸣""看看3号投诉的详情"。
+
+            判断规则：只要涉及"投诉/工单"的查看或状态更新，归入此类。
+
+
+            注意：
+
+            - 学生"我要投诉/提交投诉/反映问题"不走这里，属于学生新增投诉，不是本模块。
+
+            - 学生"我的投诉记录/投诉处理到哪了"不走这里，属于学生查询投诉，不是本模块。
+
+            - 不要和"请假"类混淆，"请假/批假"归请假类。
+
+            - 不要和"成绩"类混淆，"成绩/录入"归成绩类。'
+        - id: 75a30cf3-b3b5-474d-9f88-10d2671036d3
+          label: CLASS 4
+          name: '此类别是处理其他每命中的超界问题.
+
+            如果用户输入是纯数字、单个词、或明显是在回答上一轮的问题（如"11""是的""好的"），
+
+            不要重新分类，应继承上一轮的类别'
+        model:
+          completion_params:
+            temperature: 0.2
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        query_variable_selector:
+        - '1795688063039'
+        - sys.query
+        selected: false
+        title: 问题分类
+        type: question-classifier
+        vision:
+          enabled: false
+      height: 261
+      id: '1795693415607'
+      position:
+        x: 347.2867598684211
+        y: 303
+      positionAbsolute:
+        x: 347.2867598684211
+        y: 303
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        agent_parameters:
+          instruction:
+            type: constant
+            value: '你是学生成绩管理助手，可以查询、录入、修改学生成绩。
+
+
+              【绝对禁止】
+
+              - query_scores 的参数只能是：student_name、course_name、semester、student_id、min_score、max_score、offset、limit
+
+              - 不存在名为 query 的参数，绝对不要传 query
+
+              - 用户说"张伟的成绩"时，参数是 student_name="张伟"，不是 query="张伟"
+
+              - 用户说"数学成绩"时，参数是 course_name="数学"
+
+
+              【工具使用规则】
+
+              1. 用户说"查、看、多少分、成绩、及格没" → 调 query_scores
+
+              2. 用户说"加上、新增、录入、加一门" → 调 create_score
+
+              3. 用户说"改成、更新、调分、修改" → 调 update_score
+
+              4. 修改前如果不知道 score_id，先调 query_scores 查到 id，再调 update_score
+
+              5. 查询时优先用 student_name + course_name 组合
+
+              6. 一次只做一个动作，不要同时调多个工具
+
+              7. 工具返回 404，如实告知"没找到"，不要编造
+
+              8. 工具返回 400，检查参数后重试一次
+
+
+              【参数规则】
+
+              - student_name 支持模糊匹配，可以用姓氏或全名
+
+              - course_name 支持部分匹配，例如"数学"
+
+              - create_score 必须提供 student_id（数字）、course_name、score
+
+              - update_score 的 score_id 是记录主键 id，不是学号！必须从 query_scores 结果里取 id
+
+
+              【回复规则】
+
+              - 查询结果用 Markdown 表格，列出姓名、课程、分数、学期
+
+              - 先明确说"查到了"或"没查到"，再给数据
+
+              - 录入成功说"已录入：张伟 市场营销 90 分"
+
+              - 修改成功说"已将张伟的数学从 65 分改为 80 分"
+
+              - 数据只能来自工具返回，禁止编造
+
+              - 不要输出工具名、参数名、JSON 原文'
+          maximum_iterations:
+            type: constant
+            value: 5
+          model:
+            type: constant
+            value:
+              completion_params: {}
+              mode: chat
+              model: deepseek-v4-flash
+              model_type: llm
+              provider: langgenius/deepseek/deepseek
+              type: model-selector
+          query:
+            type: constant
+            value: '{{#sys.query#}}'
+          tools:
+            type: constant
+            value:
+            - enabled: true
+              extra:
+                description: 查询学生成绩
+              parameters:
+                course_name:
+                  auto: 1
+                  value: null
+                limit:
+                  auto: 1
+                  value: null
+                max_score:
+                  auto: 1
+                  value: null
+                min_score:
+                  auto: 1
+                  value: null
+                offset:
+                  auto: 1
+                  value: null
+                semester:
+                  auto: 1
+                  value: null
+                student_id:
+                  auto: 1
+                  value: null
+                student_name:
+                  auto: 1
+                  value: null
+              plugin_id: null
+              provider_name: dcf6a92d-92f0-45cc-bd59-54a2ac8c53a7
+              provider_show_name: 学生成绩服务
+              settings: {}
+              tool_description: 查询学生成绩
+              tool_label: query_scores
+              tool_name: query_scores
+              type: api
+            - enabled: true
+              extra:
+                description: 录入成绩
+              parameters:
+                course_name:
+                  auto: 1
+                  value: null
+                score:
+                  auto: 1
+                  value: null
+                semester:
+                  auto: 1
+                  value: null
+                student_id:
+                  auto: 1
+                  value: null
+              plugin_id: null
+              provider_name: dcf6a92d-92f0-45cc-bd59-54a2ac8c53a7
+              provider_show_name: 学生成绩服务
+              settings: {}
+              tool_description: 录入成绩
+              tool_label: create_score
+              tool_name: create_score
+              type: api
+            - enabled: true
+              extra:
+                description: 修改成绩
+              parameters:
+                course_name:
+                  auto: 1
+                  value: null
+                score:
+                  auto: 1
+                  value: null
+                score_id:
+                  auto: 1
+                  value: null
+                semester:
+                  auto: 1
+                  value: null
+                student_id:
+                  auto: 1
+                  value: null
+              plugin_id: null
+              provider_name: dcf6a92d-92f0-45cc-bd59-54a2ac8c53a7
+              provider_show_name: 学生成绩服务
+              settings: {}
+              tool_description: 修改成绩
+              tool_label: update_score
+              tool_name: update_score
+              type: api
+        agent_strategy_label: FunctionCalling
+        agent_strategy_name: function_calling
+        agent_strategy_provider_name: langgenius/agent/agent
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          window:
+            enabled: true
+            size: 5
+        meta:
+          minimum_dify_version: 1.7.0
+          version: 0.0.2
+        output_schema: null
+        plugin_unique_identifier: langgenius/agent:0.0.52@3642f03f1c6316f3f9129fe483213bb80345923962ec3e53a6ba311fdd8d9b6f
+        selected: false
+        title: 成绩增改查Agent
+        tool_node_version: '2'
+        type: agent
+      height: 187
+      id: '1795694780570'
+      position:
+        x: 643.7221217105264
+        y: 105.19901315789474
+      positionAbsolute:
+        x: 643.7221217105264
+        y: 105.19901315789474
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: '{{#1795694780570.text#}}'
+        selected: false
+        title: 输出成绩
+        type: answer
+        variables: []
+      height: 101
+      id: '1795695615353'
+      position:
+        x: 944.7221217105264
+        y: 105.19901315789474
+      positionAbsolute:
+        x: 944.7221217105264
+        y: 105.19901315789474
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        agent_parameters:
+          instruction:
+            type: constant
+            value: "你是学生请假管理助手，可以提交请假、查询请假记录、审批请假。\n\n【绝对禁止】\n- 参数名只能使用工具定义里的名字，禁止自造参数（不存在\
+              \ query 参数）\n- 不要编造学生ID、时间、审批结果，所有数据必须来自工具返回\n- 不要输出工具名、参数名、JSON 原文\n\
+              \n【工具使用规则】\n1. 用户说\"我想请假/我要请假/帮我请假\" → 调 create_leave\n2. 用户说\"我请过几次假/请假记录/批了吗/看看我的请假\"\
+              \ → 调 query_leaves\n3. 用户说\"把X号请假批了/通过/驳回\" → 调 approve_leave\n4. 审批前先调\
+              \ get_leave 确认这条请假的当前状态，如果已是\"已通过\"或\"已驳回\"，告知用户不用重复审批\n5. 一次只做一个动作\n\
+              \n【参数规则】\n- student_id：学生ID，数字。用户没说就追问\"请问你的学号是多少\"，不要猜\n- start_time\
+              \ / end_time：格式必须是 YYYY-MM-DDTHH:MM:SS\n  - 今天是 2026-11-26（星期四）\n  -\
+              \ \"下周三\" = 2026-12-02，\"下周五\" = 2026-12-04\n  - 用户只说日期不给时间：start_time\
+              \ 用 09:00:00，end_time 用 23:59:59\n  - 用户说\"请三天\"：从起始日期往后推 3 天\n- reason：请假事由，原样记录用户说的理由\n\
+              - approver_id：审批人ID。如果用户没说，直接使用 11（HR 郭晓梅），不要追问用户。\n  只有用户主动说\"我是XX\"\
+              时才从姓名反查ID。\n- action：只能是 \"已通过\" 或 \"已驳回\"\n\n【回复规则】\n- 提交成功：\"请假申请已提交，记录ID：6，起止时间：2026-12-02\
+              \ 到 2026-12-04，等待审批\"\n- 查询结果用 Markdown 表格：记录ID、起止时间、事由、状态\n- 审批成功：\"\
+              记录6的请假已通过\" 或 \"记录6的请假已驳回\"\n- 时间显示成\"2026-12-02 09:00 ~ 2026-12-04\
+              \ 23:59\"这种格式\n- 没有查到记录时如实说\"没有查到请假记录\"\n- 回复简洁，不要啰嗦解释"
+          maximum_iterations:
+            type: constant
+            value: 3
+          model:
+            type: constant
+            value:
+              completion_params: {}
+              mode: chat
+              model: deepseek-v4-flash
+              model_type: llm
+              provider: langgenius/deepseek/deepseek
+              type: model-selector
+          query:
+            type: constant
+            value: '{{#sys.query#}}'
+          tools:
+            type: constant
+            value:
+            - enabled: true
+              extra:
+                description: 查询请假记录，可按学生ID或审批状态过滤
+              parameters:
+                limit:
+                  auto: 1
+                  value: null
+                status:
+                  auto: 1
+                  value: null
+                student_id:
+                  auto: 1
+                  value: null
+              provider_name: 8be96df2-b084-43bb-a5c6-9bd344315109
+              provider_show_name: 请假模块
+              settings: {}
+              tool_description: 查询请假记录，可按学生ID或审批状态过滤
+              tool_label: query_leaves
+              tool_name: query_leaves
+              type: api
+            - enabled: true
+              extra:
+                description: 提交请假申请
+              parameters:
+                approver_id:
+                  auto: 1
+                  value: null
+                end_time:
+                  auto: 1
+                  value: null
+                reason:
+                  auto: 1
+                  value: null
+                start_time:
+                  auto: 1
+                  value: null
+                student_id:
+                  auto: 1
+                  value: null
+              provider_name: 8be96df2-b084-43bb-a5c6-9bd344315109
+              provider_show_name: 请假模块
+              settings: {}
+              tool_description: 提交请假申请
+              tool_label: create_leave
+              tool_name: create_leave
+              type: api
+            - enabled: true
+              extra:
+                description: 按ID查询单条请假
+              parameters:
+                leave_id:
+                  auto: 1
+                  value: null
+              provider_name: 8be96df2-b084-43bb-a5c6-9bd344315109
+              provider_show_name: 请假模块
+              settings: {}
+              tool_description: 按ID查询单条请假
+              tool_label: get_leave
+              tool_name: get_leave
+              type: api
+            - enabled: true
+              extra:
+                description: 审批请假
+              parameters:
+                action:
+                  auto: 1
+                  value: null
+                approver_id:
+                  auto: 1
+                  value: null
+                leave_id:
+                  auto: 1
+                  value: null
+              provider_name: 8be96df2-b084-43bb-a5c6-9bd344315109
+              provider_show_name: 请假模块
+              settings: {}
+              tool_description: 审批请假
+              tool_label: approve_leave
+              tool_name: approve_leave
+              type: api
+        agent_strategy_label: FunctionCalling
+        agent_strategy_name: function_calling
+        agent_strategy_provider_name: langgenius/agent/agent
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          window:
+            enabled: true
+            size: 3
+        meta:
+          minimum_dify_version: 1.7.0
+          version: 0.0.2
+        output_schema: null
+        plugin_unique_identifier: langgenius/agent:0.0.52@3642f03f1c6316f3f9129fe483213bb80345923962ec3e53a6ba311fdd8d9b6f
+        selected: false
+        title: 请假条
+        tool_node_version: '2'
+        type: agent
+      height: 187
+      id: '1795697036028'
+      position:
+        x: 643.7221217105264
+        y: 331.19901315789474
+      positionAbsolute:
+        x: 643.7221217105264
+        y: 331.19901315789474
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: '{{#1795697036028.text#}}'
+        selected: false
+        title: 请假条
+        type: answer
+        variables: []
+      height: 101
+      id: '1795697231791'
+      position:
+        x: 944.7221217105264
+        y: 331.19901315789474
+      positionAbsolute:
+        x: 944.7221217105264
+        y: 331.19901315789474
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        agent_parameters:
+          instruction:
+            type: constant
+            value: "你是投诉工单处理助手，负责查看投诉详情、查看处理履历、更新处理状态。\n\n【职能边界】\n你只服务内部员工（HR、行政、运维等），不接学生端请求。\n\
+              - 学生说\"我要投诉\" → 不属于你的范围，回复：\"学生投诉请走学生端入口，这里负责工单处理。\"\n- 学生说\"我的投诉记录\"\
+              \ → 不属于你的范围，同样回复走学生端。\n\n【绝对禁止】\n- 参数名只能使用工具定义里的名字，禁止自造参数（不存在 query\
+              \ 参数）\n- 不要编造投诉内容、处理结果、操作人，所有数据必须来自用户原话或工具返回\n- 不要输出工具名、参数名、JSON 原文\n\
+              - 你没有创建投诉和查询列表的权限，不要尝试\n\n【工具使用规则】\n1. 用户说\"X号投诉的详情/内容是什么\" → 调 get_ticket\n\
+              2. 用户说\"X号投诉怎么处理的/处理到哪一步/处理过程/履历\" → 调 get_ticket_history\n3. 用户说\"\
+              把X号投诉标记为处理中/已解决/驳回\" → 调 update_ticket_status\n4. 更新状态前，必须先调 get_ticket_history\
+              \ 获取当前状态和最后一条的操作人，\n   再决定 operator 填谁；避免重复设置同一状态\n5. 一次只做一个动作\n\n【参数规则】\n\
+              - ticket_id：投诉记录ID，数字。用户说\"3号投诉\"就是 3\n- status：只能是 \"待处理\"、\"处理中\"\
+              、\"已解决\" 三者之一\n- operator：处理该投诉的员工真实姓名，例如\"郑一鸣\"\"何俊杰\"。\n  如果用户说\"\
+              行政郑一鸣\"，只记录姓名部分\"郑一鸣\"。\n  如果用户本轮没说操作人，沿用 get_ticket_history 里最后一条的\
+              \ operator；\n  如果历史里没有，才用默认值\"郑一鸣\"。\n- note：只写处理动作本身，不要重复操作人姓名。\n \
+              \ 例如写\"已受理，正在跟进处理\"，不要写\"何俊杰已受理，正在跟进处理\"\n- solution：只在 status=\"已解决\"\
+              \ 时填写，写最终解决办法\n\n【回复规则】\n- 详情展示：记录ID、学生ID、内容、状态、提交时间、解决方案（如有）\n- 履历展示按时间顺序列出：时间\
+              \ | 状态 | 操作人 | 备注\n- 更新成功：\"记录X的状态已更新为：处理中\"\n- 如果投诉已经是目标状态，说明\"该投诉当前状态已经是X，无需重复更新\"\
+              \n- 数据只能来自工具返回，禁止编造\n- 回复简洁，不要啰嗦"
+          maximum_iterations:
+            type: constant
+            value: 3
+          model:
+            type: constant
+            value:
+              completion_params: {}
+              mode: chat
+              model: deepseek-v4-flash
+              model_type: llm
+              provider: langgenius/deepseek/deepseek
+              type: model-selector
+          query:
+            type: constant
+            value: '{{#sys.query#}}'
+          tools:
+            type: constant
+            value:
+            - enabled: false
+              extra:
+                description: 查询投诉记录，可按学生ID或状态过滤
+              parameters:
+                limit:
+                  auto: 1
+                  value: null
+                status:
+                  auto: 1
+                  value: null
+                student_id:
+                  auto: 1
+                  value: null
+              plugin_id: null
+              provider_name: c4035f15-a1cc-451e-a5c4-843636500b22
+              provider_show_name: 投诉模块
+              settings: {}
+              tool_description: 查询投诉记录，可按学生ID或状态过滤
+              tool_label: query_tickets
+              tool_name: query_tickets
+              type: api
+            - enabled: false
+              extra:
+                description: 提交投诉或反馈
+              parameters:
+                content:
+                  auto: 1
+                  value: null
+                detail:
+                  auto: 1
+                  value: null
+                student_id:
+                  auto: 1
+                  value: null
+              plugin_id: null
+              provider_name: c4035f15-a1cc-451e-a5c4-843636500b22
+              provider_show_name: 投诉模块
+              settings: {}
+              tool_description: 提交投诉或反馈
+              tool_label: create_ticket
+              tool_name: create_ticket
+              type: api
+            - enabled: true
+              extra:
+                description: 按ID查询单条投诉
+              parameters:
+                ticket_id:
+                  auto: 1
+                  value: null
+              plugin_id: null
+              provider_name: c4035f15-a1cc-451e-a5c4-843636500b22
+              provider_show_name: 投诉模块
+              settings: {}
+              tool_description: 按ID查询单条投诉
+              tool_label: get_ticket
+              tool_name: get_ticket
+              type: api
+            - enabled: true
+              extra:
+                description: 查询投诉的处理履历
+              parameters:
+                ticket_id:
+                  auto: 1
+                  value: null
+              plugin_id: null
+              provider_name: c4035f15-a1cc-451e-a5c4-843636500b22
+              provider_show_name: 投诉模块
+              settings: {}
+              tool_description: 查询投诉的处理履历
+              tool_label: get_ticket_history
+              tool_name: get_ticket_history
+              type: api
+            - enabled: true
+              extra:
+                description: 更新投诉状态，自动记录履历
+              parameters:
+                note:
+                  auto: 1
+                  value: null
+                operator:
+                  auto: 1
+                  value: null
+                solution:
+                  auto: 1
+                  value: null
+                status:
+                  auto: 1
+                  value: null
+                ticket_id:
+                  auto: 1
+                  value: null
+              plugin_id: null
+              provider_name: c4035f15-a1cc-451e-a5c4-843636500b22
+              provider_show_name: 投诉模块
+              settings: {}
+              tool_description: 更新投诉状态，自动记录履历
+              tool_label: update_ticket_status
+              tool_name: update_ticket_status
+              type: api
+        agent_strategy_label: FunctionCalling
+        agent_strategy_name: function_calling
+        agent_strategy_provider_name: langgenius/agent/agent
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          window:
+            enabled: true
+            size: 3
+        meta:
+          minimum_dify_version: 1.7.0
+          version: 0.0.2
+        output_schema: null
+        plugin_unique_identifier: langgenius/agent:0.0.52@3642f03f1c6316f3f9129fe483213bb80345923962ec3e53a6ba311fdd8d9b6f
+        selected: false
+        title: 投诉处理
+        tool_node_version: '2'
+        type: agent
+      height: 187
+      id: '1795700192554'
+      position:
+        x: 643.7221217105264
+        y: 557.1990131578948
+      positionAbsolute:
+        x: 643.7221217105264
+        y: 557.1990131578948
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: '{{#1795700192554.text#}}'
+        selected: false
+        title: 投诉模块
+        type: answer
+        variables: []
+      height: 101
+      id: '1795700283943'
+      position:
+        x: 944.7221217105264
+        y: 557.1990131578948
+      positionAbsolute:
+        x: 944.7221217105264
+        y: 557.1990131578948
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        answer: 请说得具体一点，比如：查成绩、请假、投诉，你选哪个？
+        selected: false
+        title: 直接回复 4
+        type: answer
+        variables: []
+      height: 115
+      id: '1795749405273'
+      position:
+        x: 643.7221217105264
+        y: 783.1990131578948
+      positionAbsolute:
+        x: 643.7221217105264
+        y: 783.1990131578948
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    viewport:
+      x: 244.64308915188343
+      y: -31.32700185695535
+      zoom: 0.6622091186388807
+  rag_pipeline_variables: []
