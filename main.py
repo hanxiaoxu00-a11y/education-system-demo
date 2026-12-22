@@ -12,6 +12,7 @@
 # ==================================================================
 
 """应用组装入口。启动不建库、不执行脚本、不发送邮件。"""
+import logging
 from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -20,11 +21,19 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from controllers.routes import router, sys_user_router
 from core.errors import BusinessError
+from core.log_config import setup_logging
+
+setup_logging()
+logger = logging.getLogger(__name__)
+
 STATIC_DIR = Path(__file__).resolve().parent / "views"
 app = FastAPI(title='学生留学平台', description='提供客户智能助手,企业智能助手,学生智能助手', version='1.0.0',)
 
 @app.exception_handler(BusinessError)
 async def business_error(request, exc):
+    level = logging.ERROR if exc.status_code >= 500 else logging.WARNING
+    logger.log(level, "业务异常 %s %s HTTP %s", request.method,
+               getattr(request.scope.get("route"), "path", "-"), exc.status_code)
     return JSONResponse({"detail": exc.detail}, status_code=exc.status_code)
 # 允许 Dify / 前端跨域访问
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=False, allow_methods=["*"],
